@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Past Papers (Mobile · Dark) — RankUp</title>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Back & Title -->
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to My Hub</span>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Past Papers</h1>
+          <span id="downloaded-summary-pill" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm whitespace-nowrap">14 / 18 Downloaded</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified PSC &amp; NEC Civil archive papers with answer keys and offline downloads.</p>
+      </div>
+
+      <!-- Compact Readiness Metrics -->
+      <section aria-label="Archive readiness" class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Archive Readiness</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Downloaded</span>
+            <span id="archive-downloaded-count" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">14 / 18 Papers</span>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Avg. Score</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-secondary-container dark:text-dark-secondary">74.2%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Chips -->
+      <section aria-label="Filter past papers" class="flex flex-col gap-gutter-sm">
+        <div class="relative w-full">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="paper-search-input" type="search" placeholder="Search year, body, or code..." aria-label="Search past papers" class="w-full pl-9 pr-gutter-md py-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-primary dark:focus:ring-dark-primary">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Exam archive categories">
+          <button type="button" data-filter="all" aria-pressed="true" class="paper-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors">All (18)</button>
+          <button type="button" data-filter="psc" aria-pressed="false" class="paper-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">PSC (10)</button>
+          <button type="button" data-filter="nec" aria-pressed="false" class="paper-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">NEC (6)</button>
+          <button type="button" id="filter-offline-btn" data-filter="offline" aria-pressed="false" class="paper-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors">Downloaded (14)</button>
+        </div>
+      </section>
+
+      <!-- Past Papers List -->
+      <section aria-label="Past papers list" class="flex flex-col gap-gutter-md" id="papers-list">
+
+        <article data-category="psc offline" data-paper-id="psc-2081" data-paper-title="Lok Sewa Aayog — Civil Engineer Level 7 (2081 B.S.)" data-paper-code="PSC-CE-2081" data-paper-meta="100 MCQs" data-paper-size="1.6 MB" class="paper-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="paper-status-badge w-fit px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Downloaded</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Lok Sewa Aayog — Civil Engineer Level 7 (2081 B.S.)</h2>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">PSC-CE-2081</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">100 MCQs · Best 82%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-view-offline="psc-2081" class="view-offline-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">offline_pin</span>
+              <span data-design-text-token="label-md">View Offline</span>
+            </button>
+            <a href="../index.html#/exam-runner" data-rankup-route="exam-runner" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-md">Open Paper</span>
+            </a>
+          </div>
+        </article>
+
+        <article data-category="nec offline" data-paper-id="nec-2081-a" data-paper-title="NEC Civil Registration Exam — Set A (2081 B.S.)" data-paper-code="NEC-CE-2081-A" data-paper-meta="100 MCQs" data-paper-size="1.9 MB" class="paper-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="paper-status-badge w-fit px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Downloaded</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NEC Civil Registration Exam — Set A (2081 B.S.)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">NEC-CE-2081-A</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">100 MCQs · Best 76%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-view-offline="nec-2081-a" class="view-offline-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">offline_pin</span>
+              <span data-design-text-token="label-md">View Offline</span>
+            </button>
+            <a href="../index.html#/exam-runner" data-rankup-route="exam-runner" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-md">Open Paper</span>
+            </a>
+          </div>
+        </article>
+
+        <article data-category="psc offline" data-paper-id="psc-2080" data-paper-title="Lok Sewa Aayog — Gazetted III Civil (2080 B.S.)" data-paper-code="PSC-CE-2080" data-paper-meta="100 MCQs" data-paper-size="1.5 MB" class="paper-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="paper-status-badge w-fit px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Downloaded</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Lok Sewa Aayog — Gazetted III Civil (2080 B.S.)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">PSC-CE-2080</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">100 MCQs · Best 71%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-view-offline="psc-2080" class="view-offline-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">offline_pin</span>
+              <span data-design-text-token="label-md">View Offline</span>
+            </button>
+            <a href="../index.html#/exam-runner" data-rankup-route="exam-runner" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-md">Open Paper</span>
+            </a>
+          </div>
+        </article>
+
+        <article data-category="nec" data-paper-id="nec-2080-b" data-paper-title="NEC Civil Registration Exam — Set B (2080 B.S.)" data-paper-code="NEC-CE-2080-B" data-paper-meta="100 MCQs" data-paper-size="1.8 MB" class="paper-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="paper-status-badge w-fit px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Cloud Only · 1.8 MB</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NEC Civil Registration Exam — Set B (2080 B.S.)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">NEC-CE-2080-B</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">100 MCQs · Unattempted</span>
+          </div>
+          <button type="button" data-download-paper="nec-2080-b" class="download-paper-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md">Download</span>
+          </button>
+        </article>
+
+        <article data-category="psc offline" data-paper-id="ppsc-bag-2080" data-paper-title="Provincial PSC (Bagmati) — Civil Level 6 (2080 B.S.)" data-paper-code="PPSC-BAG-2080" data-paper-meta="50 MCQs" data-paper-size="1.1 MB" class="paper-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="paper-status-badge w-fit px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Downloaded</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Provincial PSC (Bagmati) — Civil Level 6 (2080 B.S.)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">PPSC-BAG-2080</span>
+            <span aria-hidden="true">·</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">50 MCQs · Best 68%</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-view-offline="ppsc-bag-2080" class="view-offline-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">offline_pin</span>
+              <span data-design-text-token="label-md">View Offline</span>
+            </button>
+            <a href="../index.html#/exam-runner" data-rankup-route="exam-runner" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-md">Open Paper</span>
+            </a>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Dedicated Section: Downloaded for Offline Viewing -->
+      <section id="offline-library-section" aria-label="Downloaded for offline viewing" class="p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Downloaded for Offline Viewing</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved on this device for anytime offline study.</p>
+          </div>
+          <span id="offline-storage-pill" data-design-text-token="mono-md" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">4 · 6.1 MB</span>
+        </div>
+
+        <div id="offline-papers-list" class="flex flex-col gap-gutter-sm">
+          <div data-offline-item="psc-2081" class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Lok Sewa Civil Level 7 (2081)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PSC-CE-2081 · 1.6 MB</span>
+            </div>
+            <button type="button" data-view-offline="psc-2081" class="view-offline-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              <span>View</span>
+            </button>
+          </div>
+
+          <div data-offline-item="nec-2081-a" class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">NEC Civil Exam — Set A (2081)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC-CE-2081-A · 1.9 MB</span>
+            </div>
+            <button type="button" data-view-offline="nec-2081-a" class="view-offline-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              <span>View</span>
+            </button>
+          </div>
+
+          <div data-offline-item="psc-2080" class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Lok Sewa Gazetted III (2080)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PSC-CE-2080 · 1.5 MB</span>
+            </div>
+            <button type="button" data-view-offline="psc-2080" class="view-offline-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              <span>View</span>
+            </button>
+          </div>
+
+          <div data-offline-item="ppsc-bag-2080" class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Bagmati PSC Level 6 (2080)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PPSC-BAG-2080 · 1.1 MB</span>
+            </div>
+            <button type="button" data-view-offline="ppsc-bag-2080" class="view-offline-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              <span>View</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Primary Mobile Bottom Navigation (Exactly 5 Items) -->
+    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+  <script data-stitch-original-script="ebc40f158f4ae721===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+(function () {
+  var btn = document.getElementById("theme-toggle-btn");
+  var html = document.documentElement;
+  function sync() {
+    var isDark = html.classList.contains("dark");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(!isDark));
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      btn.querySelectorAll(".theme-toggle-icon").forEach(function (el) {
+        el.textContent = isDark ? "light_mode" : "dark_mode";
+      });
+    }
+    document.querySelectorAll('img[src*="rankup-mark-"]').forEach(function (img) {
+      img.setAttribute("src", isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png');
+    });
+  }
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var isDark = html.classList.contains("dark");
+      html.classList.toggle("dark", !isDark);
+      html.classList.toggle("light", isDark);
+      sync();
+    });
+  }
+  sync();
+})();
+</script>
+  <script>
+(function () {
+  var filterBtns = document.querySelectorAll(".paper-filter-btn");
+  var searchInput = document.getElementById("paper-search-input");
+  var cards = document.querySelectorAll(".paper-card");
+  var activeFilter = "all";
+  function applyFilters() {
+    var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    cards.forEach(function (card) {
+      var cats = card.getAttribute("data-category") || "";
+      var text = card.textContent.toLowerCase();
+      var matchesCat = activeFilter === "all" || cats.indexOf(activeFilter) !== -1;
+      var matchesQuery = !q || text.indexOf(q) !== -1;
+      card.hidden = !(matchesCat && matchesQuery);
+    });
+  }
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeFilter = btn.getAttribute("data-filter") || "all";
+      filterBtns.forEach(function (b) {
+        var isSelected = b === btn;
+        b.setAttribute("aria-pressed", String(isSelected));
+        b.className = isSelected ? "paper-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors" : "paper-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors";
+      });
+      applyFilters();
+    });
+  });
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+})();
+</script>
+  <!-- Offline Paper Viewer Modal -->
+  <div id="offline-viewer-modal" role="dialog" aria-modal="true" aria-labelledby="offline-viewer-title" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-gutter-md">
+    <div class="w-full max-w-[358px] rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Offline Ready</span>
+            <span id="offline-viewer-code" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">PSC-CE-2081</span>
+          </div>
+          <h2 id="offline-viewer-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Lok Sewa Civil Level 7 (2081)</h2>
+        </div>
+        <button id="offline-viewer-close" type="button" aria-label="Close offline viewer" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Sample Q1 · Structural</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Limiting neutral axis ratio (x<sub>u,max</sub>/d) for Fe 500 steel as per IS 456:2000 is:</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-secondary">Answer Key: 0.46</span>
+        </div>
+        <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Sample Q2 · Geotechnical</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Ratio of unconfined compressive strength to cohesion for pure clay (φ = 0):</p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-secondary">Answer Key: 2.0</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button id="offline-viewer-done" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">Close</button>
+        <a href="../index.html#/exam-runner" data-rankup-route="exam-runner" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+          <span>Practice Offline</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  var modal = document.getElementById("offline-viewer-modal");
+  var modalTitle = document.getElementById("offline-viewer-title");
+  var modalCode = document.getElementById("offline-viewer-code");
+  var closeBtn = document.getElementById("offline-viewer-close");
+  var doneBtn = document.getElementById("offline-viewer-done");
+  var offlineList = document.getElementById("offline-papers-list");
+  var storagePill = document.getElementById("offline-storage-pill");
+  var summaryPill = document.getElementById("downloaded-summary-pill");
+  var filterOfflineBtn = document.getElementById("filter-offline-btn");
+  var downloadedCount = 14;
+  var savedVisibleCount = 4;
+  var savedSizeMb = 6.1;
+  function openViewer(paperId) {
+    var card = document.querySelector('.paper-card[data-paper-id="' + paperId + '"]');
+    if (card && modalTitle && modalCode) {
+      modalTitle.textContent = card.getAttribute("data-paper-title") || "Past Paper";
+      modalCode.textContent = card.getAttribute("data-paper-code") || "";
+    }
+    if (modal) modal.hidden = false;
+  }
+  function closeViewer() {
+    if (modal) modal.hidden = true;
+  }
+  document.addEventListener("click", function (e) {
+    var viewBtn = e.target.closest("[data-view-offline]");
+    if (viewBtn) {
+      openViewer(viewBtn.getAttribute("data-view-offline"));
+      return;
+    }
+    var dlBtn = e.target.closest("[data-download-paper]");
+    if (dlBtn) {
+      var paperId = dlBtn.getAttribute("data-download-paper");
+      var card = document.querySelector('.paper-card[data-paper-id="' + paperId + '"]');
+      if (!card) return;
+      var cats = card.getAttribute("data-category") || "";
+      if (cats.indexOf("offline") === -1) {
+        card.setAttribute("data-category", (cats + " offline").trim());
+      }
+      var badge = card.querySelector(".paper-status-badge");
+      if (badge) {
+        badge.textContent = "Downloaded";
+        badge.className = "paper-status-badge px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm";
+      }
+      var actionWrap = document.createElement("div");
+      actionWrap.className = "grid grid-cols-2 gap-gutter-sm";
+      actionWrap.innerHTML = '<button type="button" data-view-offline="' + paperId + '" class="view-offline-btn w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md">' + '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">offline_pin</span>' + '<span>View Offline</span></button>' + '<a href="../index.html#/exam-runner" data-rankup-route="exam-runner" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">' + '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>' + '<span>Open Paper</span></a>';
+      dlBtn.replaceWith(actionWrap);
+      if (offlineList && !offlineList.querySelector('[data-offline-item="' + paperId + '"]')) {
+        var title = card.getAttribute("data-paper-title") || "";
+        var code = card.getAttribute("data-paper-code") || "";
+        var size = card.getAttribute("data-paper-size") || "1.8 MB";
+        var item = document.createElement("div");
+        item.setAttribute("data-offline-item", paperId);
+        item.className = "p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm";
+        item.innerHTML = '<div class="flex flex-col gap-0.5 min-w-0">' + '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">' + title + '</span>' + '<span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + code + ' · ' + size + '</span>' + '</div>' + '<button type="button" data-view-offline="' + paperId + '" class="view-offline-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shrink-0">' + '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>' + '<span>View</span></button>';
+        offlineList.appendChild(item);
+        downloadedCount += 1;
+        savedVisibleCount += 1;
+        savedSizeMb = Math.round((savedSizeMb + parseFloat(size)) * 10) / 10;
+        if (storagePill) storagePill.textContent = savedVisibleCount + " · " + savedSizeMb.toFixed(1) + " MB";
+        if (summaryPill) summaryPill.textContent = "18 Papers · " + downloadedCount + " Downloaded";
+        if (filterOfflineBtn) filterOfflineBtn.textContent = "Downloaded (" + downloadedCount + ")";
+      }
+    }
+  });
+  if (closeBtn) closeBtn.addEventListener("click", closeViewer);
+  if (doneBtn) doneBtn.addEventListener("click", closeViewer);
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeViewer();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal && !modal.hidden) closeViewer();
+  });
+})();
+</script>
+
+
+</body></html>

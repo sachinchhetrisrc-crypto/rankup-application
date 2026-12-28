@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Profile — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors shrink-0">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+        
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to My Hub</span>
+        </a>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+          My Profile
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Your candidate identity, NEC registration details, and onboarding verification.
+        </p>
+      </section>
+
+      <!-- First-Login Profile Setup & 15 Days Free Premium Reward Banner -->
+      <section id="m-setup-reward-banner" aria-label="Profile setup reward" class="p-gutter-md rounded-lg bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 border border-light-primary/40 dark:border-dark-primary/40 flex items-start gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Complete Profile Setup · Get 15 Days Free Premium</span>
+            <span id="m-setup-status-badge" class="px-gutter-sm py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary border border-light-primary/20 dark:border-dark-primary/20 font-label text-label-sm">First-Time Setup</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Signed in with Google? Add your phone, DOB, college, university, address, photo &amp; ID scan to unlock 15 days of free Premium.
+          </p>
+        </div>
+      </section>
+
+      <!-- Candidate Identity Card -->
+      <section aria-label="Candidate profile" class="p-gutter-lg rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <label for="m-profile-photo-upload" class="relative w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 cursor-pointer overflow-hidden">
+              <img id="m-profile-avatar-img" src alt="Profile photo" class="w-full h-full object-cover hidden">
+              <span id="m-profile-avatar-initials" data-design-text-token="title-lg" class="font-title text-title-lg">AA</span>
+              <span class="absolute bottom-0 inset-x-0 h-4 bg-black/50 text-white flex items-center justify-center">
+                <span class="material-symbols-outlined text-[11px]" aria-hidden="true">photo_camera</span>
+              </span>
+              <input id="m-profile-photo-upload" type="file" accept="image/*" class="sr-only">
+            </label>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <h2 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-light-on-surface dark:text-dark-on-surface truncate"><span id="m-profile-er-prefix" class="text-light-primary dark:text-dark-primary">Er. </span>Aarav Adhikari</h2>
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0" aria-label="NEC Registered">verified</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">aarav.adhikari@civilprep.np</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <a href="../index.html#/admin-panel" data-rankup-route="admin-panel" aria-label="Open Admin Console" title="Open Admin Console" class="w-9 h-9 rounded-md bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary border border-light-primary/30 dark:border-dark-primary/30 flex items-center justify-center shrink-0 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            </a>
+            <label for="m-profile-photo-upload" aria-label="Set profile photo" class="w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-center shrink-0 cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_a_photo</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs col-span-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Department</span>
+            <span id="m-profile-display-department" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">BE in Civil Engineering</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC Reg. No.</span>
+            <span id="m-profile-display-nec" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">12345</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">License Category</span>
+            <span id="m-profile-display-category" data-design-text-token="body-md" class="font-body text-body-md text-light-primary dark:text-dark-primary">Category A</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs col-span-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">College &amp; University</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Pulchowk Campus · Tribhuvan University</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile Setup Form (Social Login & First-Time Onboarding) -->
+      <section aria-label="Profile setup form" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Profile Setup Details</h2>
+          <span id="m-premium-pill" class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">15 Days Free</span>
+        </div>
+
+        <form id="m-profile-setup-form" class="flex flex-col gap-gutter-sm" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="m-setup-phone" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Mobile phone number</label>
+            <div class="flex items-stretch gap-gutter-sm">
+              <select aria-label="Country code" class="w-24 shrink-0 px-gutter-xs py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md">
+                <option value="+977" selected>NP +977</option>
+                <option value="+91">IN +91</option>
+                <option value="+1">US +1</option>
+              </select>
+              <input id="m-setup-phone" type="tel" value="9841234567" placeholder="98XXXXXXXX" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md tabular-nums">
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Date of birth</span>
+            <input id="m-setup-dob" type="date" value="2000-05-14" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Department</span>
+            <select id="m-setup-department" aria-label="Department" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <option value="BE in Civil Engineering" selected>BE in Civil Engineering</option>
+              <option value="BE in Electrical Engineering">BE in Electrical Engineering</option>
+              <option value="BE in Mechanical Engineering">BE in Mechanical Engineering</option>
+              <option value="BE in Computer Engineering">BE in Computer Engineering</option>
+              <option value="BE in Electronics &amp; Communication">BE in Electronics &amp; Communication</option>
+              <option value="BE in Architecture (B.Arch)">BE in Architecture (B.Arch)</option>
+              <option value="Other Engineering Department">Other Engineering Department</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Bachelor college</span>
+            <input id="m-setup-college" type="text" value="Pulchowk Campus" placeholder="Pulchowk Campus" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">University</span>
+            <select id="m-setup-university" aria-label="University" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <option value="TU" selected>Tribhuvan University</option>
+              <option value="KU">Kathmandu University</option>
+              <option value="PoU">Pokhara University</option>
+              <option value="PU">Purbanchal University</option>
+              <option value="Other">Other University</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Address</span>
+            <input id="m-setup-address" type="text" value="Lalitpur-3, Pulchowk, Bagmati" placeholder="Municipality, District" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">NEC number <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(Er.)</span></span>
+              <input id="m-setup-nec-number" type="text" inputmode="numeric" pattern="[0-9]*" value="12345" placeholder="e.g., 12345" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md tabular-nums">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">License category</span>
+              <select id="m-setup-nec-category" aria-label="License category" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+                <option value="Category A" selected>Category A</option>
+                <option value="Category B">Category B</option>
+                <option value="Category C">Category C</option>
+                <option value="Category D">Category D</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">College ID / NEC ID card scan</span>
+            <label for="m-setup-id-upload" class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">badge</span>
+                <span id="m-setup-id-filename" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Upload ID card scan</span>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-sm">Browse</span>
+              <input id="m-setup-id-upload" type="file" accept=".jpg,.jpeg,.png,.pdf" class="sr-only">
+            </label>
+          </div>
+
+          <button id="m-complete-setup-btn" type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspace_premium</span>
+            <span>Complete Setup &amp; Get 15 Days Free Premium</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Study Progress Summary -->
+      <section aria-label="Study readiness" class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Study Progress</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">14 Mocks</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Accuracy</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-primary dark:text-dark-primary">78%</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wrong Bank</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-error dark:text-dark-error">24 Qs</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Streak</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-tertiary dark:text-dark-tertiary">5 Days</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ID Verification & Security -->
+      <section aria-label="Verification and security" class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Verification &amp; Security</h2>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">College / NEC ID</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC-2026-0418</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Verified</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Connected Sign-In</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Google · Email &amp; Password</span>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preferences & Sync -->
+      <section aria-label="Preferences and sync" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Preferences &amp; Sync</h2>
+
+        <a href="../index.html#/subscription" data-rankup-route="subscription" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-primary/40 dark:border-dark-primary/40 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">workspace_premium</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Subscription &amp; Plans</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary dark:text-dark-primary">15 Days Free Premium · Manage</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">contrast</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Appearance</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dark or Light mode</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" id="m-theme-dark-btn" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Dark</button>
+            <button type="button" id="m-theme-light-btn" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Light</button>
+          </div>
+        </div>
+
+        <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">cloud_done</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Cloud Bank Sync</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1,240 Qs cached · 2m ago</span>
+            </div>
+          </div>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm">Sync</button>
+        </div>
+
+        <button type="button" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm text-left">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">lock_reset</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Change Password</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Shared Mobile Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+  <script data-stitch-original-script="15b922e5a4798c3c===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+(function () {
+  var darkBtn = document.getElementById("m-theme-dark-btn");
+  var lightBtn = document.getElementById("m-theme-light-btn");
+  var headerToggleBtn = document.getElementById("theme-toggle-btn");
+  var html = document.documentElement;
+  function syncThemeButtons() {
+    var isDark = html.classList.contains("dark");
+    if (darkBtn && lightBtn) {
+      darkBtn.className = isDark ? "px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" : "px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm";
+      lightBtn.className = !isDark ? "px-gutter-sm py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm" : "px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm";
+    }
+    if (headerToggleBtn) {
+      headerToggleBtn.setAttribute("aria-pressed", String(!isDark));
+      headerToggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      headerToggleBtn.querySelectorAll(".theme-toggle-icon").forEach(function (el) {
+        el.textContent = isDark ? "light_mode" : "dark_mode";
+      });
+    }
+    document.querySelectorAll('img[src*="rankup-mark-"]').forEach(function (img) {
+      img.setAttribute("src", isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png');
+    });
+  }
+  if (darkBtn) darkBtn.addEventListener("click", function () {
+    html.classList.add("dark");
+    html.classList.remove("light");
+    syncThemeButtons();
+  });
+  if (lightBtn) lightBtn.addEventListener("click", function () {
+    html.classList.remove("dark");
+    html.classList.add("light");
+    syncThemeButtons();
+  });
+  if (headerToggleBtn) {
+    headerToggleBtn.addEventListener("click", function () {
+      var isDark = html.classList.contains("dark");
+      html.classList.toggle("dark", !isDark);
+      html.classList.toggle("light", isDark);
+      syncThemeButtons();
+    });
+  }
+  syncThemeButtons();
+  var necInput = document.getElementById("m-setup-nec-number");
+  var erPrefix = document.getElementById("m-profile-er-prefix");
+  var displayNec = document.getElementById("m-profile-display-nec");
+  if (necInput && erPrefix) {
+    var syncEr = function syncEr() {
+      var val = necInput.value.trim();
+      erPrefix.hidden = !val;
+      if (displayNec) displayNec.textContent = val || "Not provided";
+    };
+    necInput.addEventListener("input", syncEr);
+    syncEr();
+  }
+  var deptSelect = document.getElementById("m-setup-department");
+  var displayDept = document.getElementById("m-profile-display-department");
+  if (deptSelect && displayDept) {
+    deptSelect.addEventListener("change", function () {
+      displayDept.textContent = deptSelect.value;
+    });
+  }
+  var catSelect = document.getElementById("m-setup-nec-category");
+  var displayCat = document.getElementById("m-profile-display-category");
+  if (catSelect && displayCat) {
+    catSelect.addEventListener("change", function () {
+      displayCat.textContent = catSelect.value;
+    });
+  }
+  var photoInput = document.getElementById("m-profile-photo-upload");
+  var avatarImg = document.getElementById("m-profile-avatar-img");
+  var avatarInitials = document.getElementById("m-profile-avatar-initials");
+  if (photoInput && avatarImg && avatarInitials) {
+    photoInput.addEventListener("change", function () {
+      var file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        avatarImg.src = e.target.result;
+        avatarImg.classList.remove("hidden");
+        avatarInitials.classList.add("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  var idInput = document.getElementById("m-setup-id-upload");
+  var idName = document.getElementById("m-setup-id-filename");
+  if (idInput && idName) {
+    idInput.addEventListener("change", function () {
+      if (idInput.files && idInput.files[0]) idName.textContent = idInput.files[0].name;
+    });
+  }
+  var setupForm = document.getElementById("m-profile-setup-form");
+  if (setupForm) {
+    setupForm.addEventListener("submit", function () {
+      var badge = document.getElementById("m-setup-status-badge");
+      var pill = document.getElementById("m-premium-pill");
+      var btn = document.getElementById("m-complete-setup-btn");
+      if (badge) badge.textContent = "15 Days Premium Active";
+      if (pill) pill.textContent = "Active · 15 Days";
+      if (btn) btn.querySelector("span:last-child").textContent = "Setup Complete · 15 Days Free Premium Unlocked";
+    });
+  }
+})();
+</script>
+  <script>
+(function () {
+  var btn = document.getElementById('profile-menu-btn');
+  var menu = document.getElementById('profile-dropdown-menu');
+  if (!btn || !menu) return;
+  function closeMenu() {
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.hidden) openMenu();else closeMenu();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !e.target.closest('[data-profile-menu-root]')) {
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) {
+      closeMenu();
+      btn.focus();
+    }
+  });
+  menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+    item.addEventListener('click', function () {
+      closeMenu();
+    });
+  });
+})();
+</script>
+
+
+</body></html>

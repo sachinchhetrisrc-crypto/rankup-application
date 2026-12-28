@@ -1,0 +1,757 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bookmarks &amp; Notes (Mobile · Dark) — RankUp</title>
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Back & Title -->
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to My Hub</span>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Bookmarks &amp; Notes</h1>
+          <span id="header-saved-summary" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm whitespace-nowrap">4 Saved</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Saved MCQs, IS/IRC clauses, and study notes synced offline.</p>
+      </div>
+
+      <!-- Compact Library Metrics -->
+      <section aria-label="Saved library summary" class="p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Saved Library</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bookmarked MCQs</span>
+            <span id="summary-mcq-count" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">4</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Personal Notes</span>
+            <span id="summary-note-count" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-secondary-container dark:text-dark-secondary">3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filter Chips -->
+      <section aria-label="Filter bookmarks and notes" class="flex flex-col gap-gutter-sm">
+        <div class="relative w-full">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="bookmark-search-input" type="search" placeholder="Search saved MCQs or notes..." aria-label="Search bookmarks and notes" class="w-full pl-9 pr-9 py-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <button id="clear-search-btn" type="button" aria-label="Clear search" class="absolute right-2 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-6 h-6 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" hidden>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Saved item categories">
+          <button type="button" data-filter="all" aria-pressed="true" class="bookmark-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">All (<span data-count="all">4</span>)</button>
+          <button type="button" data-filter="mcq" aria-pressed="false" class="bookmark-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">MCQs (<span data-count="mcq">4</span>)</button>
+          <button type="button" data-filter="note" aria-pressed="false" class="bookmark-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Notes (<span data-count="note">3</span>)</button>
+        </div>
+
+        <select id="subject-filter-select" aria-label="Filter by subject" class="w-full px-gutter-md py-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <option value="all">All Subjects</option>
+          <option value="Structural &amp; RCC">Structural &amp; RCC</option>
+          <option value="Geotechnical Engg">Geotechnical Engg</option>
+          <option value="Transportation">Transportation</option>
+          <option value="Hydraulics">Hydraulics</option>
+          <option value="Surveying">Surveying</option>
+        </select>
+      </section>
+
+      <!-- Saved Items List -->
+      <section aria-label="Saved items list" class="flex flex-col gap-gutter-md" id="bookmarks-list">
+
+        <article data-id="q1" data-category="mcq note rcc" data-subject="Structural &amp; RCC" class="bookmark-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="w-fit px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Structural &amp; RCC</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Minimum eccentricity for reinforced concrete columns</h2>
+            </div>
+            <button type="button" class="bookmark-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Remove bookmark" title="Remove bookmark">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <div class="note-display p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-secondary-container dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">sticky_note_2</span>
+              <p data-design-text-token="body-sm" class="note-text font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">e_min = L/500 + D/30 (≥ 20 mm). Verify both axes.</p>
+            </div>
+            <button type="button" class="edit-note-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Edit note" title="Edit note">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <div class="note-editor flex flex-col gap-gutter-sm" hidden>
+            <textarea rows="2" class="note-editor-input w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" placeholder="Add formula, clause, or memory cue..."></textarea>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" class="cancel-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Cancel</button>
+              <button type="button" class="save-inline-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Save Note</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="card-meta font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">IS 456:2000</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="review-mcq-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-sm">Review</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article data-id="q2" data-category="mcq note" data-subject="Geotechnical Engg" class="bookmark-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="w-fit px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Geotechnical Engg</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Water table rise effect on Terzaghi&#39;s bearing capacity</h2>
+            </div>
+            <button type="button" class="bookmark-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Remove bookmark" title="Remove bookmark">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <div class="note-display p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-secondary-container dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">sticky_note_2</span>
+              <p data-design-text-token="body-sm" class="note-text font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">At footing base R_w2 = 0.5; at ground level both R_w1 &amp; R_w2 = 0.5.</p>
+            </div>
+            <button type="button" class="edit-note-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Edit note" title="Edit note">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <div class="note-editor flex flex-col gap-gutter-sm" hidden>
+            <textarea rows="2" class="note-editor-input w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" placeholder="Add formula, clause, or memory cue..."></textarea>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" class="cancel-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Cancel</button>
+              <button type="button" class="save-inline-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Save Note</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="card-meta font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">PSC Level 7</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="review-mcq-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-sm">Review</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article data-id="q3" data-category="mcq" data-subject="Transportation" class="bookmark-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="w-fit px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Transportation</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Stopping Sight Distance on two-way undivided road</h2>
+            </div>
+            <button type="button" class="bookmark-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Remove bookmark" title="Remove bookmark">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <div class="note-display p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-sm" hidden>
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-secondary-container dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">sticky_note_2</span>
+              <p data-design-text-token="body-sm" class="note-text font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty"></p>
+            </div>
+            <button type="button" class="edit-note-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Edit note" title="Edit note">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <div class="note-editor flex flex-col gap-gutter-sm" hidden>
+            <textarea rows="2" class="note-editor-input w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" placeholder="Add formula, clause, or memory cue..."></textarea>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" class="cancel-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Cancel</button>
+              <button type="button" class="save-inline-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Save Note</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="card-meta font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">IRC 73 · 2080</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="review-mcq-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-sm">Review</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article data-id="q4" data-category="mcq note" data-subject="Hydraulics" class="bookmark-card p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="w-fit px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Hydraulics</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Critical depth and minimum specific energy in a rectangular channel</h2>
+            </div>
+            <button type="button" class="bookmark-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Remove bookmark" title="Remove bookmark">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+            </button>
+          </div>
+          <div class="note-display p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-secondary-container dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">sticky_note_2</span>
+              <p data-design-text-token="body-sm" class="note-text font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">y_c = (q^2 / g)^(1/3), and minimum specific energy E_min = 1.5 * y_c.</p>
+            </div>
+            <button type="button" class="edit-note-btn inline-flex items-center justify-center w-7 h-7 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" aria-label="Edit note" title="Edit note">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <div class="note-editor flex flex-col gap-gutter-sm" hidden>
+            <textarea rows="2" class="note-editor-input w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" placeholder="Add formula, clause, or memory cue..."></textarea>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" class="cancel-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Cancel</button>
+              <button type="button" class="save-inline-note-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Save Note</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-md" class="card-meta font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC Set A · 2081</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="review-mcq-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary hover:text-light-on-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-sm">Review</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Empty Filter State -->
+        <div id="bookmarks-empty-state" class="p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col items-center text-center gap-gutter-sm" hidden>
+          <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">bookmarks</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">No matching saved items</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Try another keyword or clear your active filters.</p>
+          <button id="reset-filters-btn" type="button" class="mt-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Reset Filters</button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Primary Mobile Bottom Navigation (Exactly 5 Items) -->
+    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Quick Review Modal -->
+  <div id="review-modal" class="fixed inset-0 z-50 bg-dark-scrim/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="review-modal-title" hidden>
+    <div class="w-full max-w-[366px] rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-xl flex flex-col">
+      <div class="p-gutter-lg border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span id="review-modal-subject" data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Structural &amp; RCC</span>
+            <span id="review-modal-code" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">IS 456:2000</span>
+          </div>
+          <h2 id="review-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Question Review</h2>
+        </div>
+        <button id="close-review-modal-btn" type="button" aria-label="Close review modal" class="p-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <p id="review-modal-stem" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty"></p>
+
+        <div id="review-modal-options" class="flex flex-col gap-gutter-xs"></div>
+
+        <div id="review-modal-explanation-box" class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs" hidden>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Explanation &amp; Code Reference</span>
+          <p id="review-modal-explanation" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty"></p>
+        </div>
+
+        <div id="review-modal-note-box" class="p-gutter-md rounded-md bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 flex items-start gap-gutter-sm" hidden>
+          <span class="material-symbols-outlined text-[18px] text-light-on-secondary-container dark:text-dark-secondary shrink-0 mt-0.5" aria-hidden="true">sticky_note_2</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Your Personal Note</span>
+            <p id="review-modal-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+        <button id="reveal-answer-btn" type="button" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Show Answer</button>
+        <button id="next-review-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span>Next MCQ</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Toast -->
+  <div id="action-toast" role="status" aria-live="polite" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-[358px] w-max px-gutter-lg py-gutter-sm rounded-full bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface shadow-lg flex items-center gap-gutter-md font-label text-label-sm" hidden>
+    <span id="action-toast-text">Saved</span>
+    <button id="action-toast-undo" type="button" class="text-light-inverse-primary dark:text-dark-inverse-primary font-label text-label-sm underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" hidden>Undo</button>
+  </div>
+
+  <script data-stitch-original-script="ebc40f158f4ae721===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+(function () {
+  var btn = document.getElementById("theme-toggle-btn");
+  var html = document.documentElement;
+  function sync() {
+    var isDark = html.classList.contains("dark");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(!isDark));
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      btn.querySelectorAll(".theme-toggle-icon").forEach(function (el) {
+        el.textContent = isDark ? "light_mode" : "dark_mode";
+      });
+    }
+    document.querySelectorAll('img[src*="rankup-mark-"]').forEach(function (img) {
+      img.setAttribute("src", isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png');
+    });
+  }
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var isDark = html.classList.contains("dark");
+      html.classList.toggle("dark", !isDark);
+      html.classList.toggle("light", isDark);
+      sync();
+    });
+  }
+  sync();
+})();
+</script>
+  <script>
+(function () {
+  var listEl = document.getElementById("bookmarks-list");
+  var emptyStateEl = document.getElementById("bookmarks-empty-state");
+  var filterBtns = document.querySelectorAll(".bookmark-filter-btn");
+  var subjectSelect = document.getElementById("subject-filter-select");
+  var searchInput = document.getElementById("bookmark-search-input");
+  var clearSearchBtn = document.getElementById("clear-search-btn");
+  var resetFiltersBtn = document.getElementById("reset-filters-btn");
+  var toastEl = document.getElementById("action-toast");
+  var toastTextEl = document.getElementById("action-toast-text");
+  var toastUndoBtn = document.getElementById("action-toast-undo");
+  var toastTimer = null;
+  var lastRemovedCard = null;
+  var lastRemovedNextSibling = null;
+  var reviewModal = document.getElementById("review-modal");
+  var closeReviewModalBtn = document.getElementById("close-review-modal-btn");
+  var reviewSubjectEl = document.getElementById("review-modal-subject");
+  var reviewCodeEl = document.getElementById("review-modal-code");
+  var reviewTitleEl = document.getElementById("review-modal-title");
+  var reviewStemEl = document.getElementById("review-modal-stem");
+  var reviewOptionsEl = document.getElementById("review-modal-options");
+  var reviewExpBoxEl = document.getElementById("review-modal-explanation-box");
+  var reviewExpEl = document.getElementById("review-modal-explanation");
+  var reviewNoteBoxEl = document.getElementById("review-modal-note-box");
+  var reviewNoteEl = document.getElementById("review-modal-note");
+  var revealAnswerBtn = document.getElementById("reveal-answer-btn");
+  var nextReviewBtn = document.getElementById("next-review-btn");
+  var activeFilter = "all";
+  var currentReviewId = null;
+  var mcqBank = {
+    q1: {
+      subject: "Structural & RCC",
+      code: "IS 456:2000 · NEC 2081",
+      title: "Minimum eccentricity for reinforced concrete columns",
+      stem: "As per IS 456:2000 (Cl. 25.4), all reinforced concrete columns shall be designed for a minimum eccentricity equal to:",
+      options: ["Unsupported length / 500 + lateral dimension / 30, subject to a minimum of 20 mm", "Unsupported length / 400 + lateral dimension / 20, subject to a minimum of 15 mm", "Effective length / 500 + lateral dimension / 30, subject to a minimum of 25 mm", "Unsupported length / 300 + lateral dimension / 30, subject to a minimum of 20 mm"],
+      correct: 0,
+      explanation: "IS 456:2000 Cl. 25.4 specifies e_min = (l / 500) + (D / 30), subject to a minimum of 20 mm, where l is the unsupported length and D is the lateral dimension in the plane of bending."
+    },
+    q2: {
+      subject: "Geotechnical Engg",
+      code: "PSC Level 7 · 2080",
+      title: "Water table rise effect on Terzaghi's bearing capacity",
+      stem: "When the groundwater table rises up to the ground surface in a cohesionless soil, Terzaghi's ultimate bearing capacity of a strip footing decreases approximately by:",
+      options: ["25%", "50%", "75%", "No change"],
+      correct: 1,
+      explanation: "For cohesionless soil (c = 0), both overburden term (R_w1) and unit weight term (R_w2) reduce to 0.5 when the water table reaches ground level, cutting ultimate bearing capacity roughly in half."
+    },
+    q3: {
+      subject: "Transportation",
+      code: "IRC 73 · 2080",
+      title: "Stopping Sight Distance on two-way undivided road",
+      stem: "According to IRC 73, the Stopping Sight Distance (SSD) for a two-way traffic single-lane undivided road is taken as:",
+      options: ["Equal to SSD for one-way traffic", "1.5 times SSD", "2 times SSD", "Intermediate Sight Distance (2 × SSD)"],
+      correct: 2,
+      explanation: "On a single-lane road with two-way traffic, two opposing vehicles must both be able to stop before colliding, so required sight distance = 2 × SSD."
+    },
+    q4: {
+      subject: "Hydraulics",
+      code: "NEC Set A · 2081",
+      title: "Critical depth and minimum specific energy in a rectangular channel",
+      stem: "In a rectangular open channel carrying discharge per unit width q, the ratio of minimum specific energy (E_min) to critical depth (y_c) is:",
+      options: ["1.0", "1.25", "1.5", "2.0"],
+      correct: 2,
+      explanation: "For a rectangular channel, y_c = (q^2 / g)^(1/3) and critical velocity head is y_c / 2, giving E_min = y_c + y_c / 2 = 1.5 y_c."
+    }
+  };
+  function showToast(msg, undoCallback) {
+    if (!toastEl || !toastTextEl) return;
+    toastTextEl.textContent = msg;
+    if (toastUndoBtn) {
+      toastUndoBtn.hidden = !undoCallback;
+      toastUndoBtn.onclick = function () {
+        if (undoCallback) undoCallback();
+        toastEl.hidden = true;
+      };
+    }
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.hidden = true;
+    }, 4500);
+  }
+  function updateCounts() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".bookmark-card"));
+    var total = cards.length;
+    var mcqCount = cards.filter(function (c) {
+      return (c.getAttribute("data-category") || "").indexOf("mcq") !== -1;
+    }).length;
+    var noteCount = cards.filter(function (c) {
+      return (c.getAttribute("data-category") || "").indexOf("note") !== -1;
+    }).length;
+    var headerSummary = document.getElementById("header-saved-summary");
+    if (headerSummary) headerSummary.textContent = total + " Saved";
+    var sumMcq = document.getElementById("summary-mcq-count");
+    var sumNote = document.getElementById("summary-note-count");
+    if (sumMcq) sumMcq.textContent = String(mcqCount);
+    if (sumNote) sumNote.textContent = String(noteCount);
+    var cAll = document.querySelector('[data-count="all"]');
+    var cMcq = document.querySelector('[data-count="mcq"]');
+    var cNote = document.querySelector('[data-count="note"]');
+    if (cAll) cAll.textContent = String(total);
+    if (cMcq) cMcq.textContent = String(mcqCount);
+    if (cNote) cNote.textContent = String(noteCount);
+  }
+  function applyFilters() {
+    var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    var subj = subjectSelect ? subjectSelect.value : "all";
+    if (clearSearchBtn) clearSearchBtn.hidden = q.length === 0;
+    var cards = document.querySelectorAll(".bookmark-card");
+    var visibleCount = 0;
+    cards.forEach(function (card) {
+      var cats = card.getAttribute("data-category") || "";
+      var cardSubj = card.getAttribute("data-subject") || "";
+      var text = card.textContent.toLowerCase();
+      var matchesCat = activeFilter === "all" || cats.indexOf(activeFilter) !== -1;
+      var matchesSubj = subj === "all" || cardSubj === subj;
+      var matchesQuery = !q || text.indexOf(q) !== -1;
+      var show = matchesCat && matchesSubj && matchesQuery;
+      card.hidden = !show;
+      if (show) visibleCount++;
+    });
+    if (emptyStateEl) {
+      emptyStateEl.hidden = visibleCount > 0;
+    }
+  }
+  function setActiveFilterButton(targetFilter) {
+    activeFilter = targetFilter;
+    filterBtns.forEach(function (b) {
+      var isSelected = (b.getAttribute("data-filter") || "all") === targetFilter;
+      b.setAttribute("aria-pressed", String(isSelected));
+      b.className = isSelected ? "bookmark-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" : "bookmark-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+    });
+  }
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setActiveFilterButton(btn.getAttribute("data-filter") || "all");
+      applyFilters();
+    });
+  });
+  if (subjectSelect) {
+    subjectSelect.addEventListener("change", applyFilters);
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", applyFilters);
+  }
+  if (clearSearchBtn && searchInput) {
+    clearSearchBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      applyFilters();
+      searchInput.focus();
+    });
+  }
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener("click", function () {
+      if (searchInput) searchInput.value = "";
+      if (subjectSelect) {
+        subjectSelect.value = "all";
+        subjectSelect.dispatchEvent(new Event("change", {
+          bubbles: true
+        }));
+      }
+      setActiveFilterButton("all");
+      applyFilters();
+    });
+  }
+  function bindCardEvents(card) {
+    var bookmarkBtn = card.querySelector(".bookmark-toggle-btn");
+    var editNoteBtn = card.querySelector(".edit-note-btn");
+    var noteDisplay = card.querySelector(".note-display");
+    var noteTextEl = card.querySelector(".note-text");
+    var noteEditor = card.querySelector(".note-editor");
+    var noteEditorInput = card.querySelector(".note-editor-input");
+    var cancelNoteBtn = card.querySelector(".cancel-note-btn");
+    var saveInlineNoteBtn = card.querySelector(".save-inline-note-btn");
+    var reviewBtn = card.querySelector(".review-mcq-btn");
+    if (bookmarkBtn) {
+      bookmarkBtn.addEventListener("click", function () {
+        lastRemovedCard = card;
+        lastRemovedNextSibling = card.nextElementSibling;
+        card.remove();
+        updateCounts();
+        applyFilters();
+        showToast("Removed from saved library", function () {
+          if (!lastRemovedCard || !listEl) return;
+          if (lastRemovedNextSibling && lastRemovedNextSibling.parentNode === listEl) {
+            listEl.insertBefore(lastRemovedCard, lastRemovedNextSibling);
+          } else if (emptyStateEl) {
+            listEl.insertBefore(lastRemovedCard, emptyStateEl);
+          } else {
+            listEl.appendChild(lastRemovedCard);
+          }
+          updateCounts();
+          applyFilters();
+        });
+      });
+    }
+    function openInlineEditor() {
+      if (!noteEditor || !noteEditorInput) return;
+      noteEditorInput.value = noteTextEl ? noteTextEl.textContent.trim() : "";
+      if (noteDisplay) noteDisplay.hidden = true;
+      noteEditor.hidden = false;
+      noteEditorInput.focus();
+    }
+    if (editNoteBtn) editNoteBtn.addEventListener("click", openInlineEditor);
+    if (cancelNoteBtn) {
+      cancelNoteBtn.addEventListener("click", function () {
+        if (noteEditor) noteEditor.hidden = true;
+        if (noteDisplay && noteTextEl && noteTextEl.textContent.trim()) {
+          noteDisplay.hidden = false;
+        }
+      });
+    }
+    if (saveInlineNoteBtn) {
+      saveInlineNoteBtn.addEventListener("click", function () {
+        var val = noteEditorInput ? noteEditorInput.value.trim() : "";
+        var cats = (card.getAttribute("data-category") || "").split(/\s+/).filter(Boolean);
+        if (val) {
+          if (noteTextEl) noteTextEl.textContent = val;
+          if (noteDisplay) noteDisplay.hidden = false;
+          if (cats.indexOf("note") === -1) cats.push("note");
+          showToast("Study note updated");
+        } else {
+          if (noteTextEl) noteTextEl.textContent = "";
+          if (noteDisplay) noteDisplay.hidden = true;
+          cats = cats.filter(function (c) {
+            return c !== "note";
+          });
+          showToast("Note cleared");
+        }
+        card.setAttribute("data-category", cats.join(" "));
+        if (noteEditor) noteEditor.hidden = true;
+        updateCounts();
+        applyFilters();
+      });
+    }
+    if (reviewBtn) {
+      reviewBtn.addEventListener("click", function () {
+        var qId = card.getAttribute("data-id");
+        openReviewModal(qId, noteTextEl ? noteTextEl.textContent.trim() : "");
+      });
+    }
+  }
+  function openReviewModal(qId, personalNote) {
+    var q = mcqBank[qId];
+    if (!q || !reviewModal) return;
+    currentReviewId = qId;
+    if (reviewSubjectEl) reviewSubjectEl.textContent = q.subject;
+    if (reviewCodeEl) reviewCodeEl.textContent = q.code;
+    if (reviewTitleEl) reviewTitleEl.textContent = q.title;
+    if (reviewStemEl) reviewStemEl.textContent = q.stem;
+    if (reviewExpEl) reviewExpEl.textContent = q.explanation;
+    if (reviewExpBoxEl) reviewExpBoxEl.hidden = true;
+    if (reviewNoteBoxEl && reviewNoteEl) {
+      if (personalNote) {
+        reviewNoteEl.textContent = personalNote;
+        reviewNoteBoxEl.hidden = false;
+      } else {
+        reviewNoteBoxEl.hidden = true;
+      }
+    }
+    if (reviewOptionsEl) {
+      reviewOptionsEl.innerHTML = "";
+      var letters = ["A", "B", "C", "D"];
+      q.options.forEach(function (optText, idx) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "review-option-btn w-full text-left px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm flex items-start gap-gutter-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+        btn.innerHTML = '<span class="font-mono text-mono-md font-semibold shrink-0">' + letters[idx] + '.</span><span>' + optText + '</span>';
+        btn.addEventListener("click", function () {
+          revealReviewAnswer(idx);
+        });
+        reviewOptionsEl.appendChild(btn);
+      });
+    }
+    reviewModal.hidden = false;
+  }
+  function revealReviewAnswer(selectedIdx) {
+    var q = mcqBank[currentReviewId];
+    if (!q || !reviewOptionsEl) return;
+    var btns = reviewOptionsEl.querySelectorAll(".review-option-btn");
+    btns.forEach(function (b, idx) {
+      if (idx === q.correct) {
+        b.className = "review-option-btn w-full text-left px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container border border-light-secondary dark:border-dark-secondary text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-body-sm flex items-start gap-gutter-sm";
+      } else if (idx === selectedIdx && selectedIdx !== q.correct) {
+        b.className = "review-option-btn w-full text-left px-gutter-md py-gutter-sm rounded-md bg-light-error-container dark:bg-dark-error-container border border-light-error dark:border-dark-error text-light-on-error-container dark:text-dark-on-error-container font-body text-body-sm flex items-start gap-gutter-sm";
+      }
+    });
+    if (reviewExpBoxEl) reviewExpBoxEl.hidden = false;
+  }
+  if (revealAnswerBtn) {
+    revealAnswerBtn.addEventListener("click", function () {
+      revealReviewAnswer(-1);
+    });
+  }
+  if (nextReviewBtn) {
+    nextReviewBtn.addEventListener("click", function () {
+      var keys = Object.keys(mcqBank);
+      var idx = keys.indexOf(currentReviewId);
+      var nextKey = keys[(idx + 1) % keys.length];
+      var card = document.querySelector('.bookmark-card[data-id="' + nextKey + '"]');
+      var noteEl = card ? card.querySelector(".note-text") : null;
+      openReviewModal(nextKey, noteEl ? noteEl.textContent.trim() : "");
+    });
+  }
+  if (closeReviewModalBtn && reviewModal) {
+    closeReviewModalBtn.addEventListener("click", function () {
+      reviewModal.hidden = true;
+    });
+    reviewModal.addEventListener("click", function (e) {
+      if (e.target === reviewModal) reviewModal.hidden = true;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !reviewModal.hidden) reviewModal.hidden = true;
+    });
+  }
+  function setupAnchoredSelects() {
+    document.querySelectorAll("select").forEach(function (sel) {
+      if (sel.dataset.anchoredInit === "true") return;
+      sel.dataset.anchoredInit = "true";
+      var wrap = document.createElement("div");
+      wrap.className = "relative w-full";
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+      sel.classList.add("sr-only");
+      sel.tabIndex = -1;
+      var trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-body text-body-sm text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+      trigger.setAttribute("aria-haspopup", "listbox");
+      trigger.setAttribute("aria-expanded", "false");
+      var labelSpan = document.createElement("span");
+      labelSpan.className = "truncate";
+      var iconSpan = document.createElement("span");
+      iconSpan.className = "material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0";
+      iconSpan.setAttribute("aria-hidden", "true");
+      iconSpan.textContent = "expand_more";
+      trigger.appendChild(labelSpan);
+      trigger.appendChild(iconSpan);
+      wrap.appendChild(trigger);
+      var menu = document.createElement("ul");
+      menu.setAttribute("role", "listbox");
+      menu.className = "absolute left-0 right-0 top-full mt-1 z-40 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg py-1";
+      menu.hidden = true;
+      wrap.appendChild(menu);
+      function syncLabel() {
+        var opt = sel.options[sel.selectedIndex];
+        labelSpan.textContent = opt ? opt.text : "";
+        menu.querySelectorAll('[role="option"]').forEach(function (li, i) {
+          var isSel = i === sel.selectedIndex;
+          li.setAttribute("aria-selected", String(isSel));
+          li.className = isSel ? "px-gutter-md py-gutter-xs font-body text-body-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary cursor-pointer" : "px-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container cursor-pointer";
+        });
+      }
+      Array.prototype.slice.call(sel.options).forEach(function (opt, idx) {
+        var li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.textContent = opt.text;
+        li.addEventListener("click", function (e) {
+          e.stopPropagation();
+          sel.selectedIndex = idx;
+          sel.dispatchEvent(new Event("change", {
+            bubbles: true
+          }));
+          syncLabel();
+          menu.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        });
+        menu.appendChild(li);
+      });
+      sel.addEventListener("change", syncLabel);
+      syncLabel();
+      trigger.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var willOpen = menu.hidden;
+        document.querySelectorAll('ul[role="listbox"]').forEach(function (ul) {
+          ul.hidden = true;
+        });
+        menu.hidden = !willOpen;
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+      document.addEventListener("click", function (e) {
+        if (!menu.hidden && !wrap.contains(e.target)) {
+          menu.hidden = true;
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+  }
+  document.querySelectorAll(".bookmark-card").forEach(bindCardEvents);
+  setupAnchoredSelects();
+  updateCounts();
+  applyFilters();
+})();
+</script>
+
+
+</body></html>

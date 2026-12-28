@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Exam Readiness &amp; Analytics Hub (Web) — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Top Navigation Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-9 h-9 object-contain shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+            <a href="../index.html#/home" data-rankup-route="home" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+            </a>
+            <a href="../index.html#/practice" data-rankup-route="practice" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+            </a>
+            <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload</span>
+            </a>
+            <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mock</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+          </span>
+          <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container overflow-hidden">
+            <img src="../assets/user-avatar.jpg" alt="Er. Aarav Adhikari" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to My Hub</span>
+          </a>
+          
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Exam Readiness &amp; Analytics Hub</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Diagnose chapter mastery, pacing efficiency, and projected cutoff margin across your last 8 full-length mocks.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums px-gutter-md py-gutter-xs rounded-full bg-light-tertiary/15 dark:bg-dark-tertiary/20 text-light-tertiary dark:text-dark-tertiary border border-light-tertiary/40 dark:border-dark-tertiary/40">
+            +9.4% Above Cutoff
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            Updated Dec 26
+          </span>
+        </div>
+      </div>
+
+      <!-- Top 4-KPI Summary Strip -->
+      <section aria-label="Readiness summary metrics" class="grid grid-cols-12 gap-gutter-lg">
+        <div class="col-span-6 lg:col-span-3 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Readiness Score</span>
+          <div class="flex items-baseline justify-between gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md font-mono tabular-nums text-light-primary dark:text-dark-primary">81.4%</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-tertiary dark:text-dark-tertiary">+4.2% (7d)</span>
+          </div>
+        </div>
+        <div class="col-span-6 lg:col-span-3 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Predicted Cutoff</span>
+          <div class="flex items-baseline justify-between gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md font-mono tabular-nums text-light-on-surface dark:text-dark-on-surface">72.0%</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">±2.4% band</span>
+          </div>
+        </div>
+        <div class="col-span-6 lg:col-span-3 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Avg Pace / Question</span>
+          <div class="flex items-baseline justify-between gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md font-mono tabular-nums text-light-on-surface dark:text-dark-on-surface">41.2s</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-tertiary dark:text-dark-tertiary">Target &lt;45s</span>
+          </div>
+        </div>
+        <div class="col-span-6 lg:col-span-3 p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Chapters Mastered</span>
+          <div class="flex items-baseline justify-between gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md font-mono tabular-nums text-light-on-surface dark:text-dark-on-surface">7 / 10</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-warning">1 high-wt weak</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Row 2: 10-Chapter Mastery Heatmap (8 cols) + Weakest High-Weight Chapter Remediation Card (4 cols) -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- 10-Chapter Mastery Heatmap -->
+        <section aria-label="10-chapter mastery heatmap" class="col-span-12 lg:col-span-8 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">10-Chapter Mastery Heatmap</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Weighted by NEC &amp; Lok Sewa syllabus share (100% total).</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="w-2.5 h-2.5 rounded-sm bg-light-tertiary dark:bg-dark-tertiary"></span> ≥80%
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="w-2.5 h-2.5 rounded-sm bg-light-primary dark:bg-dark-primary"></span> 65–79%
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="w-2.5 h-2.5 rounded-sm bg-warning"></span> &lt;65%
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+            <!-- Ch 1 -->
+            <div class="p-gutter-md rounded-md bg-light-tertiary/15 dark:bg-dark-tertiary/20 border border-light-tertiary/40 dark:border-dark-tertiary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 01</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Strength of Materials</span>
+              <span class="font-mono text-title-md tabular-nums text-light-tertiary dark:text-dark-tertiary">88%</span>
+            </div>
+            <!-- Ch 2 -->
+            <div class="p-gutter-md rounded-md bg-light-primary/15 dark:bg-dark-primary/20 border border-light-primary/40 dark:border-dark-primary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 02</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Structural Analysis</span>
+              <span class="font-mono text-title-md tabular-nums text-light-primary dark:text-dark-primary">76%</span>
+            </div>
+            <!-- Ch 3 -->
+            <div class="p-gutter-md rounded-md bg-light-tertiary/15 dark:bg-dark-tertiary/20 border border-light-tertiary/40 dark:border-dark-tertiary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 03</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">12% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">RCC &amp; Steel Design</span>
+              <span class="font-mono text-title-md tabular-nums text-light-tertiary dark:text-dark-tertiary">82%</span>
+            </div>
+            <!-- Ch 4 (Weakest High-Weight) -->
+            <div class="p-gutter-md rounded-md bg-warning/20 border border-warning/60 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-on-warning dark:text-warning font-semibold">CH 04</span>
+                <span class="font-mono text-mono-sm text-on-warning dark:text-warning font-semibold">14% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Soil &amp; Foundation</span>
+              <span class="font-mono text-title-md tabular-nums text-on-warning dark:text-warning font-semibold">58%</span>
+            </div>
+            <!-- Ch 5 -->
+            <div class="p-gutter-md rounded-md bg-light-tertiary/15 dark:bg-dark-tertiary/20 border border-light-tertiary/40 dark:border-dark-tertiary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 05</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Fluid Mechanics</span>
+              <span class="font-mono text-title-md tabular-nums text-light-tertiary dark:text-dark-tertiary">84%</span>
+            </div>
+            <!-- Ch 6 -->
+            <div class="p-gutter-md rounded-md bg-light-primary/15 dark:bg-dark-primary/20 border border-light-primary/40 dark:border-dark-primary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 06</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">8% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Hydrology &amp; Irrig.</span>
+              <span class="font-mono text-title-md tabular-nums text-light-primary dark:text-dark-primary">71%</span>
+            </div>
+            <!-- Ch 7 -->
+            <div class="p-gutter-md rounded-md bg-light-primary/15 dark:bg-dark-primary/20 border border-light-primary/40 dark:border-dark-primary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 07</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">8% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Transportation</span>
+              <span class="font-mono text-title-md tabular-nums text-light-primary dark:text-dark-primary">69%</span>
+            </div>
+            <!-- Ch 8 -->
+            <div class="p-gutter-md rounded-md bg-light-tertiary/15 dark:bg-dark-tertiary/20 border border-light-tertiary/40 dark:border-dark-tertiary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 08</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">8% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Surveying</span>
+              <span class="font-mono text-title-md tabular-nums text-light-tertiary dark:text-dark-tertiary">91%</span>
+            </div>
+            <!-- Ch 9 -->
+            <div class="p-gutter-md rounded-md bg-light-primary/15 dark:bg-dark-primary/20 border border-light-primary/40 dark:border-dark-primary/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">CH 09</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">Estimation &amp; Cost</span>
+              <span class="font-mono text-title-md tabular-nums text-light-primary dark:text-dark-primary">79%</span>
+            </div>
+            <!-- Ch 10 -->
+            <div class="p-gutter-md rounded-md bg-warning/15 border border-warning/40 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono text-mono-sm text-on-warning dark:text-warning">CH 10</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10% wt</span>
+              </div>
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-snug">GK &amp; Logical IQ</span>
+              <span class="font-mono text-title-md tabular-nums text-on-warning dark:text-warning">64%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weakest High-Weight Chapter Remediation Card -->
+        <section aria-label="Weakest high-weight chapter remediation" class="col-span-12 lg:col-span-4 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning/50 flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning/20 text-on-warning dark:text-warning border border-warning/50">
+                Weakest High-Weight Chapter
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-on-warning dark:text-warning">14% Weight</span>
+            </div>
+
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Soil &amp; Foundation Engg</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                58% accuracy · 62s avg/Q — fixing this adds an estimated <span class="font-mono text-light-tertiary dark:text-dark-tertiary">+4.1%</span> to your predicted score.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Terzaghi Bearing Capacity</span>
+                <span class="font-mono text-mono-sm tabular-nums text-on-warning dark:text-warning">48%</span>
+              </div>
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Consolidation &amp; Settlement</span>
+                <span class="font-mono text-mono-sm tabular-nums text-on-warning dark:text-warning">54%</span>
+              </div>
+              <div class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Effective Stress &amp; Seepage</span>
+                <span class="font-mono text-mono-sm tabular-nums text-light-primary dark:text-dark-primary">63%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span>Start 15-Q Remediation</span>
+            </button>
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span>Review 18 Wrong Qs</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Row 3: Accuracy vs Avg Seconds/Q (6 cols) + Predicted Cutoff Trend with Confidence Band (6 cols) -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Accuracy vs. Avg Seconds/Q Scatter/Bar Comparison -->
+        <section aria-label="Accuracy versus average seconds per question" class="col-span-12 lg:col-span-6 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Accuracy vs. Avg Seconds / Q</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Target sweet spot: ≥75% accuracy under 45s per question.</p>
+            </div>
+            <div class="inline-flex rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-0.5 border border-light-outline-variant/50 dark:border-dark-outline-variant/50" role="group" aria-label="Chart mode">
+              <button id="mode-scatter-btn" type="button" class="px-gutter-sm py-1 rounded font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Scatter</button>
+              <button id="mode-bar-btn" type="button" class="px-gutter-sm py-1 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Bar</button>
+            </div>
+          </div>
+
+          <!-- Scatter View -->
+          <div id="scatter-view" class="w-full">
+            <svg viewBox="0 0 480 220" class="w-full h-56 overflow-visible" role="img" aria-label="Scatter plot comparing chapter accuracy percentage against average seconds per question">
+              <!-- Target Quadrant (<=45s, >=75%) -->
+              <rect x="44" y="16" width="212" height="82" rx="4" class="fill-light-tertiary/10 dark:fill-dark-tertiary/15"></rect>
+              <text x="52" y="30" class="fill-light-tertiary dark:fill-dark-tertiary text-[10px] font-mono">Target Zone (&lt;45s, ≥75%)</text>
+
+              <!-- Grid Lines -->
+              <line x1="44" y1="184" x2="464" y2="184" class="stroke-light-outline-variant/60 dark:stroke-dark-outline-variant/60" stroke-width="1"></line>
+              <line x1="44" y1="16" x2="44" y2="184" class="stroke-light-outline-variant/60 dark:stroke-dark-outline-variant/60" stroke-width="1"></line>
+              <line x1="44" y1="98" x2="464" y2="98" class="stroke-light-outline-variant/40 dark:stroke-dark-outline-variant/40" stroke-dasharray="4 4" stroke-width="1"></line>
+              <line x1="256" y1="16" x2="256" y2="184" class="stroke-light-outline-variant/40 dark:stroke-dark-outline-variant/40" stroke-dasharray="4 4" stroke-width="1"></line>
+
+              <!-- Axis Labels -->
+              <text x="12" y="22" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">100%</text>
+              <text x="16" y="102" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">75%</text>
+              <text x="16" y="186" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">45%</text>
+              <text x="44" y="204" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">20s</text>
+              <text x="246" y="204" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">45s</text>
+              <text x="442" y="204" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">70s</text>
+
+              <!-- Plotted Chapters -->
+              <circle cx="110" cy="42" r="6" class="fill-light-tertiary dark:fill-dark-tertiary"></circle>
+              <text x="120" y="45" class="fill-light-on-surface dark:fill-dark-on-surface text-[10px] font-mono">Ch8 (91%, 28s)</text>
+
+              <circle cx="152" cy="52" r="6" class="fill-light-tertiary dark:fill-dark-tertiary"></circle>
+              <circle cx="185" cy="64" r="6" class="fill-light-tertiary dark:fill-dark-tertiary"></circle>
+              <circle cx="215" cy="70" r="6" class="fill-light-tertiary dark:fill-dark-tertiary"></circle>
+              <circle cx="235" cy="92" r="6" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="278" cy="112" r="6" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="310" cy="118" r="6" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="332" cy="128" r="6" class="fill-warning"></circle>
+
+              <!-- Highlighted Weakest High-Weight Chapter (Ch4 Soil: 58%, 62s) -->
+              <circle cx="396" cy="146" r="10" class="fill-warning/25 stroke-warning" stroke-width="2"></circle>
+              <circle cx="396" cy="146" r="5" class="fill-warning"></circle>
+              <text x="305" y="166" class="fill-on-warning dark:fill-warning text-[10px] font-mono">Ch4 Soil (58%, 62s)</text>
+            </svg>
+          </div>
+
+          <!-- Bar View (Hidden by default) -->
+          <div id="bar-view" hidden class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface w-36 truncate">Surveying (CH 08)</span>
+              <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden"><div class="h-full bg-light-tertiary dark:bg-dark-tertiary" style="width:91%"></div></div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant w-20 text-right">91% · 28s</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface w-36 truncate">Strength Mat. (CH 01)</span>
+              <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden"><div class="h-full bg-light-tertiary dark:bg-dark-tertiary" style="width:88%"></div></div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant w-20 text-right">88% · 33s</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface w-36 truncate">RCC &amp; Steel (CH 03)</span>
+              <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden"><div class="h-full bg-light-tertiary dark:bg-dark-tertiary" style="width:82%"></div></div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant w-20 text-right">82% · 39s</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface w-36 truncate">GK &amp; IQ (CH 10)</span>
+              <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden"><div class="h-full bg-warning" style="width:64%"></div></div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant w-20 text-right">64% · 51s</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface w-36 truncate">Soil &amp; Found. (CH 04)</span>
+              <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden"><div class="h-full bg-warning" style="width:58%"></div></div>
+              <span class="font-mono text-mono-sm tabular-nums text-on-warning dark:text-warning w-20 text-right">58% · 62s</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Predicted Cutoff Trend Chart with Confidence Band -->
+        <section aria-label="Predicted cutoff trend chart with confidence band" class="col-span-12 lg:col-span-6 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Predicted Cutoff Trend</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Your mock trajectory vs. 72.0% cutoff with 95% confidence band.</p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary">
+              Proj: 81.4% ±2.4%
+            </span>
+          </div>
+
+          <div class="w-full">
+            <svg viewBox="0 0 480 220" class="w-full h-56 overflow-visible" role="img" aria-label="Line chart showing predicted score trend with 95 percent confidence band above the 72 percent cutoff">
+              <!-- Axes -->
+              <line x1="44" y1="184" x2="464" y2="184" class="stroke-light-outline-variant/60 dark:stroke-dark-outline-variant/60" stroke-width="1"></line>
+              <line x1="44" y1="16" x2="44" y2="184" class="stroke-light-outline-variant/60 dark:stroke-dark-outline-variant/60" stroke-width="1"></line>
+
+              <!-- Cutoff Line (72%) -->
+              <line x1="44" y1="108" x2="464" y2="108" class="stroke-warning" stroke-dasharray="5 4" stroke-width="1.5"></line>
+              <text x="348" y="102" class="fill-on-warning dark:fill-warning text-[10px] font-mono">Cutoff 72.0%</text>
+
+              <!-- 95% Confidence Band -->
+              <polygon points="56,144 114,132 172,118 230,108 288,92 346,78 404,64 456,50 456,78 404,90 346,102 288,116 230,130 172,140 114,154 56,166" class="fill-light-primary/20 dark:fill-dark-primary/20"></polygon>
+
+              <!-- Trajectory Line -->
+              <polyline fill="none" stroke-width="2.5" class="stroke-light-primary dark:stroke-dark-primary" points="56,155 114,143 172,129 230,119 288,104 346,90 404,77 456,64"></polyline>
+
+              <!-- Data Points -->
+              <circle cx="56" cy="155" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="114" cy="143" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="172" cy="129" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="230" cy="119" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="288" cy="104" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="346" cy="90" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="404" cy="77" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+              <circle cx="456" cy="64" r="5.5" class="fill-light-tertiary dark:fill-dark-tertiary stroke-light-surface dark:stroke-dark-surface" stroke-width="2"></circle>
+
+              <!-- Labels -->
+              <text x="16" y="24" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">95%</text>
+              <text x="16" y="112" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">72%</text>
+              <text x="16" y="186" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">50%</text>
+
+              <text x="48" y="204" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">M1</text>
+              <text x="164" y="204" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">M3</text>
+              <text x="280" y="204" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">M5</text>
+              <text x="396" y="204" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[10px] font-mono">M7</text>
+              <text x="442" y="204" class="fill-light-tertiary dark:fill-dark-tertiary text-[10px] font-mono">Proj</text>
+            </svg>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="ebc40f158f4ae721===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+(function () {
+  var root = document.documentElement;
+  var toggleBtn = document.getElementById('theme-toggle-btn');
+  var logoImg = document.querySelector('header img');
+  function syncThemeUI() {
+    var isDark = root.classList.contains('dark');
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(!isDark));
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      var icon = toggleBtn.querySelector('.theme-toggle-icon');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+    if (logoImg) {
+      logoImg.src = isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png';
+    }
+  }
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      var isDark = root.classList.contains('dark');
+      root.classList.toggle('dark', !isDark);
+      root.classList.toggle('light', isDark);
+      syncThemeUI();
+    });
+  }
+  syncThemeUI();
+  var scatterBtn = document.getElementById('mode-scatter-btn');
+  var barBtn = document.getElementById('mode-bar-btn');
+  var scatterView = document.getElementById('scatter-view');
+  var barView = document.getElementById('bar-view');
+  if (scatterBtn && barBtn && scatterView && barView) {
+    var activeCls = ['bg-light-secondary-container', 'dark:bg-dark-secondary-container', 'text-light-on-secondary-container', 'dark:text-dark-on-secondary-container'];
+    var idleCls = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant'];
+    scatterBtn.addEventListener('click', function () {
+      var _scatterBtn$classList, _scatterBtn$classList2, _barBtn$classList, _barBtn$classList2;
+      scatterView.hidden = false;
+      barView.hidden = true;
+      (_scatterBtn$classList = scatterBtn.classList).add.apply(_scatterBtn$classList, activeCls);
+      (_scatterBtn$classList2 = scatterBtn.classList).remove.apply(_scatterBtn$classList2, idleCls);
+      (_barBtn$classList = barBtn.classList).remove.apply(_barBtn$classList, activeCls);
+      (_barBtn$classList2 = barBtn.classList).add.apply(_barBtn$classList2, idleCls);
+    });
+    barBtn.addEventListener('click', function () {
+      var _barBtn$classList3, _barBtn$classList4, _scatterBtn$classList3, _scatterBtn$classList4;
+      scatterView.hidden = true;
+      barView.hidden = false;
+      (_barBtn$classList3 = barBtn.classList).add.apply(_barBtn$classList3, activeCls);
+      (_barBtn$classList4 = barBtn.classList).remove.apply(_barBtn$classList4, idleCls);
+      (_scatterBtn$classList3 = scatterBtn.classList).remove.apply(_scatterBtn$classList3, activeCls);
+      (_scatterBtn$classList4 = scatterBtn.classList).add.apply(_scatterBtn$classList4, idleCls);
+    });
+  }
+})();
+</script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

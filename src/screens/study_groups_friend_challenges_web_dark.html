@@ -1,0 +1,1580 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Groups &amp; Friend Challenges (Web) — RankUp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#264191',
+        'light-on-primary-container': '#EFF0FF',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#00201D',
+        'light-secondary-container': '#89F5E7',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#924628',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B05E3D',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAFCFF',
+        'light-surface-container': '#F7F9FC',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#4CBCAF',
+        'dark-on-secondary': '#00201D',
+        'dark-secondary-container': '#0F3D39',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#95491C',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#DC2626',
+        'dark-on-error-container': '#FFFFFF',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-container-lowest': '#0B1120',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Top Navigation Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-9 h-9 object-contain shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+            <a href="../daily-challenge-web/DailyChallengeWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+            </a>
+            <a href="../custom-test-builder-web/CustomTestBuilderWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+            </a>
+            <a href="../upload-questions-web/UploadQuestionsWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload</span>
+            </a>
+            <a href="../mock-hub-nec-only-web/MockHubNecOnlyWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mock</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+          </span>
+          <a href="../navigation-shell-web/NavigationShellWeb.html" aria-label="Open My Hub" title="My Hub" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container ring-2 ring-light-primary dark:ring-dark-primary font-label focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary cursor-pointer">
+            <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-full h-full rounded-full object-cover">
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../navigation-shell-web/NavigationShellWeb.html" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to My Hub</span>
+          </a>
+          <div class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Pulchowk Civil &#39;81 · Active Room</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Study Groups &amp; Friend Challenges</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Join a classmate room with a 6-character code or launch a 20-question head-to-head challenge on the same pack.
+          </p>
+        </div>
+
+        <!-- Header Actions: Leaderboard, Member Roster, Approval Queue, Manage Classrooms -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="open-leaderboard-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">leaderboard</span>
+            <span>Leaderboard</span>
+          </button>
+          <button id="open-roster-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+            <span>Member Roster</span>
+          </button>
+          <button id="open-approval-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">how_to_reg</span>
+            <span>Approval Queue</span>
+            <span id="header-pending-badge" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">2</span>
+          </button>
+          <button id="open-classrooms-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+            <span>Manage Classrooms</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Room Code, Join Room & Create 20-Q Challenge Grid -->
+      <section aria-label="Join or create a challenge" class="grid grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Active Room Shareable Code Card (in front of Join with 6-Char Code) -->
+        <article class="col-span-12 lg:col-span-5 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Room Code</span>
+              <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">24h · Approval</span>
+            </div>
+            <button id="copy-code-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              <span id="copy-code-label" data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+            </button>
+          </div>
+          <div class="flex items-baseline justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+            <span id="active-room-code" data-design-text-token="headline-md" class="font-mono text-headline-md tracking-widest text-light-primary dark:text-dark-primary tabular-nums">RK7P2M</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Expires 18h 42m</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Share this 6-character code with classmates. Approval mode lets you accept or reject join requests.
+          </p>
+        </article>
+
+        <!-- 6-Character Join Code Card -->
+        <article class="col-span-12 lg:col-span-7 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pin</span>
+                </div>
+                <div class="flex flex-col">
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Join with 6-Char Code</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Codes expire in 24h · Approval or open join.</p>
+                </div>
+              </div>
+            </div>
+
+            <form id="join-room-form" class="flex items-stretch gap-gutter-sm">
+              <label for="join-code-input" class="sr-only">6-character room code</label>
+              <input id="join-code-input" type="text" maxlength="6" value="RK7P2M" placeholder="e.g. PULC26" autocomplete="off" class="flex-1 min-w-0 px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-lg tracking-widest uppercase text-center text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/30 dark:focus:ring-dark-primary/30">
+              <button type="submit" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                Join Room
+              </button>
+            </form>
+
+            <div id="join-status" class="flex items-center gap-gutter-xs text-light-tertiary dark:text-dark-tertiary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Connected to room <span class="font-mono">RK7P2M</span> · 12/50 members · 3/10 live</span>
+            </div>
+          </article>
+
+          <!-- Create 20-Q Challenge Card (just below the two cards above) -->
+          <article class="col-span-12 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="challenge-window-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container w-fit">
+                  24h Async Window · 20 Questions
+                </span>
+                <h2 id="challenge-card-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                  Create 20-Q Challenge
+                </h2>
+              </div>
+              <span id="challenge-duration-badge" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shrink-0">
+                12:00 min
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Question Size · 0.6 min/Q
+              </span>
+              <div id="challenge-size-selector" class="grid grid-cols-5 gap-gutter-xs" role="group" aria-label="Challenge question size">
+                <button type="button" data-challenge-size="10" aria-pressed="false" class="py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">10 Qs</button>
+                <button type="button" data-challenge-size="20" aria-pressed="true" class="py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary font-mono text-mono-sm tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">20 Qs</button>
+                <button type="button" data-challenge-size="30" aria-pressed="false" class="py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">30 Qs</button>
+                <button type="button" data-challenge-size="40" aria-pressed="false" class="py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">40 Qs</button>
+                <button type="button" data-challenge-size="50" aria-pressed="false" class="py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">50 Qs</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <label for="pack-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Select Shared Pack
+                </label>
+                <button id="open-upload-custom-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary/30 dark:border-dark-primary/30 font-label text-label-sm hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">upload_file</span>
+                  <span>Upload Custom Questions</span>
+                </button>
+              </div>
+              <select id="pack-select" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/30 dark:focus:ring-dark-primary/30">
+                <option value="Civil Engg Mix · 20 Qs">Civil Engg Mix · 20 Qs (Hydraulics + Soil)</option>
+                <option value="Structural + RCC · 20 Qs">Structural + RCC · 20 Qs (IS 456 / NBC)</option>
+                <option value="GK &amp; IQ 50 · 20 Qs">GK &amp; IQ 50 · 20 Qs (Lok Sewa Set)</option>
+                <option value="Past Paper 2081 · 20 Qs">Past Paper 2081 · 20 Qs (NEC Archive)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Challenge Window</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">24h Async</span>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Server Cap</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">12/50 · 10 live</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Members don&#39;t need to be online together. Take the test anytime in 24h (max 10 simultaneous). Results publish after 24h or once all 12 finish.
+            </p>
+
+            <button id="create-challenge-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              <span id="create-challenge-btn-label">Create 20-Q Challenge</span>
+            </button>
+          </article>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Dedicated Manage Classrooms Modal -->
+  <div id="classrooms-modal" hidden role="dialog" aria-modal="true" aria-labelledby="classrooms-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-4xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl flex flex-col" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="p-gutter-xl border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">meeting_room</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                3 Active Classrooms
+              </span>
+              <span id="created-groups-limit-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                2 / 2 created
+              </span>
+            </div>
+            <h2 id="classrooms-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              Manage Classrooms
+            </h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="toggle-new-classroom-btn" type="button" disabled title="Maximum 2 created groups per user. Delete a created group to make a new one." class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg opacity-50 cursor-not-allowed transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Limit Reached (2/2)</span>
+          </button>
+          <button id="close-classrooms-btn" type="button" aria-label="Close manage classrooms" class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Inline Create Classroom Form (Hidden by default) -->
+        <form id="new-classroom-form" hidden class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary/50 dark:border-dark-primary/50 grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+            <label for="new-classroom-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Classroom Name</label>
+            <input id="new-classroom-name" type="text" placeholder="e.g. NEC Civil Batch 2082" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <label for="new-classroom-track" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Exam Track</label>
+            <select id="new-classroom-track" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <option value="NEC Civil License">NEC Civil License</option>
+              <option value="PSC Level 7 Civil">PSC Level 7 Civil</option>
+              <option value="GK &amp; IQ Prep">GK &amp; IQ Prep</option>
+            </select>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <label for="new-classroom-join-mode" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Join Mode</label>
+            <select id="new-classroom-join-mode" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <option value="Approval Required">Approval Required (Accept/Reject)</option>
+              <option value="Open Group">Open Group (Direct Join)</option>
+            </select>
+          </div>
+          <div class="md:col-span-2 flex items-center gap-gutter-sm">
+            <button type="submit" class="flex-1 px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 transition-opacity">Create</button>
+            <button id="cancel-new-classroom-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md">Cancel</button>
+          </div>
+          <p data-design-text-token="label-sm" class="md:col-span-12 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Free-tier server limits: Max 2 created groups per user · Max 50 members per group · Max 10 simultaneous test-takers · 24h code expiry · Auto-dissolves if all members leave.
+          </p>
+        </form>
+
+        <!-- Classrooms Grid -->
+        <div id="classrooms-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <!-- Classroom 1 (Active) -->
+          <article data-room-card data-room-role="admin" data-room-name="Pulchowk Civil &#39;81" data-room-code="RK7P2M" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-primary dark:border-dark-primary flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">NEC Civil License · Admin</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Pulchowk Civil &#39;81</h3>
+                </div>
+                <span data-room-status data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">Approval</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">pin</span>RK7P2M</span>
+                <span class="inline-flex items-center gap-1 font-body text-body-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">group</span>12/50</span>
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>18h 42m</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <button type="button" data-switch-room="RK7P2M" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-label text-label-sm">Current Room</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy-room="RK7P2M" aria-label="Copy code RK7P2M" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span></button>
+                <button type="button" data-remove-room aria-label="Delete group" title="Delete group (Admin)" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Classroom 2 -->
+          <article data-room-card data-room-role="member" data-room-name="PSC Level 7 — Bagmati Squad" data-room-code="PSC7BG" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">PSC Level 7 Civil · Member</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PSC Level 7 — Bagmati Squad</h3>
+                </div>
+                <span data-room-status data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Open Group</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">pin</span>PSC7BG</span>
+                <span class="inline-flex items-center gap-1 font-body text-body-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">group</span>8/50</span>
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>21h 15m</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <button type="button" data-switch-room="PSC7BG" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container font-label text-label-sm transition-colors">Switch Room</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy-room="PSC7BG" aria-label="Copy code PSC7BG" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span></button>
+                <button type="button" data-remove-room aria-label="Leave classroom" title="Leave group" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Classroom 3 -->
+          <article data-room-card data-room-role="admin" data-room-name="Thapathali Hydraulics Group" data-room-code="THP4HY" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC Civil License · Admin</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Thapathali Hydraulics Group</h3>
+                </div>
+                <span data-room-status data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Approval</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">pin</span>THP4HY</span>
+                <span class="inline-flex items-center gap-1 font-body text-body-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">group</span>6/50</span>
+                <span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>09h 30m</span>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <button type="button" data-switch-room="THP4HY" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container font-label text-label-sm transition-colors">Switch Room</button>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-copy-room="THP4HY" aria-label="Copy code THP4HY" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span></button>
+                <button type="button" data-remove-room aria-label="Delete group" title="Delete group (Admin)" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Upload Custom Questions Modal -->
+  <div id="upload-custom-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upload-custom-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl flex flex-col" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="p-gutter-xl border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Custom Challenge Pack</span>
+            <h2 id="upload-custom-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Upload Custom Questions</h2>
+          </div>
+        </div>
+        <button id="close-upload-custom-btn" type="button" aria-label="Close upload custom questions" class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Pack Size Selector (10, 20, 30, 40, 50) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Select Question Pack Size · 0.6 min/Q</span>
+            <span id="custom-size-summary" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">20 Questions · 12:00 min</span>
+          </div>
+          <div id="custom-size-selector" class="grid grid-cols-5 gap-gutter-sm" role="group" aria-label="Question pack size">
+            <button type="button" data-pack-size="10" class="py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-md tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors">10 Qs</button>
+            <button type="button" data-pack-size="20" aria-pressed="true" class="py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary font-mono text-mono-md tabular-nums transition-colors">20 Qs</button>
+            <button type="button" data-pack-size="30" class="py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-md tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors">30 Qs</button>
+            <button type="button" data-pack-size="40" class="py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-md tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors">40 Qs</button>
+            <button type="button" data-pack-size="50" class="py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-md tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors">50 Qs</button>
+          </div>
+        </div>
+
+        <!-- File Upload Dropzone -->
+        <label for="custom-mcq-file" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-outline-variant dark:border-dark-outline-variant cursor-pointer text-center hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span id="custom-mcq-filename" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Drop Word or PDF file here, or browse</span>
+            <span id="custom-mcq-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Accepted formats: .doc, .docx, .pdf · Max 15 MB</span>
+          </div>
+          <input id="custom-mcq-file" type="file" accept=".doc,.docx,.pdf" class="sr-only">
+        </label>
+
+        <!-- Required File Format Guide (from Upload section) -->
+        <section aria-label="Required MCQ format" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Required File Format</h3>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">.docx / .pdf</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Each question block must follow this Word layout and include a detailed <strong class="font-label text-light-on-surface dark:text-dark-on-surface">Explanation</strong>:
+          </p>
+
+          <div class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">1. A plain scale is used to read</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">A) one dimension</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">B) two dimensions</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">C) three dimensions</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">D) all of these</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-success pt-gutter-xs">Answer: B</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Explanation:</span> A plain scale reads two consecutive units (e.g., metres and decimetres), i.e., two dimensions, whereas a diagonal scale is needed for three consecutive units.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Word Font, Size &amp; Color Code</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container-lowest">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">1. Question Stem</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Bold · #000000</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container-lowest">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">A) – D) Options</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Reg · #000000</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container-lowest">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-success">Answer: X</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Bold · #008000</span>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container-lowest">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Explanation:</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Bold · #2F5496</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-upload-custom-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md">Cancel</button>
+          <button id="attach-custom-pack-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 transition-opacity">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">library_add</span>
+            <span id="attach-custom-pack-label">Attach 20-Q Custom Pack</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Group Leaderboard Modal -->
+  <div id="leaderboard-modal" hidden role="dialog" aria-modal="true" aria-labelledby="leaderboard-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-3xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl flex flex-col" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="p-gutter-xl border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">emoji_events</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Group Standings &amp; Top Scorer</span>
+            <h2 id="leaderboard-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Group Leaderboard</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <label for="leaderboard-group-select" class="sr-only">Select Study Group</label>
+            <select id="leaderboard-group-select" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <option value="RK7P2M">Pulchowk Civil &#39;81 (RK7P2M)</option>
+              <option value="PSC7BG">PSC Level 7 — Bagmati Squad (PSC7BG)</option>
+              <option value="THP4HY">Thapathali Hydraulics Group (THP4HY)</option>
+            </select>
+          </div>
+          <button id="close-leaderboard-btn" type="button" aria-label="Close leaderboard" class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Current Group Leader Spotlight -->
+        <div id="leaderboard-leader-card" class="p-gutter-lg rounded-lg bg-light-secondary-container/50 dark:bg-dark-secondary-container/50 border border-light-primary/30 dark:border-dark-primary/30 flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div id="leader-avatar" class="w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-title text-title-md flex items-center justify-center shrink-0">SP</div>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-semibold">#1 Group Leader</span>
+                <span id="leader-room-badge" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">RK7P2M</span>
+              </div>
+              <h3 id="leader-name" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Er. Srijana Poudel</h3>
+              <p id="leader-meta" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pulchowk · Sec A · Civil Engg Mix · 20 Qs</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-lg">
+            <div class="flex flex-col items-end">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Top Score</span>
+              <span id="leader-score" class="font-mono text-mono-lg tabular-nums font-semibold text-light-primary dark:text-dark-primary">19 / 20</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Accuracy · Time</span>
+              <span id="leader-stats" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">95.0% · 11:42</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group Status Row -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span id="leaderboard-pack-info" class="font-label text-label-sm">Pack: Civil Engg Mix · 20 Qs</span>
+          <span id="leaderboard-publish-info" class="font-mono text-mono-sm">Results publish in 18h 42m (8/12 done)</span>
+        </div>
+
+        <!-- Standings Table -->
+        <div class="overflow-x-auto rounded-md border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rank</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Member</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Score</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Accuracy</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-modal-tbody" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Member Roster & Kick Controls Modal -->
+  <div id="roster-modal" hidden role="dialog" aria-modal="true" aria-labelledby="roster-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl flex flex-col" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="p-gutter-xl border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+          <div class="w-10 h-10 rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">manage_accounts</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Group Creator = Admin · Auto-dissolves at 0 members</span>
+            <h2 id="roster-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Member Roster &amp; Kick Controls</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span id="roster-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">12 / 50 · 3/10 live</span>
+          <button id="close-roster-btn" type="button" aria-label="Close member roster" class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <label for="roster-group-select" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Classroom</label>
+          <select id="roster-group-select" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <option value="RK7P2M">Pulchowk Civil &#39;81 (RK7P2M)</option>
+            <option value="PSC7BG">PSC Level 7 — Bagmati Squad (PSC7BG)</option>
+            <option value="THP4HY">Thapathali Hydraulics Group (THP4HY)</option>
+          </select>
+        </div>
+
+        <div id="member-roster-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <div data-member-row class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface font-semibold truncate">Er. Aarav Adhikari</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Admin (Creator) · Done</span>
+            </div>
+            <span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary shrink-0">Admin</span>
+          </div>
+
+          <div data-member-row class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface font-medium truncate">Er. Srijana Poudel</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pulchowk · Done</span>
+            </div>
+            <button type="button" data-kick-member class="px-gutter-sm py-1 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error font-label text-label-sm shrink-0">Kick</button>
+          </div>
+
+          <div data-member-row class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface font-medium truncate">Er. Bibek Karki</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Thapathali · Live now</span>
+            </div>
+            <button type="button" data-kick-member class="px-gutter-sm py-1 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error font-label text-label-sm shrink-0">Kick</button>
+          </div>
+
+          <div data-member-row class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface font-medium truncate">Er. Nisha Thapa</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pulchowk · In 24h window</span>
+            </div>
+            <button type="button" data-kick-member class="px-gutter-sm py-1 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error font-label text-label-sm shrink-0">Kick</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Admin Approval Queue Modal -->
+  <div id="approval-modal" hidden role="dialog" aria-modal="true" aria-labelledby="approval-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/60 backdrop-blur-sm">
+    <div class="w-full max-w-xl max-h-[921px] overflow-y-auto rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl flex flex-col" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="p-gutter-xl border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">how_to_reg</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Admin Approval Queue</span>
+            <h2 id="approval-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Join Requests</h2>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="pending-requests-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">2 pending</span>
+          <button id="close-approval-btn" type="button" aria-label="Close approval queue" class="p-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <label for="approval-group-select" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Classroom Queue</label>
+          <select id="approval-group-select" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <option value="RK7P2M">Pulchowk Civil &#39;81 (RK7P2M)</option>
+            <option value="THP4HY">Thapathali Hydraulics Group (THP4HY)</option>
+          </select>
+        </div>
+
+        <div id="join-requests-list" class="flex flex-col gap-gutter-sm">
+          <div data-request-row data-member-name="Er. Pratiksha Shrestha" data-member-meta="Pulchowk · Civil" class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium truncate">Er. Pratiksha Shrestha</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pulchowk · Code RK7P2M</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-accept-request class="px-gutter-sm py-1 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Accept</button>
+              <button type="button" data-reject-request class="px-gutter-sm py-1 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm">Reject</button>
+            </div>
+          </div>
+
+          <div data-request-row data-member-name="Er. Dipesh Adhikari" data-member-meta="WRC · Pokhara" class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium truncate">Er. Dipesh Adhikari</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WRC Pokhara · Code RK7P2M</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" data-accept-request class="px-gutter-sm py-1 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Accept</button>
+              <button type="button" data-reject-request class="px-gutter-sm py-1 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm">Reject</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="ebc40f158f4ae721===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle-btn');
+      const logoImg = document.querySelector('header img');
+
+      function syncThemeUI() {
+        const isDark = root.classList.contains('dark');
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', String(!isDark));
+          toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          const icon = toggleBtn.querySelector('.theme-toggle-icon');
+          if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        }
+        if (logoImg) {
+          logoImg.src = isDark ? 'https://lh3.googleusercontent.com/aida/ALJJyrDtAGaDrfl36eWUP0ulcEBRQozwm96Zayhs62NztMvp1O8XOM2ejQ_oI72Vxpv276vEqzAejdKVdbRHuxs4D-FVZWIvjiZDNWfM51g9r6qhOpwZIr5woGtcfqtbaPMnpooCqTuWnH3_-VLig3tty252-NE8YCH80LoyaxIx1bNC2EOSk3oUL7yaKMfFoJQm5MnZ8rA7O-RPCpArl7n9V4Ql7E0GFHNgSiCYX4Cb1LnevV2v4funbqik1w' : 'https://lh3.googleusercontent.com/aida/ALJJyrA7tTMTtJDQYVEFjusFy6wXuMXzqsbpyHEGDRI7oIdkATWmKy79KJZ_epXKEE2tjF3U6jKGTVlBdO45vBZndhUPMIlFj30qtF9rhmIAomKYL4o0npEWMY7L4w6IHONzLDlcWHJER92dNDdmaxGSk-HCOQTSH_o3NTrNJCyTIX3aB-NpeWBRWDCmLag_q3AWF2E1Vd2VIW5gnSjLvBwLR1QytbgcdJXdmPjL6JQAkRq1NvNvgdYweQbAGd0N';
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isDark = root.classList.contains('dark');
+          root.classList.toggle('dark', !isDark);
+          root.classList.toggle('light', isDark);
+          syncThemeUI();
+        });
+      }
+      syncThemeUI();
+
+      const copyBtn = document.getElementById('copy-code-btn');
+      const copyLabel = document.getElementById('copy-code-label');
+      const activeRoomCode = document.getElementById('active-room-code');
+      const joinForm = document.getElementById('join-room-form');
+      const joinInput = document.getElementById('join-code-input');
+      const joinStatus = document.getElementById('join-status');
+      const createBtn = document.getElementById('create-challenge-btn');
+      const packSelect = document.getElementById('pack-select');
+
+      if (copyBtn && copyLabel && activeRoomCode) {
+        copyBtn.addEventListener('click', () => {
+          const code = activeRoomCode.textContent.trim();
+          if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+          copyLabel.textContent = 'Copied!';
+          setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1600);
+        });
+      }
+
+      if (joinForm && joinInput && joinStatus && activeRoomCode) {
+        joinForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = joinInput.value.trim().toUpperCase();
+          if (code.length === 6) {
+            activeRoomCode.textContent = code;
+            joinStatus.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span><span class="font-label text-label-sm">Connected to room <span class="font-mono">${code}</span> · 5 classmates active</span>`;
+          }
+        });
+      }
+
+      if (createBtn && packSelect && activeRoomCode) {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        createBtn.addEventListener('click', () => {
+          let nextCode = '';
+          for (let i = 0; i < 6; i++) nextCode += chars[Math.floor(Math.random() * chars.length)];
+          activeRoomCode.textContent = nextCode;
+          if (joinInput) joinInput.value = nextCode;
+          if (joinStatus) {
+            joinStatus.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span><span class="font-label text-label-sm">Created 20-Q room <span class="font-mono">${nextCode}</span> · Ready to share</span>`;
+          }
+        });
+      }
+
+      // Classroom management interactions
+      const MAX_CREATED_GROUPS = 2;
+      const toggleNewClassroomBtn = document.getElementById('toggle-new-classroom-btn');
+      const createdGroupsLimitBadge = document.getElementById('created-groups-limit-badge');
+      const newClassroomForm = document.getElementById('new-classroom-form');
+      const cancelNewClassroomBtn = document.getElementById('cancel-new-classroom-btn');
+      const classroomsGrid = document.getElementById('classrooms-grid');
+
+      function getCreatedGroupsCount() {
+        if (!classroomsGrid) return 0;
+        return classroomsGrid.querySelectorAll('[data-room-card][data-room-role="admin"]').length;
+      }
+
+      function updateCreatedLimitUI() {
+        const createdCount = getCreatedGroupsCount();
+        const atLimit = createdCount >= MAX_CREATED_GROUPS;
+        if (createdGroupsLimitBadge) {
+          createdGroupsLimitBadge.textContent = `${createdCount} / ${MAX_CREATED_GROUPS} created`;
+        }
+        if (toggleNewClassroomBtn) {
+          toggleNewClassroomBtn.disabled = atLimit;
+          toggleNewClassroomBtn.classList.toggle('opacity-50', atLimit);
+          toggleNewClassroomBtn.classList.toggle('cursor-not-allowed', atLimit);
+          toggleNewClassroomBtn.classList.toggle('hover:opacity-95', !atLimit);
+          if (atLimit) {
+            toggleNewClassroomBtn.setAttribute('title', 'Maximum 2 created groups per user. Delete a created group to make a new one.');
+          } else {
+            toggleNewClassroomBtn.removeAttribute('title');
+          }
+          const labelSpan = toggleNewClassroomBtn.querySelector('span:last-child');
+          if (labelSpan) labelSpan.textContent = atLimit ? `Limit Reached (${createdCount}/${MAX_CREATED_GROUPS})` : 'New Classroom';
+        }
+        if (atLimit && newClassroomForm) {
+          newClassroomForm.hidden = true;
+        }
+      }
+      updateCreatedLimitUI();
+
+      if (toggleNewClassroomBtn && newClassroomForm) {
+        toggleNewClassroomBtn.addEventListener('click', () => {
+          if (toggleNewClassroomBtn.disabled) return;
+          newClassroomForm.hidden = !newClassroomForm.hidden;
+        });
+      }
+      if (cancelNewClassroomBtn && newClassroomForm) {
+        cancelNewClassroomBtn.addEventListener('click', () => {
+          newClassroomForm.hidden = true;
+        });
+      }
+
+      function setActiveRoom(code) {
+        if (activeRoomCode) activeRoomCode.textContent = code;
+        if (joinInput) joinInput.value = code;
+        if (joinStatus) {
+          joinStatus.innerHTML = `<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span><span class="font-label text-label-sm">Switched to room <span class="font-mono">${code}</span></span>`;
+        }
+        if (!classroomsGrid) return;
+        classroomsGrid.querySelectorAll('[data-room-card]').forEach((card) => {
+          const isMatch = card.getAttribute('data-room-code') === code;
+          card.classList.toggle('border-2', isMatch);
+          card.classList.toggle('border-light-primary', isMatch);
+          card.classList.toggle('dark:border-dark-primary', isMatch);
+          card.classList.toggle('border', !isMatch);
+          card.classList.toggle('border-light-outline-variant/60', !isMatch);
+          card.classList.toggle('dark:border-dark-outline-variant/60', !isMatch);
+          const btn = card.querySelector('[data-switch-room]');
+          if (btn) btn.textContent = isMatch ? 'Current Room' : 'Switch Room';
+        });
+      }
+
+      if (classroomsGrid) {
+        classroomsGrid.addEventListener('click', (e) => {
+          const switchBtn = e.target.closest('[data-switch-room]');
+          if (switchBtn) {
+            setActiveRoom(switchBtn.getAttribute('data-switch-room'));
+            return;
+          }
+          const copyRoomBtn = e.target.closest('[data-copy-room]');
+          if (copyRoomBtn) {
+            const code = copyRoomBtn.getAttribute('data-copy-room');
+            if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+            return;
+          }
+          const removeBtn = e.target.closest('[data-remove-room]');
+          if (removeBtn) {
+            const card = removeBtn.closest('[data-room-card]');
+            if (card && classroomsGrid.querySelectorAll('[data-room-card]').length > 1) {
+              card.remove();
+              updateCreatedLimitUI();
+            }
+          }
+        });
+      }
+
+      if (newClassroomForm && classroomsGrid) {
+        newClassroomForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (getCreatedGroupsCount() >= MAX_CREATED_GROUPS) {
+            updateCreatedLimitUI();
+            return;
+          }
+          const nameInput = document.getElementById('new-classroom-name');
+          const trackSelect = document.getElementById('new-classroom-track');
+          const joinModeSelect = document.getElementById('new-classroom-join-mode');
+          const name = nameInput ? nameInput.value.trim() : '';
+          const track = trackSelect ? trackSelect.value : 'NEC Civil License';
+          const joinMode = joinModeSelect ? joinModeSelect.value : 'Approval Required';
+          const modeBadge = joinMode === 'Open Group' ? 'Open Group' : 'Approval';
+          if (!name) return;
+          const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+          let code = '';
+          for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+          const card = document.createElement('article');
+          card.setAttribute('data-room-card', '');
+          card.setAttribute('data-room-role', 'admin');
+          card.setAttribute('data-room-name', name);
+          card.setAttribute('data-room-code', code);
+          card.className = 'p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col justify-between gap-gutter-md';
+          card.innerHTML = `<div class="flex flex-col gap-gutter-sm"><div class="flex items-start justify-between gap-gutter-sm"><div class="flex flex-col gap-0.5"><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${track} · Admin</span><h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${name}</h3></div><span data-room-status class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">${modeBadge}</span></div><div class="flex flex-wrap items-center gap-gutter-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">pin</span>${code}</span><span class="inline-flex items-center gap-1 font-body text-body-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">group</span>1/50</span><span class="inline-flex items-center gap-1 font-mono text-mono-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>24h 00m</span></div></div><div class="pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm"><button type="button" data-switch-room="${code}" class="px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">Switch Room</button><div class="flex items-center gap-gutter-xs"><button type="button" data-copy-room="${code}" aria-label="Copy code ${code}" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span></button><button type="button" data-remove-room aria-label="Delete group" title="Delete group (Admin)" class="p-1.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-error dark:hover:text-dark-error"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span></button></div></div>`;
+          classroomsGrid.appendChild(card);
+          setActiveRoom(code);
+          newClassroomForm.reset();
+          newClassroomForm.hidden = true;
+          updateCreatedLimitUI();
+        });
+      }
+
+      // Admin Join Requests & Member Roster Kick Controls
+      const joinRequestsList = document.getElementById('join-requests-list');
+      const pendingRequestsCount = document.getElementById('pending-requests-count');
+      const headerPendingBadge = document.getElementById('header-pending-badge');
+      const memberRosterList = document.getElementById('member-roster-list');
+      const rosterCountBadge = document.getElementById('roster-count-badge');
+      const openRosterBtn = document.getElementById('open-roster-btn');
+      const closeRosterBtn = document.getElementById('close-roster-btn');
+      const rosterModal = document.getElementById('roster-modal');
+      const rosterGroupSelect = document.getElementById('roster-group-select');
+      const openApprovalBtn = document.getElementById('open-approval-btn');
+      const closeApprovalBtn = document.getElementById('close-approval-btn');
+      const approvalModal = document.getElementById('approval-modal');
+      const approvalGroupSelect = document.getElementById('approval-group-select');
+      let currentRosterCount = 12;
+
+      function updatePendingBadge() {
+        if (!joinRequestsList || !pendingRequestsCount) return;
+        const remaining = joinRequestsList.querySelectorAll('[data-request-row]').length;
+        pendingRequestsCount.textContent = `${remaining} pending`;
+        if (headerPendingBadge) {
+          headerPendingBadge.textContent = String(remaining);
+        }
+        if (remaining === 0 && !joinRequestsList.querySelector('[data-empty-requests]')) {
+          const empty = document.createElement('p');
+          empty.setAttribute('data-empty-requests', '');
+          empty.className = 'font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-gutter-sm';
+          empty.textContent = 'No pending join requests.';
+          joinRequestsList.appendChild(empty);
+        }
+      }
+
+      if (openRosterBtn && rosterModal) {
+        openRosterBtn.addEventListener('click', () => {
+          const currentCode = activeRoomCode ? activeRoomCode.textContent.trim() : 'RK7P2M';
+          if (rosterGroupSelect && Array.from(rosterGroupSelect.options).some((opt) => opt.value === currentCode)) {
+            rosterGroupSelect.value = currentCode;
+          }
+          rosterModal.hidden = false;
+        });
+      }
+      if (closeRosterBtn && rosterModal) {
+        closeRosterBtn.addEventListener('click', () => {
+          rosterModal.hidden = true;
+          if (openRosterBtn) openRosterBtn.focus();
+        });
+      }
+      if (rosterModal) {
+        rosterModal.addEventListener('click', (e) => {
+          if (e.target === rosterModal) rosterModal.hidden = true;
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !rosterModal.hidden) {
+            rosterModal.hidden = true;
+            if (openRosterBtn) openRosterBtn.focus();
+          }
+        });
+      }
+
+      if (openApprovalBtn && approvalModal) {
+        openApprovalBtn.addEventListener('click', () => {
+          const currentCode = activeRoomCode ? activeRoomCode.textContent.trim() : 'RK7P2M';
+          if (approvalGroupSelect && Array.from(approvalGroupSelect.options).some((opt) => opt.value === currentCode)) {
+            approvalGroupSelect.value = currentCode;
+          }
+          approvalModal.hidden = false;
+        });
+      }
+      if (closeApprovalBtn && approvalModal) {
+        closeApprovalBtn.addEventListener('click', () => {
+          approvalModal.hidden = true;
+          if (openApprovalBtn) openApprovalBtn.focus();
+        });
+      }
+      if (approvalModal) {
+        approvalModal.addEventListener('click', (e) => {
+          if (e.target === approvalModal) approvalModal.hidden = true;
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !approvalModal.hidden) {
+            approvalModal.hidden = true;
+            if (openApprovalBtn) openApprovalBtn.focus();
+          }
+        });
+      }
+
+      function updateRosterBadge() {
+        if (!rosterCountBadge) return;
+        if (currentRosterCount <= 0) {
+          rosterCountBadge.textContent = '0 / 50 · Dissolved';
+        } else {
+          rosterCountBadge.textContent = `${currentRosterCount} / 50 · 3/10 live`;
+        }
+      }
+
+      if (joinRequestsList) {
+        joinRequestsList.addEventListener('click', (e) => {
+          const acceptBtn = e.target.closest('[data-accept-request]');
+          const rejectBtn = e.target.closest('[data-reject-request]');
+          const row = e.target.closest('[data-request-row]');
+          if (!row) return;
+
+          if (acceptBtn && memberRosterList) {
+            const memberName = row.getAttribute('data-member-name') || 'New Member';
+            const memberMeta = row.getAttribute('data-member-meta') || 'Member';
+            const memberRow = document.createElement('div');
+            memberRow.setAttribute('data-member-row', '');
+            memberRow.className = 'p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm';
+            memberRow.innerHTML = `<div class="flex flex-col min-w-0"><span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface font-medium truncate">${memberName}</span><span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${memberMeta} · In 24h window</span></div><button type="button" data-kick-member class="px-gutter-sm py-1 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error font-label text-label-sm shrink-0">Kick</button>`;
+            memberRosterList.appendChild(memberRow);
+            if (currentRosterCount < 50) currentRosterCount += 1;
+            updateRosterBadge();
+            row.remove();
+            updatePendingBadge();
+          } else if (rejectBtn) {
+            row.remove();
+            updatePendingBadge();
+          }
+        });
+      }
+
+      if (memberRosterList) {
+        memberRosterList.addEventListener('click', (e) => {
+          const kickBtn = e.target.closest('[data-kick-member]');
+          if (!kickBtn) return;
+          const row = kickBtn.closest('[data-member-row]');
+          if (row) {
+            row.remove();
+            if (currentRosterCount > 0) currentRosterCount -= 1;
+            updateRosterBadge();
+          }
+        });
+      }
+      // Dedicated Group Leaderboard Modal
+      const openLeaderboardBtn = document.getElementById('open-leaderboard-btn');
+      const closeLeaderboardBtn = document.getElementById('close-leaderboard-btn');
+      const leaderboardModal = document.getElementById('leaderboard-modal');
+      const leaderboardGroupSelect = document.getElementById('leaderboard-group-select');
+      const leaderAvatar = document.getElementById('leader-avatar');
+      const leaderRoomBadge = document.getElementById('leader-room-badge');
+      const leaderName = document.getElementById('leader-name');
+      const leaderMeta = document.getElementById('leader-meta');
+      const leaderScore = document.getElementById('leader-score');
+      const leaderStats = document.getElementById('leader-stats');
+      const leaderboardPackInfo = document.getElementById('leaderboard-pack-info');
+      const leaderboardPublishInfo = document.getElementById('leaderboard-publish-info');
+      const leaderboardModalTbody = document.getElementById('leaderboard-modal-tbody');
+
+      const groupLeaderboards = {
+        RK7P2M: {
+          name: "Pulchowk Civil '81",
+          pack: 'Civil Engg Mix · 20 Qs',
+          publish: 'Results publish in 18h 42m (8/12 done)',
+          rows: [
+            { rank: '#1', initials: 'SP', name: 'Er. Srijana Poudel', meta: 'Pulchowk · Sec A', score: '19 / 20', accuracy: '95.0%', time: '11:42', isYou: false },
+            { rank: '#2', initials: 'AA', name: 'Er. Aarav Adhikari', meta: 'Pulchowk · Sec A', score: '18 / 20', accuracy: '90.0%', time: '12:18', isYou: true },
+            { rank: '#3', initials: 'BK', name: 'Er. Bibek Karki', meta: 'Thapathali · Civil', score: '17 / 20', accuracy: '85.0%', time: '13:05', isYou: false },
+            { rank: '#4', initials: 'NT', name: 'Er. Nisha Thapa', meta: 'Pulchowk · Sec B', score: '16 / 20', accuracy: '80.0%', time: '14:29', isYou: false },
+            { rank: '#5', initials: 'RG', name: 'Er. Rohan Gurung', meta: 'WRC · Pokhara', score: '15 / 20', accuracy: '75.0%', time: '15:10', isYou: false }
+          ]
+        },
+        PSC7BG: {
+          name: 'PSC Level 7 — Bagmati Squad',
+          pack: 'Structural + RCC · 20 Qs',
+          publish: 'Published · All 8/8 members finished',
+          rows: [
+            { rank: '#1', initials: 'AA', name: 'Er. Aarav Adhikari', meta: 'Pulchowk · Sec A', score: '19 / 20', accuracy: '95.0%', time: '10:54', isYou: true },
+            { rank: '#2', initials: 'KS', name: 'Er. Kiran Subedi', meta: 'Bagmati · Civil', score: '18 / 20', accuracy: '90.0%', time: '11:36', isYou: false },
+            { rank: '#3', initials: 'MB', name: 'Er. Manisha Basnet', meta: 'Khwopa · Civil', score: '17 / 20', accuracy: '85.0%', time: '12:48', isYou: false },
+            { rank: '#4', initials: 'AS', name: 'Er. Anish Shrestha', meta: 'Thapathali · Civil', score: '15 / 20', accuracy: '75.0%', time: '14:12', isYou: false }
+          ]
+        },
+        THP4HY: {
+          name: 'Thapathali Hydraulics Group',
+          pack: 'Past Paper 2081 · 20 Qs',
+          publish: 'Results publish in 09h 30m (4/6 done)',
+          rows: [
+            { rank: '#1', initials: 'BK', name: 'Er. Bibek Karki', meta: 'Thapathali · Civil', score: '18 / 20', accuracy: '90.0%', time: '11:18', isYou: false },
+            { rank: '#2', initials: 'SP', name: 'Er. Srijana Poudel', meta: 'Pulchowk · Sec A', score: '17 / 20', accuracy: '85.0%', time: '12:04', isYou: false },
+            { rank: '#3', initials: 'AA', name: 'Er. Aarav Adhikari', meta: 'Pulchowk · Sec A', score: '16 / 20', accuracy: '80.0%', time: '13:22', isYou: true },
+            { rank: '#4', initials: 'PR', name: 'Er. Puja Rai', meta: 'ERC · Dharan', score: '14 / 20', accuracy: '70.0%', time: '15:02', isYou: false }
+          ]
+        }
+      };
+
+      function renderLeaderboardModal(code) {
+        const data = groupLeaderboards[code] || {
+          name: 'New Classroom',
+          pack: 'Civil Engg Mix · 20 Qs',
+          publish: 'Results publish in 24h 00m (1/1 done)',
+          rows: [
+            { rank: '#1', initials: 'AA', name: 'Er. Aarav Adhikari', meta: 'Admin (Creator)', score: '18 / 20', accuracy: '90.0%', time: '12:10', isYou: true }
+          ]
+        };
+        const top = data.rows[0];
+        if (top) {
+          if (leaderAvatar) leaderAvatar.textContent = top.initials;
+          if (leaderRoomBadge) leaderRoomBadge.textContent = code;
+          if (leaderName) leaderName.textContent = top.isYou ? `${top.name} (You)` : top.name;
+          if (leaderMeta) leaderMeta.textContent = `${top.meta} · ${data.pack}`;
+          if (leaderScore) leaderScore.textContent = top.score;
+          if (leaderStats) leaderStats.textContent = `${top.accuracy} · ${top.time}`;
+        }
+        if (leaderboardPackInfo) leaderboardPackInfo.textContent = `Pack: ${data.pack}`;
+        if (leaderboardPublishInfo) leaderboardPublishInfo.textContent = data.publish;
+        if (leaderboardModalTbody) {
+          leaderboardModalTbody.innerHTML = data.rows.map((row) => {
+            const rowBg = row.isYou
+              ? 'bg-light-secondary-container/45 dark:bg-dark-secondary-container/45'
+              : 'bg-light-surface-container dark:bg-dark-surface-container';
+            const rankCls = row.rank === '#1'
+              ? 'text-light-tertiary dark:text-warning font-semibold'
+              : (row.isYou ? 'text-light-primary dark:text-dark-primary font-semibold' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant');
+            const nameHtml = row.isYou
+              ? `${row.name} <span class="text-light-primary dark:text-dark-primary">(You)</span>`
+              : row.name;
+            return `<tr class="${rowBg}">
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums ${rankCls}">${row.rank}</td>
+              <td class="px-gutter-md py-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-7 h-7 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm flex items-center justify-center shrink-0">${row.initials}</span>
+                  <div class="flex flex-col">
+                    <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">${nameHtml}</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${row.meta}</span>
+                  </div>
+                </div>
+              </td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-right text-light-on-surface dark:text-dark-on-surface">${row.score}</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-right text-light-tertiary dark:text-dark-tertiary">${row.accuracy}</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums text-right text-light-on-surface-variant dark:text-dark-on-surface-variant">${row.time}</td>
+            </tr>`;
+          }).join('');
+        }
+      }
+
+      if (openLeaderboardBtn && leaderboardModal) {
+        openLeaderboardBtn.addEventListener('click', () => {
+          const currentCode = activeRoomCode ? activeRoomCode.textContent.trim() : 'RK7P2M';
+          if (leaderboardGroupSelect) {
+            if (!Array.from(leaderboardGroupSelect.options).some((opt) => opt.value === currentCode)) {
+              const opt = document.createElement('option');
+              opt.value = currentCode;
+              opt.textContent = `Room ${currentCode}`;
+              leaderboardGroupSelect.appendChild(opt);
+            }
+            leaderboardGroupSelect.value = currentCode;
+          }
+          renderLeaderboardModal(currentCode);
+          leaderboardModal.hidden = false;
+        });
+      }
+
+      if (closeLeaderboardBtn && leaderboardModal) {
+        closeLeaderboardBtn.addEventListener('click', () => {
+          leaderboardModal.hidden = true;
+          if (openLeaderboardBtn) openLeaderboardBtn.focus();
+        });
+      }
+
+      if (leaderboardModal) {
+        leaderboardModal.addEventListener('click', (e) => {
+          if (e.target === leaderboardModal) {
+            leaderboardModal.hidden = true;
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !leaderboardModal.hidden) {
+            leaderboardModal.hidden = true;
+            if (openLeaderboardBtn) openLeaderboardBtn.focus();
+          }
+        });
+      }
+
+      if (leaderboardGroupSelect) {
+        leaderboardGroupSelect.addEventListener('change', (e) => {
+          renderLeaderboardModal(e.target.value);
+        });
+      }
+
+      // Manage Classrooms Modal
+      const openClassroomsBtn = document.getElementById('open-classrooms-btn');
+      const closeClassroomsBtn = document.getElementById('close-classrooms-btn');
+      const classroomsModal = document.getElementById('classrooms-modal');
+      if (openClassroomsBtn && classroomsModal) {
+        openClassroomsBtn.addEventListener('click', () => {
+          classroomsModal.hidden = false;
+        });
+      }
+      if (closeClassroomsBtn && classroomsModal) {
+        closeClassroomsBtn.addEventListener('click', () => {
+          classroomsModal.hidden = true;
+          if (openClassroomsBtn) openClassroomsBtn.focus();
+        });
+      }
+      if (classroomsModal) {
+        classroomsModal.addEventListener('click', (e) => {
+          if (e.target === classroomsModal) classroomsModal.hidden = true;
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !classroomsModal.hidden) {
+            classroomsModal.hidden = true;
+            if (openClassroomsBtn) openClassroomsBtn.focus();
+          }
+        });
+      }
+
+      // Upload Custom Questions Modal
+      const openUploadCustomBtn = document.getElementById('open-upload-custom-btn');
+      const closeUploadCustomBtn = document.getElementById('close-upload-custom-btn');
+      const cancelUploadCustomBtn = document.getElementById('cancel-upload-custom-btn');
+      const uploadCustomModal = document.getElementById('upload-custom-modal');
+      const customSizeSelector = document.getElementById('custom-size-selector');
+      const customSizeSummary = document.getElementById('custom-size-summary');
+      const customMcqFile = document.getElementById('custom-mcq-file');
+      const customMcqFilename = document.getElementById('custom-mcq-filename');
+      const customMcqMeta = document.getElementById('custom-mcq-meta');
+      const attachCustomPackBtn = document.getElementById('attach-custom-pack-btn');
+      const attachCustomPackLabel = document.getElementById('attach-custom-pack-label');
+      const challengeWindowBadge = document.getElementById('challenge-window-badge');
+      const challengeCardTitle = document.getElementById('challenge-card-title');
+      const challengeDurationBadge = document.getElementById('challenge-duration-badge');
+      const createChallengeBtnLabel = document.getElementById('create-challenge-btn-label');
+
+      const challengeSizeSelector = document.getElementById('challenge-size-selector');
+      let selectedCustomSize = 20;
+      let selectedCustomFileName = 'Custom_MCQ_Pack.docx';
+      const durationBySize = { 10: '06:00 min', 20: '12:00 min', 30: '18:00 min', 40: '24:00 min', 50: '30:00 min' };
+
+      function applyChallengeSize(size) {
+        selectedCustomSize = size;
+        if (challengeSizeSelector) {
+          challengeSizeSelector.querySelectorAll('[data-challenge-size]').forEach((b) => {
+            const active = Number(b.getAttribute('data-challenge-size')) === size;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary font-mono text-mono-sm tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary'
+              : 'py-gutter-xs rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-sm tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+          });
+        }
+        if (challengeWindowBadge) challengeWindowBadge.textContent = `24h Async Window · ${size} Questions`;
+        if (challengeCardTitle) challengeCardTitle.textContent = `Create ${size}-Q Challenge`;
+        if (challengeDurationBadge) challengeDurationBadge.textContent = durationBySize[size] || '12:00 min';
+        if (createChallengeBtnLabel) createChallengeBtnLabel.textContent = `Create ${size}-Q Challenge`;
+        if (packSelect) {
+          Array.from(packSelect.options).forEach((opt) => {
+            if (!opt.hasAttribute('data-custom-pack')) {
+              opt.value = opt.value.replace(/· \d+ Qs/, `· ${size} Qs`);
+              opt.textContent = opt.textContent.replace(/· \d+ Qs/, `· ${size} Qs`);
+            }
+          });
+          const triggerLabel = packSelect.parentElement && packSelect.parentElement.querySelector('[data-select-label]');
+          if (triggerLabel && packSelect.selectedIndex >= 0) {
+            triggerLabel.textContent = packSelect.options[packSelect.selectedIndex].textContent;
+          }
+        }
+      }
+
+      if (challengeSizeSelector) {
+        challengeSizeSelector.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-challenge-size]');
+          if (!btn) return;
+          const size = Number(btn.getAttribute('data-challenge-size')) || 20;
+          applyChallengeSize(size);
+        });
+      }
+
+      function closeUploadModal() {
+        if (uploadCustomModal) uploadCustomModal.hidden = true;
+        if (openUploadCustomBtn) openUploadCustomBtn.focus();
+      }
+      if (openUploadCustomBtn && uploadCustomModal) {
+        openUploadCustomBtn.addEventListener('click', () => {
+          uploadCustomModal.hidden = false;
+        });
+      }
+      if (closeUploadCustomBtn) closeUploadCustomBtn.addEventListener('click', closeUploadModal);
+      if (cancelUploadCustomBtn) cancelUploadCustomBtn.addEventListener('click', closeUploadModal);
+      if (uploadCustomModal) {
+        uploadCustomModal.addEventListener('click', (e) => {
+          if (e.target === uploadCustomModal) closeUploadModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !uploadCustomModal.hidden) closeUploadModal();
+        });
+      }
+
+      if (customSizeSelector) {
+        customSizeSelector.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-pack-size]');
+          if (!btn) return;
+          selectedCustomSize = Number(btn.getAttribute('data-pack-size')) || 20;
+          customSizeSelector.querySelectorAll('[data-pack-size]').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border border-light-primary dark:border-dark-primary font-mono text-mono-md tabular-nums transition-colors'
+              : 'py-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-mono text-mono-md tabular-nums hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container transition-colors';
+          });
+          if (customSizeSummary) {
+            customSizeSummary.textContent = `${selectedCustomSize} Questions · ${durationBySize[selectedCustomSize] || '12:00 min'}`;
+          }
+          if (attachCustomPackLabel) {
+            attachCustomPackLabel.textContent = `Attach ${selectedCustomSize}-Q Custom Pack`;
+          }
+        });
+      }
+
+      if (customMcqFile) {
+        customMcqFile.addEventListener('change', () => {
+          if (customMcqFile.files && customMcqFile.files[0]) {
+            const file = customMcqFile.files[0];
+            selectedCustomFileName = file.name;
+            const sizeKb = Math.max(1, Math.round(file.size / 1024));
+            if (customMcqFilename) customMcqFilename.textContent = file.name;
+            if (customMcqMeta) customMcqMeta.textContent = `${sizeKb} KB · Ready for ${selectedCustomSize}-Q challenge`;
+          }
+        });
+      }
+
+      if (attachCustomPackBtn && packSelect) {
+        attachCustomPackBtn.addEventListener('click', () => {
+          const label = `Custom Upload · ${selectedCustomSize} Qs (${selectedCustomFileName})`;
+          let customOpt = packSelect.querySelector('option[data-custom-pack]');
+          if (!customOpt) {
+            customOpt = document.createElement('option');
+            customOpt.setAttribute('data-custom-pack', 'true');
+            packSelect.prepend(customOpt);
+          }
+          customOpt.value = label;
+          customOpt.textContent = label;
+          packSelect.value = label;
+          applyChallengeSize(selectedCustomSize);
+          closeUploadModal();
+        });
+      }
+
+      function setupAnchoredSelects() {
+        var allMenus = [];
+        function closeAllSelectMenus(exceptMenu) {
+          allMenus.forEach(function (entry) {
+            if (entry.menu !== exceptMenu && !entry.menu.hidden) {
+              entry.menu.hidden = true;
+              entry.trigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        document.querySelectorAll('select').forEach(function (select) {
+          if (select.dataset.anchoredEnhanced === 'true') return;
+          select.dataset.anchoredEnhanced = 'true';
+
+          var isFullWidth = select.classList.contains('w-full');
+          var wrapper = document.createElement('div');
+          wrapper.className = isFullWidth ? 'relative w-full' : 'relative inline-block';
+          select.parentNode.insertBefore(wrapper, select);
+          wrapper.appendChild(select);
+
+          var originalClasses = select.className;
+          select.className = 'sr-only';
+          select.tabIndex = -1;
+          select.setAttribute('aria-hidden', 'true');
+
+          var trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.className = originalClasses.replace(/\bappearance-none\b/g, '') + ' flex items-center justify-between gap-gutter-sm text-left cursor-pointer focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+          trigger.setAttribute('aria-haspopup', 'listbox');
+          trigger.setAttribute('aria-expanded', 'false');
+
+          var labelSpan = document.createElement('span');
+          labelSpan.className = 'truncate';
+          var iconSpan = document.createElement('span');
+          iconSpan.className = 'material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0';
+          iconSpan.setAttribute('aria-hidden', 'true');
+          iconSpan.textContent = 'expand_more';
+
+          trigger.appendChild(labelSpan);
+          trigger.appendChild(iconSpan);
+          wrapper.appendChild(trigger);
+
+          var menu = document.createElement('ul');
+          menu.setAttribute('role', 'listbox');
+          menu.hidden = true;
+          menu.className = (isFullWidth ? 'left-0 w-full min-w-[220px]' : 'right-0 min-w-full w-max max-w-[320px]') +
+            ' absolute top-full mt-gutter-xs max-h-60 overflow-y-auto rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-lg z-50 py-gutter-xs';
+          wrapper.appendChild(menu);
+
+          allMenus.push({ menu: menu, trigger: trigger });
+
+          function syncOptions() {
+            var selectedOpt = select.options[select.selectedIndex];
+            labelSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
+            menu.innerHTML = '';
+            Array.from(select.options).forEach(function (opt, idx) {
+              var li = document.createElement('li');
+              li.setAttribute('role', 'option');
+              var isSelected = idx === select.selectedIndex;
+              li.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+              li.className = 'px-gutter-md py-gutter-xs text-body-md font-body cursor-pointer transition-colors flex items-center justify-between gap-gutter-sm ' +
+                (isSelected
+                  ? 'bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-semibold'
+                  : 'text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high');
+
+              var optText = document.createElement('span');
+              optText.className = 'truncate';
+              optText.textContent = opt.textContent;
+              li.appendChild(optText);
+
+              if (isSelected) {
+                var check = document.createElement('span');
+                check.className = 'material-symbols-outlined text-[16px] shrink-0';
+                check.setAttribute('aria-hidden', 'true');
+                check.textContent = 'check';
+                li.appendChild(check);
+              }
+
+              li.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (select.value !== opt.value) {
+                  select.value = opt.value;
+                  select.dispatchEvent(new Event('change', { bubbles: true }));
+                } else {
+                  syncOptions();
+                }
+                menu.hidden = true;
+                trigger.setAttribute('aria-expanded', 'false');
+                trigger.focus();
+              });
+              menu.appendChild(li);
+            });
+          }
+
+          syncOptions();
+          select.addEventListener('change', syncOptions);
+          select.addEventListener('focus', function () {
+            trigger.focus();
+          });
+
+          var observer = new MutationObserver(syncOptions);
+          observer.observe(select, { childList: true, subtree: true, characterData: true });
+
+          trigger.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var willOpen = menu.hidden;
+            closeAllSelectMenus(menu);
+            if (willOpen) syncOptions();
+            menu.hidden = !willOpen;
+            trigger.setAttribute('aria-expanded', String(willOpen));
+          });
+        });
+
+        document.addEventListener('click', function () {
+          closeAllSelectMenus(null);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAllSelectMenus(null);
+          }
+        });
+      }
+
+      setupAnchoredSelects();
+    })();
+  </script>
+
+
+</body></html>

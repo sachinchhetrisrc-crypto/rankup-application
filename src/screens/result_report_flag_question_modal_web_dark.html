@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result Report — Flag Question Modal (Web · Dark) — RankUp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#264191',
+        'light-on-primary-container': '#EFF0FF',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#00201D',
+        'light-secondary-container': '#89F5E7',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#924628',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B05E3D',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAFCFF',
+        'light-surface-container': '#F7F9FC',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#4CBCAF',
+        'dark-on-secondary': '#00201D',
+        'dark-secondary-container': '#0F3D39',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#95491C',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#DC2626',
+        'dark-on-error-container': '#FFFFFF',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-container-lowest': '#0B1120',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <img src="../assets/rankup-logo-dark.png" alt="RankUp mark" class="w-8 h-8 rounded-md hidden dark:block">
+          <img src="../assets/rankup-logo-light.png" alt="RankUp mark" class="w-8 h-8 rounded-md block dark:hidden">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Prepare. Practice. Rank Up.</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-md">
+            <a href="../daily-challenge-web/DailyChallengeWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+            </a>
+            <a href="../practice-hub-web/PracticeHubWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+            </a>
+          <a href="../upload-questions-web/UploadQuestionsWeb.html" class="px-gutter-sm py-gutter-xs rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">Upload</a>
+          <a href="../mock-test-web/MockTestWeb.html" class="px-gutter-sm py-gutter-xs rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">Mock</a>
+          
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+            <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary border border-light-outline-variant/50 dark:border-dark-outline-variant/50">1,240 Qs</span>
+          <img src="../assets/user-avatar.jpg" alt="Aarav avatar" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 12-Column Result Report Workspace -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Result Header & Score Summary -->
+      <section aria-label="Exam result summary" class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                Result Report · Exam Completed
+              </span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Attempt #MK-2094</span>
+            </div>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+              Civil Engg 50-Mark Mock — Question &amp; Answer Report
+            </h1>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../exam-runner-web/ExamRunnerWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Retake Mock</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Net Score</span>
+            <span data-design-text-token="title-lg" class="font-mono text-title-lg tabular-nums text-light-primary dark:text-dark-primary">39.20 / 50</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">41 Correct · 82.0% Accuracy</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Negative Marking</span>
+            <span data-design-text-token="title-lg" class="font-mono text-title-lg tabular-nums text-light-tertiary dark:text-dark-tertiary">-1.80</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">9 Incorrect × 0.20 mark</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rank &amp; Time Used</span>
+            <span data-design-text-token="title-lg" class="font-mono text-title-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">#14 / 1,240</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">24:18 / 30:00 elapsed</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-warning/40 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flagged During Exam</span>
+            <span data-design-text-token="title-lg" class="font-mono text-title-lg tabular-nums text-on-warning dark:text-warning">2 Questions</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ready to report to Admin</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Filter report questions">
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">All (50)</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-warning/20 text-on-warning dark:text-warning border border-warning/50 font-label text-label-md">Flagged During Exam (2)</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-md">Incorrect (9)</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-md">Correct (41)</button>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Click &#34;Report Issue&#34; on any question to submit feedback to Admin Queue
+        </span>
+      </div>
+
+      <!-- Question & Answer Report List -->
+      <section aria-label="Question and answer breakdown" class="flex flex-col gap-gutter-lg">
+        <!-- Question 01 (Flagged) -->
+        <article class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">Q 01</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                1. Structural Engineering · 1 Mark
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning/20 text-on-warning dark:text-warning border border-warning/50 font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">flag</span>
+                Flagged during exam
+              </span>
+            </div>
+            <button type="button" data-open-report-modal data-question-label="Q 01 · Structural Engg" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">report</span>
+              <span>Report Issue</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-lg" class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+            For a singly reinforced concrete beam, the maximum depth of the neutral axis for Fe 415 steel is:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">A.</span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">0.53 d</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md rounded-md bg-light-secondary-container dark:bg-dark-secondary-container border border-light-primary dark:border-dark-primary flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">B.</span>
+                <span class="font-label text-label-lg text-light-on-secondary-container dark:text-dark-on-secondary-container">0.48 d</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Your Answer · Correct (+1.0)</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">C.</span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">0.46 d</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">D.</span>
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">0.38 d</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Official Answer Key &amp; Explanation</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              As per IS 456:2000 Clause 38.1, the limiting depth of neutral axis ratio (x<sub>u,max</sub>/d) is 0.53 for Fe 250, 0.48 for Fe 415, and 0.46 for Fe 500.
+            </p>
+          </div>
+        </article>
+
+        <!-- Question 02 (Incorrect) -->
+        <article class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">Q 02</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                2. Geotechnical Engg · 1 Mark
+              </span>
+              <span class="px-gutter-md py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">
+                Incorrect · -0.20 Mark
+              </span>
+            </div>
+            <button type="button" data-open-report-modal data-question-label="Q 02 · Geotechnical Engg" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">report</span>
+              <span>Report Issue</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-lg" class="font-body text-title-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+            The ratio of unconfined compressive strength to cohesion for a pure clay soil (φ = 0) is:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <div class="px-gutter-lg py-gutter-md rounded-md bg-light-error-container/50 dark:bg-dark-error-container/40 border border-light-error dark:border-dark-error flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-error dark:text-dark-error">A.</span>
+                <span class="font-label text-label-lg text-light-on-error-container dark:text-dark-on-error-container">1.0</span>
+              </div>
+              <span class="font-label text-label-sm text-light-error dark:text-dark-error">Your Answer (-0.20)</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md rounded-md bg-light-secondary-container dark:bg-dark-secondary-container border border-light-primary dark:border-dark-primary flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">B.</span>
+                <span class="font-label text-label-lg text-light-on-secondary-container dark:text-dark-on-secondary-container">2.0</span>
+              </div>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Official Key</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Report Question Issue Modal (Result Report Context) -->
+    <div id="flag-modal-backdrop" class="fixed inset-0 z-40 flex items-center justify-center p-gutter-lg bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="flag-modal-title" hidden>
+      <div class="w-full max-w-lg rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-warning/20 text-on-warning dark:text-warning">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">flag</span>
+              </span>
+              <h2 id="flag-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                Report Question Issue
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="modal-question-ref" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">Q 01 · Structural Engg</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">fact_check</span>
+                Result Report · Exam Completed
+              </span>
+            </div>
+          </div>
+          <button id="close-flag-modal-btn" type="button" aria-label="Close report modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Form View -->
+        <div id="flag-form-view" class="p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+              Select a reason (one tap)
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Issue reason">
+              <button type="button" data-reason="Wrong Answer Key" aria-checked="true" class="flag-reason-btn text-left px-gutter-md py-gutter-md rounded-md bg-light-secondary-container dark:bg-dark-secondary-container border border-light-primary dark:border-dark-primary flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">key_off</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">Wrong Answer Key</span>
+              </button>
+              <button type="button" data-reason="Ambiguous Figure/Diagram" aria-checked="false" class="flag-reason-btn text-left px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center gap-gutter-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">broken_image</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Ambiguous Figure/Diagram</span>
+              </button>
+              <button type="button" data-reason="Outdated Standard/Code" aria-checked="false" class="flag-reason-btn text-left px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center gap-gutter-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Outdated Standard/Code</span>
+              </button>
+              <button type="button" data-reason="Typo" aria-checked="false" class="flag-reason-btn text-left px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center gap-gutter-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">spellcheck</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Typo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="flag-note-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                Optional Note
+              </label>
+              <span id="flag-note-count" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0 / 240</span>
+            </div>
+            <textarea id="flag-note-input" rows="3" maxlength="240" placeholder="Add IS/NS code clause, correct option, or typo detail..." class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+            <button id="cancel-flag-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg">
+              Cancel
+            </button>
+            <button id="submit-flag-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              <span>Submit to Admin Queue</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmation View -->
+        <div id="flag-confirm-view" hidden class="p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">task_alt</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+              Submitted to Admin Queue
+            </h3>
+            <p id="flag-confirm-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Ticket #RQ-4082 · Wrong Answer Key logged from your Result Report.
+            </p>
+          </div>
+          <button id="done-flag-btn" type="button" class="px-gutter-xl py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            Back to Result Report
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = themeBtn ? themeBtn.querySelector('.theme-toggle-icon') : null;
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = html.classList.contains('dark');
+          html.classList.toggle('dark', !isDark);
+          html.classList.toggle('light', isDark);
+          if (themeIcon) themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+          themeBtn.setAttribute('aria-pressed', String(isDark));
+          themeBtn.setAttribute('aria-label', isDark ? 'Switch to dark mode' : 'Switch to light mode');
+        });
+      }
+
+      var backdrop = document.getElementById('flag-modal-backdrop');
+      var formView = document.getElementById('flag-form-view');
+      var confirmView = document.getElementById('flag-confirm-view');
+      var questionRef = document.getElementById('modal-question-ref');
+      var confirmSummary = document.getElementById('flag-confirm-summary');
+      var noteInput = document.getElementById('flag-note-input');
+      var noteCount = document.getElementById('flag-note-count');
+      var selectedReason = 'Wrong Answer Key';
+
+      document.querySelectorAll('[data-open-report-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (questionRef) questionRef.textContent = btn.getAttribute('data-question-label') || 'Q 01 · Structural Engg';
+          formView.hidden = false;
+          confirmView.hidden = true;
+          backdrop.hidden = false;
+        });
+      });
+
+      function closeModal() { backdrop.hidden = true; }
+      ['close-flag-modal-btn', 'cancel-flag-btn', 'done-flag-btn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', closeModal);
+      });
+
+      document.querySelectorAll('.flag-reason-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedReason = btn.getAttribute('data-reason') || 'Wrong Answer Key';
+          document.querySelectorAll('.flag-reason-btn').forEach(function (other) {
+            var active = other === btn;
+            other.setAttribute('aria-checked', String(active));
+            other.classList.toggle('bg-light-secondary-container', active);
+            other.classList.toggle('dark:bg-dark-secondary-container', active);
+            other.classList.toggle('border-light-primary', active);
+            other.classList.toggle('dark:border-dark-primary', active);
+            other.classList.toggle('bg-light-surface-container-low', !active);
+            other.classList.toggle('dark:bg-dark-surface-container-low', !active);
+            other.classList.toggle('border-light-outline-variant/50', !active);
+            other.classList.toggle('dark:border-dark-outline-variant/50', !active);
+          });
+        });
+      });
+
+      if (noteInput && noteCount) {
+        noteInput.addEventListener('input', function () {
+          noteCount.textContent = noteInput.value.length + ' / 240';
+        });
+      }
+
+      var submitBtn = document.getElementById('submit-flag-btn');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', function () {
+          if (confirmSummary) {
+            confirmSummary.textContent = 'Ticket #RQ-4082 · ' + selectedReason + ' logged from your Result Report.';
+          }
+          formView.hidden = true;
+          confirmView.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

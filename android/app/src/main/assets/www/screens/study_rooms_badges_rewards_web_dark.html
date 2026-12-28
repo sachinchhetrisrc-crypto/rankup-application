@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Study Rooms, Badges &amp; Rewards — RankUp Admin (Web · Dark)</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col lg:pl-64" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Rail Backdrop -->
+    <div id="rail-backdrop" hidden class="fixed inset-0 z-30 bg-dark-surface-container-lowest/60 lg:hidden"></div>
+
+    <!-- Fixed Left Navigation Rail -->
+    <aside id="admin-nav-rail" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col justify-between overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Lockup -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <a href="../index.html#/admin-panel" data-rankup-route="admin-panel" class="flex items-center gap-gutter-sm min-w-0 hover:opacity-90">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Admin Console</span>
+            </div>
+          </a>
+          <button id="rail-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../index.html#/admin-overview" data-rankup-route="admin-overview" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Overview</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/bulk-upload-import" data-rankup-route="bulk-upload-import" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Bulk Upload</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/import-staging-queue" data-rankup-route="import-staging-queue" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Import Staging</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-warning/20 dark:bg-dark-surface-container-high text-on-warning dark:text-dark-tertiary">42</span>
+          </a>
+
+          <a href="../index.html#/writers-packs" data-rankup-route="writers-packs" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Writers &amp; Packs</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/syllabus-blueprints" data-rankup-route="syllabus-blueprints" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Syllabus Blueprints</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/reported-mcqs-errata" data-rankup-route="reported-mcqs-errata" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Reported MCQs</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error">19</span>
+          </a>
+
+          <a href="#rewards-badges" aria-current="page" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Rooms, Badges &amp; Rewards</span>
+            </span>
+            <span id="rail-payout-badge" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">4</span>
+          </a>
+
+          <a href="../index.html#/users-subscriptions" data-rankup-route="users-subscriptions" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Users &amp; Billing</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/payment-qr-proofs" data-rankup-route="payment-qr-proofs" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Payment QR &amp; Proofs</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/audit-logs" data-rankup-route="audit-logs" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg truncate">Audit Logs</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Offline Sync Status Footer in Rail -->
+      <div class="p-gutter-lg border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline Bundle</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary">v4.2.8</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Web-Only · Never in Android APK</span>
+      </div>
+    </aside>
+
+    <!-- Compact Top Bar -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="rail-open-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Study Rooms, Badges &amp; Rewards</h1>
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">EARN FREE PREMIUM</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest transition-colors shrink-0">
+          <span class="theme-toggle-icon material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+        </button>
+
+        <a href="../index.html#/my-profile" data-rankup-route="my-profile" title="Back to My Profile" class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:opacity-85">
+          <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="hidden md:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-tight">Aarav Adhikari</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Lead Reviewer</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1600px] w-full mx-auto">
+
+      <!-- KPI Strip -->
+      <section aria-label="Rewards and rooms metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pending Pro Payouts</span>
+          <span id="kpi-pending-payouts" class="font-mono text-headline-md tabular-nums text-light-primary dark:text-dark-primary">4</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MCQ uploads &amp; errata fixes</span>
+        </article>
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pro Days Granted (30d)</span>
+          <span id="kpi-days-granted" class="font-mono text-headline-md tabular-nums text-light-on-secondary-container dark:text-dark-secondary">465 d</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Across 31 verified contributors</span>
+        </article>
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Contributor Badges Issued</span>
+          <span class="font-mono text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface">128</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Architect · Errata Hawk · Editor</span>
+        </article>
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Study Rooms</span>
+          <span id="kpi-active-rooms" class="font-mono text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface">3</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">24h 6-char room codes live</span>
+        </article>
+      </section>
+
+      <!-- Earn Free Premium Payouts & Errata Audit Queue -->
+      <section aria-label="Earn Free Premium payouts" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Earn Free Premium Payouts &amp; Errata Audit</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Approve Pro day grants and contributor badges for verified MCQ uploads and answer-key corrections.</p>
+          </div>
+          <span id="payout-queue-pill" class="font-mono text-label-md tabular-nums px-gutter-md py-gutter-xs rounded-full bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary">4 Pending Reviews</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Contributor</th>
+                <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Contribution Type</th>
+                <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Reward &amp; Badge</th>
+                <th class="py-gutter-sm px-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="payouts-tbody" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Two-Tier Badge Criteria & Study Group Rooms -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Badge Criteria Config -->
+        <section aria-label="Two-tier badge criteria" class="xl:col-span-5 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Two-Tier Badge Criteria</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Thresholds synced to user-side Badges &amp; Achievements.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Question Architect</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified MCQ uploads (+15d Pro)</span>
+              </div>
+              <input id="badge-architect-req" type="number" value="25" min="5" max="200" class="w-20 px-gutter-sm py-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums text-center text-light-on-surface dark:text-dark-on-surface">
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Errata Hawk</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified Q&amp;A corrections (+7d Pro)</span>
+              </div>
+              <input id="badge-errata-req" type="number" value="5" min="1" max="50" class="w-20 px-gutter-sm py-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums text-center text-light-on-surface dark:text-dark-on-surface">
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Community Editor</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Combined uploads + fixes (+30d Pro)</span>
+              </div>
+              <input id="badge-editor-req" type="number" value="100" min="20" max="500" class="w-20 px-gutter-sm py-gutter-xs rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md tabular-nums text-center text-light-on-surface dark:text-dark-on-surface">
+            </div>
+          </div>
+
+          <button id="save-badges-btn" type="button" class="self-end px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90">Save Badge Rules</button>
+        </section>
+
+        <!-- Study Group Rooms Moderation -->
+        <section aria-label="Active study group rooms" class="xl:col-span-7 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Active Study Group Rooms</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">24h 6-char room codes, 0.6 min/Q challenge pacing, and custom pack moderation.</p>
+            </div>
+            <span class="font-mono text-label-sm tabular-nums px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container/40 dark:bg-dark-secondary/15 text-light-on-secondary-container dark:text-dark-secondary">20 Qs = 12:00 min</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                  <th class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Room Code</th>
+                  <th class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Host &amp; Track</th>
+                  <th class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Members</th>
+                  <th class="py-gutter-sm px-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase text-right">Moderation</th>
+                </tr>
+              </thead>
+              <tbody id="rooms-tbody" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="admin-toast" hidden class="fixed bottom-6 right-6 z-50 px-gutter-lg py-gutter-md rounded-md bg-dark-surface-container-highest text-dark-on-surface border border-dark-outline-variant shadow-lg font-label text-label-md"></div>
+
+  <script>
+(function (_document$getElementB) {
+  var htmlEl = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle-btn');
+  var themeIcon = themeBtn && themeBtn.querySelector('.theme-toggle-icon');
+  var rail = document.getElementById('admin-nav-rail');
+  var backdrop = document.getElementById('rail-backdrop');
+  var openBtn = document.getElementById('rail-open-btn');
+  var closeBtn = document.getElementById('rail-close-btn');
+  var toastEl = document.getElementById('admin-toast');
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(function () {
+      toastEl.hidden = true;
+    }, 2600);
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var isDark = htmlEl.classList.toggle('dark');
+      themeBtn.setAttribute('aria-pressed', String(!isDark));
+      if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+  }
+  function toggleRail(show) {
+    if (!rail || !backdrop) return;
+    rail.classList.toggle('-translate-x-full', !show);
+    backdrop.hidden = !show;
+  }
+  if (openBtn) openBtn.addEventListener('click', function () {
+    return toggleRail(true);
+  });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    return toggleRail(false);
+  });
+  if (backdrop) backdrop.addEventListener('click', function () {
+    return toggleRail(false);
+  });
+  var payouts = [{
+    id: 'P-401',
+    user: 'Er. Suman Karki',
+    nec: 'NEC #18422',
+    type: '25 Verified MCQs (Hydraulics)',
+    reward: '+15 Days Pro',
+    badge: 'Question Architect',
+    status: 'pending'
+  }, {
+    id: 'P-402',
+    user: 'Er. Priya Sharma',
+    nec: 'NEC #19104',
+    type: '5 Errata Fixes (RCC IS 456)',
+    reward: '+7 Days Pro',
+    badge: 'Errata Hawk',
+    status: 'pending'
+  }, {
+    id: 'P-403',
+    user: 'Er. Bikash Thapa',
+    nec: 'NEC #16290',
+    type: '100 Verified MCQs (Surveying)',
+    reward: '+30 Days Pro',
+    badge: 'Community Editor',
+    status: 'pending'
+  }, {
+    id: 'P-404',
+    user: 'Er. Nisha Gurung',
+    nec: 'NEC #20411',
+    type: '6 Errata Fixes (Soil Mechanics)',
+    reward: '+7 Days Pro',
+    badge: 'Errata Hawk',
+    status: 'pending'
+  }];
+  var rooms = [{
+    code: 'RK7P2M',
+    host: 'Er. Aarav A.',
+    track: 'Lok Sewa PSC · 20 Qs',
+    members: '18 / 50',
+    status: 'Active'
+  }, {
+    code: 'CE409A',
+    host: 'Er. Suman K.',
+    track: 'NEC Civil · 50 Qs',
+    members: '34 / 50',
+    status: 'Active'
+  }, {
+    code: 'PS882K',
+    host: 'Er. Priya S.',
+    track: 'IOE Master\'s · 30 Qs',
+    members: '12 / 50',
+    status: 'Active'
+  }];
+  function renderPayouts() {
+    var tbody = document.getElementById('payouts-tbody');
+    if (!tbody) return;
+    var pendingCount = payouts.filter(function (p) {
+      return p.status === 'pending';
+    }).length;
+    document.getElementById('kpi-pending-payouts').textContent = String(pendingCount);
+    document.getElementById('rail-payout-badge').textContent = String(pendingCount);
+    document.getElementById('payout-queue-pill').textContent = pendingCount + " Pending Reviews";
+    tbody.innerHTML = payouts.map(function (p) {
+      return "\n          <tr>\n            <td class=\"py-gutter-sm px-gutter-md\">\n              <div class=\"font-title text-title-sm text-light-on-surface dark:text-dark-on-surface\">" + p.user + "</div>\n              <div class=\"font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\">" + p.nec + "</div>\n            </td>\n            <td class=\"py-gutter-sm px-gutter-md font-body text-body-sm text-light-on-surface dark:text-dark-on-surface\">" + p.type + "</td>\n            <td class=\"py-gutter-sm px-gutter-md\">\n              <span class=\"inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-label-sm tabular-nums\">" + p.reward + "</span>\n              <span class=\"ml-1 font-label text-label-sm text-light-primary dark:text-dark-primary\">" + p.badge + "</span>\n            </td>\n            <td class=\"py-gutter-sm px-gutter-md text-right whitespace-nowrap\">\n              " + (p.status === 'pending' ? "\n                <button type=\"button\" data-action=\"approve\" data-id=\"" + p.id + "\" class=\"px-gutter-md py-1 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 mr-1\">Grant Pro</button>\n                <button type=\"button\" data-action=\"reject\" data-id=\"" + p.id + "\" class=\"px-gutter-sm py-1 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high\">Reject</button>\n              " : "<span class=\"font-label text-label-sm " + (p.status === 'approved' ? 'text-light-on-secondary-container dark:text-dark-secondary' : 'text-light-error dark:text-dark-error') + "\">" + (p.status === 'approved' ? 'Granted' : 'Rejected') + "</span>") + "\n            </td>\n          </tr>\n        ";
+    }).join('');
+  }
+  function renderRooms() {
+    var tbody = document.getElementById('rooms-tbody');
+    if (!tbody) return;
+    var activeCount = rooms.filter(function (r) {
+      return r.status === 'Active';
+    }).length;
+    document.getElementById('kpi-active-rooms').textContent = String(activeCount);
+    tbody.innerHTML = rooms.map(function (r) {
+      return "\n          <tr>\n            <td class=\"py-gutter-sm px-gutter-sm font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary\">" + r.code + "</td>\n            <td class=\"py-gutter-sm px-gutter-sm\">\n              <div class=\"font-title text-title-sm text-light-on-surface dark:text-dark-on-surface\">" + r.host + "</div>\n              <div class=\"font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\">" + r.track + "</div>\n            </td>\n            <td class=\"py-gutter-sm px-gutter-sm font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface\">" + r.members + "</td>\n            <td class=\"py-gutter-sm px-gutter-sm text-right\">\n              <button type=\"button\" data-room=\"" + r.code + "\" class=\"toggle-room-btn px-gutter-sm py-1 rounded-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high\">" + (r.status === 'Active' ? 'Pause Room' : 'Reopen') + "</button>\n            </td>\n          </tr>\n        ";
+    }).join('');
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-action]');
+    if (btn) {
+      var item = payouts.find(function (p) {
+        return p.id === btn.dataset.id;
+      });
+      if (!item) return;
+      item.status = btn.dataset.action === 'approve' ? 'approved' : 'rejected';
+      renderPayouts();
+      showToast(item.status === 'approved' ? "Granted " + item.reward + " + " + item.badge + " to " + item.user : "Rejected payout for " + item.user);
+      return;
+    }
+    var roomBtn = e.target.closest('.toggle-room-btn');
+    if (roomBtn) {
+      var r = rooms.find(function (x) {
+        return x.code === roomBtn.dataset.room;
+      });
+      if (!r) return;
+      r.status = r.status === 'Active' ? 'Paused' : 'Active';
+      renderRooms();
+      showToast("Room " + r.code + " is now " + r.status);
+    }
+  });
+  (_document$getElementB = document.getElementById('save-badges-btn')) == null || _document$getElementB.addEventListener('click', function () {
+    showToast('Two-tier badge thresholds saved & synced');
+  });
+  renderPayouts();
+  renderRooms();
+})();
+</script>
+
+</body></html>

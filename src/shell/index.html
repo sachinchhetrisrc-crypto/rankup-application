@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <meta name="description" content="RankUp — Offline-first Civil Engineering & GK/IQ exam preparation for NEC License, Master's Entrance & PSC aspirants.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>RankUp — Prepare. Practice. Rank Up.</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/rankup.css">
+  <script src="./js/compat-polyfills.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <!-- Unified App Shell Top Bar (Web + Android 6.0–16) -->
+  <header class="rankup-shell-bar" id="shell-bar">
+    <div style="display:flex;align-items:center;min-width:0;">
+      <button type="button" id="btn-back" title="Back" aria-label="Back"
+        style="display:none;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:inherit;cursor:pointer;margin-right:4px;">
+        <span class="material-symbols-outlined" style="font-size:20px;">arrow_back</span>
+      </button>
+      <a href="#/home" id="shell-brand" style="display:flex;align-items:center;text-decoration:none;color:inherit;margin-right:10px;flex-shrink:0;">
+        <img id="shell-logo" src="./assets/rankup-logo-dark.png" alt="RankUp" width="24" height="24" style="width:24px;height:24px;border-radius:6px;margin-right:6px;">
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:-0.01em;">RankUp</span>
+      </a>
+      <span id="shell-screen-title" style="font-size:12px;opacity:0.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;">Daily Challenge</span>
+    </div>
+
+    <div style="display:flex;align-items:center;flex-shrink:0;">
+      <div id="layout-toggle" style="display:flex;align-items:center;margin-right:6px;border-radius:8px;padding:2px;background:rgba(148,163,184,0.14);">
+        <button type="button" data-mode="auto" title="Auto layout" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:600;display:flex;align-items:center;">
+          <span class="material-symbols-outlined" style="font-size:15px;">devices</span>
+        </button>
+        <button type="button" data-mode="mobile" title="Mobile layout" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:600;display:flex;align-items:center;">
+          <span class="material-symbols-outlined" style="font-size:15px;">smartphone</span>
+        </button>
+        <button type="button" data-mode="web" title="Web layout" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:600;display:flex;align-items:center;">
+          <span class="material-symbols-outlined" style="font-size:15px;">desktop_windows</span>
+        </button>
+      </div>
+      <button type="button" id="btn-theme" title="Toggle theme" aria-label="Toggle theme"
+        style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:rgba(148,163,184,0.14);color:inherit;cursor:pointer;margin-right:6px;">
+        <span class="material-symbols-outlined" id="shell-theme-icon" style="font-size:18px;">light_mode</span>
+      </button>
+      <button type="button" id="btn-directory" title="All Screens" aria-label="All Screens"
+        style="display:flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:8px;border:0;background:#0D9488;color:#FFFFFF;cursor:pointer;font-size:12px;font-weight:600;">
+        <span class="material-symbols-outlined" style="font-size:17px;margin-right:4px;">apps</span>
+        <span>Screens</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Active Screen Viewport -->
+  <div class="rankup-frame-wrap mode-auto" id="frame-wrap">
+    <div class="rankup-frame-inner" id="frame-inner">
+      <iframe id="screen-frame" title="RankUp Screen" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <!-- All-Screens Directory Drawer -->
+  <div id="drawer-root" style="display:none;">
+    <div class="rankup-drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="rankup-drawer-panel" role="dialog" aria-label="RankUp Screens">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,0.22);">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;">All RankUp Screens</div>
+          <div id="drawer-count" style="font-size:11px;opacity:0.68;">47 Modules · Web &amp; Android 6–16</div>
+        </div>
+        <button type="button" id="btn-drawer-close" aria-label="Close"
+          style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:rgba(148,163,184,0.16);color:inherit;cursor:pointer;">
+          <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+        </button>
+      </div>
+      <div style="padding:10px 14px;border-bottom:1px solid rgba(148,163,184,0.16);">
+        <input type="search" id="drawer-search" placeholder="Search screens (e.g. mock, exam, admin)..."
+          style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.28);color:inherit;font-size:13px;outline:none;">
+      </div>
+      <div id="drawer-list" class="scroll-touch" style="flex:1;overflow-y:auto;padding:8px 10px 24px 10px;"></div>
+    </aside>
+  </div>
+
+  <!-- ROUTES_DATA_INJECT -->
+  <script src="./js/shell.js"></script>
+</body>
+</html>

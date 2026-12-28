@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Practice (Web) — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Top Navigation Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-9 h-9 object-contain shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+            <a href="../index.html#/home" data-rankup-route="home" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+            </a>
+            <a href="../index.html#/practice" data-rankup-route="practice" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">quiz</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+            </a>
+            <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload</span>
+            </a>
+            <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mock</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+          </span>
+          <div class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container overflow-hidden">
+            <img src="../assets/user-avatar.jpg" alt="Er. Aarav Adhikari" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md">Back to My Hub</span>
+          </a>
+          
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Practice</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Focus on Chapterwise Practice with instant explanations, or switch to a 15–30 Q Custom Mixed Drill.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">timer</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Est. Duration</span>
+            <span id="header-duration" class="font-mono text-mono-lg tabular-nums text-light-primary dark:text-dark-primary">Untimed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12-Column Builder Grid -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left (8 cols): Mode Switcher, Chapters, Difficulty & Negative Marking -->
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- 0. Practice Mode Switcher: Chapterwise Practice first, then Custom Mixed Drill -->
+          <section aria-label="Practice mode selector" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button id="mode-chapter-btn" type="button" aria-pressed="true" class="p-gutter-md rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary dark:border-dark-primary flex items-start gap-gutter-sm text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+              <span class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Chapterwise Practice</span>
+                <span class="font-body text-body-sm opacity-85">Topic-focused drill with instant explanations</span>
+              </span>
+            </button>
+            <button id="mode-mixed-btn" type="button" aria-pressed="false" class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-start gap-gutter-sm text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">tune</span>
+              <span class="flex flex-col gap-0.5">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Custom Mixed Drill</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Multi-chapter timed sprint (15–30 Qs)</span>
+              </span>
+            </button>
+          </section>
+
+          <!-- 1. Question Count Stepper + Difficulty + Negative Marking -->
+          <section aria-label="Drill configuration" class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-lg">
+            <div id="mixed-config-grid" class="grid grid-cols-1 gap-gutter-lg">
+
+              <!-- Question Count Stepper (15 / 20 / 30) - Mixed mode only -->
+              <div id="qcount-group" hidden class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Question Count</span>
+                <div class="flex items-center gap-gutter-xs" role="group" aria-label="Question count stepper">
+                  <button id="count-dec-btn" type="button" aria-label="Decrease question count" class="w-9 h-9 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                  </button>
+                  <div class="flex-1 grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                    <button type="button" data-qcount="15" class="qcount-btn py-1.5 rounded font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">15</button>
+                    <button type="button" data-qcount="20" class="qcount-btn py-1.5 rounded font-mono text-mono-md tabular-nums bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">20</button>
+                    <button type="button" data-qcount="30" class="qcount-btn py-1.5 rounded font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">30</button>
+                  </div>
+                  <button id="count-inc-btn" type="button" aria-label="Increase question count" class="w-9 h-9 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-secondary-container dark:hover:bg-dark-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Difficulty Pills - Mixed mode only -->
+              <div id="diff-group" hidden class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Difficulty</span>
+                <div class="grid grid-cols-4 gap-1 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50" role="group" aria-label="Difficulty">
+                  <button type="button" data-diff="Easy" class="diff-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Easy</button>
+                  <button type="button" data-diff="Medium" class="diff-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Med</button>
+                  <button type="button" data-diff="Hard" class="diff-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Hard</button>
+                  <button type="button" data-diff="Mixed" class="diff-btn py-1.5 rounded font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Mixed</button>
+                </div>
+              </div>
+
+              <!-- Negative Marking Toggle -->
+              <div id="neg-group" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Negative Marking</span>
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50" role="group" aria-label="Negative marking">
+                  <button type="button" data-neg="Off" class="neg-btn py-1.5 rounded font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Off</button>
+                  <button type="button" data-neg="-0.20" class="neg-btn py-1.5 rounded font-mono text-mono-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">-0.20</button>
+                  <button type="button" data-neg="-0.10" class="neg-btn py-1.5 rounded font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">-0.10</button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Chapterwise Practice Options (shown in Chapterwise mode) -->
+            <div id="chapterwise-options-panel" class="pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Question Subset</span>
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50" role="group" aria-label="Chapterwise question subset">
+                  <button type="button" data-subset="All Qs" class="subset-btn py-1.5 rounded font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">All Qs</button>
+                  <button type="button" data-subset="Unseen" class="subset-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Unseen</button>
+                  <button type="button" data-subset="Wrong" class="subset-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wrong</button>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Explanation &amp; Timer</span>
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50" role="group" aria-label="Chapterwise feedback mode">
+                  <button type="button" data-feedback="Untimed · Instant" class="feedback-btn py-1.5 rounded font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Untimed · Instant</button>
+                  <button type="button" data-feedback="Timed · End" class="feedback-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Timed · End</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Civil Chapters (Single-select in Chapterwise, Multi-select in Mixed) -->
+          <section aria-label="Select Civil chapters" class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Civil Chapters</h2>
+                <p id="chapters-helper-text" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Select a single chapter to practice all of its questions with instant explanations.</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span id="chapter-count-badge" class="font-mono text-mono-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary">1 selected</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <label class="chapter-card p-gutter-md rounded-md bg-light-secondary-container/45 dark:bg-dark-secondary-container/45 border border-light-primary/50 dark:border-dark-primary/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" checked data-chapter="Soil &amp; Found." data-qs="168" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Soil &amp; Found.</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">168 Qs</span>
+                </div>
+              </label>
+              <label class="chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" data-chapter="RCC &amp; Steel" data-qs="154" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">RCC &amp; Steel</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">154 Qs</span>
+                </div>
+              </label>
+              <label class="chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" data-chapter="Fluid Mech." data-qs="142" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Fluid Mech.</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">142 Qs</span>
+                </div>
+              </label>
+              <label class="chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" data-chapter="Strength Mat." data-qs="130" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Strength Mat.</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">130 Qs</span>
+                </div>
+              </label>
+              <label class="chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" data-chapter="Structural" data-qs="118" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Structural</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">118 Qs</span>
+                </div>
+              </label>
+              <label class="chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" data-chapter="Surveying" data-qs="96" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Surveying</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">96 Qs</span>
+                </div>
+              </label>
+              <label class="chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" data-chapter="Transport" data-qs="104" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Transport</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">104 Qs</span>
+                </div>
+              </label>
+              <label class="chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer">
+                <input type="radio" name="chapter-select" data-chapter="Estimation" data-qs="92" class="chapter-chk mt-0.5 text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Estimation</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">92 Qs</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right (4 cols): Live Drill Summary & Launch CTA -->
+        <aside aria-label="Custom drill summary" class="col-span-12 lg:col-span-4 p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-lg sticky top-24">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Drill Summary</h2>
+            <span id="summary-pool-badge" class="font-mono text-mono-sm px-gutter-sm py-0.5 rounded-full bg-light-tertiary/15 dark:bg-dark-tertiary/20 text-light-tertiary dark:text-dark-tertiary">168 Qs</span>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated Duration</span>
+            <span id="summary-duration" class="font-mono text-headline-md tabular-nums text-light-primary dark:text-dark-primary">Untimed</span>
+          </div>
+
+          <dl class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <dt class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mode</dt>
+              <dd id="summary-mode" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Chapterwise · All Qs</dd>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <dt class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Questions</dt>
+              <dd id="summary-qcount" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">All 168 Qs</dd>
+            </div>
+            <div id="summary-diff-row" hidden class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <dt class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Difficulty</dt>
+              <dd id="summary-diff" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Mixed</dd>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <dt class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Negative Marking</dt>
+              <dd id="summary-neg" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">-0.20</dd>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs">
+              <dt class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Scope</dt>
+              <dd id="summary-scope" class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface">Soil &amp; Found.</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button id="launch-drill-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span id="launch-drill-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+              <span id="launch-drill-label">Start Chapterwise Practice</span>
+            </button>
+
+            <button id="launch-chapterwise-btn" type="button" hidden class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span>Start Chapterwise Practice</span>
+            </button>
+          </div>
+
+          <div id="launch-feedback" hidden class="p-gutter-sm rounded-md bg-light-tertiary/15 dark:bg-dark-tertiary/20 border border-light-tertiary/40 dark:border-dark-tertiary/40 flex items-center gap-gutter-xs text-light-tertiary dark:text-dark-tertiary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+            <span id="launch-feedback-text" class="font-label text-label-sm">Chapterwise practice (All Qs) queued — opening practice session…</span>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="1eaece95471e9deb===../../images/rankup-mark-dark.png|||69d9e5db22e18f89===../../images/rankup-mark-light.png">
+(function (_document$getElementB, _document$getElementB2) {
+  var root = document.documentElement;
+  var toggleBtn = document.getElementById('theme-toggle-btn');
+  var logoImg = document.querySelector('header img');
+  function syncThemeUI() {
+    var isDark = root.classList.contains('dark');
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(!isDark));
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      var icon = toggleBtn.querySelector('.theme-toggle-icon');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    }
+    if (logoImg) {
+      logoImg.src = isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png';
+    }
+  }
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function () {
+      var isDark = root.classList.contains('dark');
+      root.classList.toggle('dark', !isDark);
+      root.classList.toggle('light', isDark);
+      syncThemeUI();
+    });
+  }
+  syncThemeUI();
+  var practiceMode = 'chapterwise';
+  var subset = 'All Qs';
+  var feedbackMode = 'Untimed · Instant';
+  var qCount = 20;
+  var diff = 'Mixed';
+  var neg = '-0.20';
+  var counts = [15, 20, 30];
+  var modeMixedBtn = document.getElementById('mode-mixed-btn');
+  var modeChapterBtn = document.getElementById('mode-chapter-btn');
+  var mixedConfigGrid = document.getElementById('mixed-config-grid');
+  var qcountGroup = document.getElementById('qcount-group');
+  var diffGroup = document.getElementById('diff-group');
+  var chapterwisePanel = document.getElementById('chapterwise-options-panel');
+  var chaptersHelperText = document.getElementById('chapters-helper-text');
+  var subsetBtns = document.querySelectorAll('.subset-btn');
+  var feedbackBtns = document.querySelectorAll('.feedback-btn');
+  var qBtns = document.querySelectorAll('.qcount-btn');
+  var diffBtns = document.querySelectorAll('.diff-btn');
+  var negBtns = document.querySelectorAll('.neg-btn');
+  var chChks = document.querySelectorAll('.chapter-chk');
+  var pkChks = document.querySelectorAll('.pack-chk');
+  var headerDuration = document.getElementById('header-duration');
+  var summaryPoolBadge = document.getElementById('summary-pool-badge');
+  var summaryMode = document.getElementById('summary-mode');
+  var summaryDuration = document.getElementById('summary-duration');
+  var summaryQcount = document.getElementById('summary-qcount');
+  var summaryDiffRow = document.getElementById('summary-diff-row');
+  var summaryDiff = document.getElementById('summary-diff');
+  var summaryNeg = document.getElementById('summary-neg');
+  var summaryScope = document.getElementById('summary-scope');
+  var chBadge = document.getElementById('chapter-count-badge');
+  var pkBadge = document.getElementById('pack-count-badge');
+  var launchBtn = document.getElementById('launch-drill-btn');
+  var launchDrillIcon = document.getElementById('launch-drill-icon');
+  var launchDrillLabel = document.getElementById('launch-drill-label');
+  var launchChapterwiseBtn = document.getElementById('launch-chapterwise-btn');
+  var launchFeedback = document.getElementById('launch-feedback');
+  var launchFeedbackText = document.getElementById('launch-feedback-text');
+  var modeActiveCls = 'p-gutter-md rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary dark:border-dark-primary flex items-start gap-gutter-sm text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+  var modeIdleCls = 'p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high flex items-start gap-gutter-sm text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+  var chSelectedCls = 'chapter-card p-gutter-md rounded-md bg-light-secondary-container/45 dark:bg-dark-secondary-container/45 border border-light-primary/50 dark:border-dark-primary/50 flex items-start gap-gutter-xs cursor-pointer';
+  var chIdleCls = 'chapter-card p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-start gap-gutter-xs cursor-pointer';
+  function syncChapterCards() {
+    chChks.forEach(function (c) {
+      var card = c.closest('label');
+      if (card) card.className = c.checked ? chSelectedCls : chIdleCls;
+    });
+  }
+  function setMode(mode) {
+    practiceMode = mode;
+    var isChapterwise = mode === 'chapterwise';
+    if (modeMixedBtn && modeChapterBtn) {
+      modeMixedBtn.setAttribute('aria-pressed', String(!isChapterwise));
+      modeChapterBtn.setAttribute('aria-pressed', String(isChapterwise));
+      modeMixedBtn.className = isChapterwise ? modeIdleCls : modeActiveCls;
+      modeChapterBtn.className = isChapterwise ? modeActiveCls : modeIdleCls;
+    }
+    if (qcountGroup) qcountGroup.hidden = isChapterwise;
+    if (diffGroup) diffGroup.hidden = isChapterwise;
+    if (mixedConfigGrid) {
+      mixedConfigGrid.className = isChapterwise ? 'grid grid-cols-1 gap-gutter-lg' : 'grid grid-cols-1 md:grid-cols-3 gap-gutter-lg';
+    }
+    if (summaryDiffRow) summaryDiffRow.hidden = isChapterwise;
+    if (chapterwisePanel) chapterwisePanel.hidden = !isChapterwise;
+    var keptFirst = false;
+    chChks.forEach(function (c) {
+      c.type = isChapterwise ? 'radio' : 'checkbox';
+      if (isChapterwise) {
+        c.name = 'chapter-select';
+        c.classList.remove('rounded');
+        if (c.checked && !keptFirst) {
+          keptFirst = true;
+        } else {
+          c.checked = false;
+        }
+      } else {
+        c.removeAttribute('name');
+        c.classList.add('rounded');
+      }
+    });
+    if (isChapterwise && !keptFirst && chChks[0]) {
+      chChks[0].checked = true;
+    }
+    syncChapterCards();
+    if (chaptersHelperText) {
+      chaptersHelperText.textContent = isChapterwise ? 'Select a single chapter to practice all of its questions with instant explanations.' : 'Select one or more syllabus chapters to draw questions from.';
+    }
+    if (launchDrillIcon) launchDrillIcon.textContent = isChapterwise ? 'menu_book' : 'rocket_launch';
+    if (launchDrillLabel) launchDrillLabel.textContent = isChapterwise ? 'Start Chapterwise Practice' : 'Launch Custom Drill';
+    if (launchChapterwiseBtn) launchChapterwiseBtn.hidden = isChapterwise;
+    updateSummary();
+  }
+  modeMixedBtn == null || modeMixedBtn.addEventListener('click', function () {
+    return setMode('mixed');
+  });
+  modeChapterBtn == null || modeChapterBtn.addEventListener('click', function () {
+    return setMode('chapterwise');
+  });
+  function updateSummary() {
+    var isChapterwise = practiceMode === 'chapterwise';
+    var selectedChapters = Array.from(chChks).filter(function (c) {
+      return c.checked;
+    });
+    var totalChapterQs = selectedChapters.reduce(function (sum, c) {
+      return sum + Number(c.dataset.qs || 0);
+    }, 0);
+    var effectiveQCount = isChapterwise ? totalChapterQs : qCount;
+    var isUntimedChapterwise = isChapterwise && feedbackMode === 'Untimed · Instant';
+    var secPerQ = isChapterwise ? 48 : diff === 'Easy' ? 42 : diff === 'Hard' ? 57 : 48;
+    var totalSec = effectiveQCount * secPerQ;
+    var mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    var secs = String(totalSec % 60).padStart(2, '0');
+    if (headerDuration) headerDuration.textContent = isUntimedChapterwise ? 'Untimed' : mins + ":" + secs + " min";
+    if (summaryDuration) summaryDuration.textContent = isUntimedChapterwise ? 'Untimed' : mins + ":" + secs;
+    if (summaryMode) summaryMode.textContent = isChapterwise ? "Chapterwise \xB7 " + subset : 'Custom Mixed';
+    if (summaryQcount) summaryQcount.textContent = isChapterwise ? "All " + totalChapterQs + " Qs" : qCount + " Qs";
+    if (summaryDiff) summaryDiff.textContent = diff;
+    if (summaryNeg) summaryNeg.textContent = neg;
+    if (summaryPoolBadge) summaryPoolBadge.textContent = isChapterwise ? totalChapterQs + " Qs" : totalChapterQs + " Qs Pool";
+    var chCount = selectedChapters.length;
+    if (chBadge) chBadge.textContent = chCount + " selected";
+    if (summaryScope) {
+      var _selectedChapters$;
+      summaryScope.textContent = isChapterwise ? ((_selectedChapters$ = selectedChapters[0]) == null ? void 0 : _selectedChapters$.dataset.chapter) || '1 Chapter' : chCount + " Chapters";
+    }
+  }
+  subsetBtns.forEach(function (b) {
+    return b.addEventListener('click', function () {
+      subset = b.dataset.subset;
+      subsetBtns.forEach(function (x) {
+        var active = x === b;
+        x.className = active ? 'subset-btn py-1.5 rounded font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary' : 'subset-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+      });
+      updateSummary();
+    });
+  });
+  feedbackBtns.forEach(function (b) {
+    return b.addEventListener('click', function () {
+      feedbackMode = b.dataset.feedback;
+      feedbackBtns.forEach(function (x) {
+        var active = x === b;
+        x.className = active ? 'feedback-btn py-1.5 rounded font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary' : 'feedback-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+      });
+      updateSummary();
+    });
+  });
+  function setQCount(val) {
+    qCount = val;
+    qBtns.forEach(function (b) {
+      var active = Number(b.dataset.qcount) === val;
+      b.className = active ? 'qcount-btn py-1.5 rounded font-mono text-mono-md tabular-nums bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary' : 'qcount-btn py-1.5 rounded font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+    });
+    updateSummary();
+  }
+  qBtns.forEach(function (b) {
+    return b.addEventListener('click', function () {
+      return setQCount(Number(b.dataset.qcount));
+    });
+  });
+  (_document$getElementB = document.getElementById('count-dec-btn')) == null || _document$getElementB.addEventListener('click', function () {
+    var idx = counts.indexOf(qCount);
+    if (idx > 0) setQCount(counts[idx - 1]);
+  });
+  (_document$getElementB2 = document.getElementById('count-inc-btn')) == null || _document$getElementB2.addEventListener('click', function () {
+    var idx = counts.indexOf(qCount);
+    if (idx < counts.length - 1) setQCount(counts[idx + 1]);
+  });
+  diffBtns.forEach(function (b) {
+    return b.addEventListener('click', function () {
+      diff = b.dataset.diff;
+      diffBtns.forEach(function (x) {
+        var active = x === b;
+        x.className = active ? 'diff-btn py-1.5 rounded font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary' : 'diff-btn py-1.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+      });
+      updateSummary();
+    });
+  });
+  negBtns.forEach(function (b) {
+    return b.addEventListener('click', function () {
+      neg = b.dataset.neg;
+      negBtns.forEach(function (x) {
+        var active = x === b;
+        x.className = active ? 'neg-btn py-1.5 rounded font-mono text-mono-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary' : 'neg-btn py-1.5 rounded font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+      });
+      updateSummary();
+    });
+  });
+  chChks.forEach(function (c) {
+    return c.addEventListener('change', function () {
+      syncChapterCards();
+      updateSummary();
+    });
+  });
+  pkChks.forEach(function (c) {
+    return c.addEventListener('change', updateSummary);
+  });
+  launchBtn == null || launchBtn.addEventListener('click', function () {
+    if (launchFeedbackText) {
+      launchFeedbackText.textContent = practiceMode === 'chapterwise' ? "Chapterwise practice (" + subset + ") queued \u2014 opening practice session\u2026" : 'Custom drill queued — opening Exam Runner…';
+    }
+    if (launchFeedback) launchFeedback.hidden = false;
+  });
+  launchChapterwiseBtn == null || launchChapterwiseBtn.addEventListener('click', function () {
+    setMode('chapterwise');
+    if (launchFeedbackText) {
+      launchFeedbackText.textContent = "Chapterwise practice (" + subset + ") queued \u2014 opening practice session\u2026";
+    }
+    if (launchFeedback) launchFeedback.hidden = false;
+  });
+  updateSummary();
+})();
+</script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

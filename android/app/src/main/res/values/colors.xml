@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rankup_slate_navy">#0F172A</color>
+    <color name="rankup_surface_dark">#0B1120</color>
+    <color name="rankup_surface_light">#FFFFFF</color>
+    <color name="rankup_primary">#1E3A8A</color>
+    <color name="rankup_secondary">#0D9488</color>
+</resources>

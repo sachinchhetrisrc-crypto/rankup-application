@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Home — Daily Challenge — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors shrink-0">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Header -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Home · Daily Micro-Set · Dec 26</span>
+          <h1 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-light-on-surface dark:text-dark-on-surface">Daily Challenge</h1>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+          08h 04m left
+        </span>
+      </div>
+
+      <!-- Streak Counter Card -->
+      <section aria-label="Study streak counter" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-warning/20 text-on-warning dark:text-dark-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_fire_department</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg font-mono tabular-nums text-light-on-surface dark:text-dark-on-surface">5 Days</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Streak</span>
+            </div>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">Best: 14d</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-gutter-xs text-center">
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">M</span>
+            <span class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">T</span>
+            <span class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">W</span>
+            <span class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">T</span>
+            <span class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">F</span>
+            <span class="w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span></span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">S</span>
+            <span class="w-7 h-7 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary border border-light-primary dark:border-dark-primary flex items-center justify-center font-mono text-mono-sm">26</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">S</span>
+            <span class="w-7 h-7 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-center font-mono text-mono-sm">27</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Civil + GK/IQ Micro-Set -->
+      <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container w-fit">#DC-2026-1226</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Civil Engg + GK/IQ Micro-Set</h2>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-tertiary dark:text-dark-tertiary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">08:00</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Civil Engineering</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Structural, Hydraulics, Surveying</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface shrink-0">6 Qs</span>
+          </div>
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary dark:text-dark-tertiary">GK &amp; General Ability</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nepal Geo, Quantitative IQ</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface shrink-0">4 Qs</span>
+          </div>
+        </div>
+
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+          <span>Start Today&#39;s Sprint</span>
+        </button>
+      </article>
+
+      <!-- Recent Daily Sets -->
+      <section aria-label="Recent daily sprints" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Daily Sets</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Last 3 Days</span>
+        </div>
+        <div class="flex flex-col divide-y divide-light-outline-variant/30 dark:divide-dark-outline-variant/30">
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Dec 25 · RCC Design + Nepal Rivers</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Completed in 06:14 · +10 XP</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">9 / 10 (90%)</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Dec 24 · Soil Mechanics + Verbal IQ</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Completed in 07:02 · +10 XP</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">8 / 10 (80%)</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Dec 23 · Estimation + PSC GK Mix</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Completed in 06:48 · +10 XP</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">8 / 10 (80%)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Streak Freeze Shield Status -->
+      <section aria-label="Streak freeze shield status" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-md bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            </div>
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Streak Freeze Shield</h2>
+              <span id="shield-status-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Armed · 1 of 2 Available</span>
+            </div>
+          </div>
+          <button id="toggle-shield-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-primary dark:border-dark-primary font-label text-label-sm shrink-0">
+            <span id="toggle-shield-label">Armed</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Optional protection: auto-applies at 23:59 if you miss today&#39;s micro-set so your 5-day streak stays safe.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Shared Mobile Bottom Navigation (Daily Challenge in place of Syllabus) -->
+    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script data-stitch-original-script="1eaece95471e9deb===../../images/rankup-mark-dark.png|||69d9e5db22e18f89===../../images/rankup-mark-light.png">
+(function () {
+  var btn = document.getElementById('theme-toggle-btn');
+  if (btn) {
+    var syncThemeUI = function syncThemeUI() {
+      var isDark = root.classList.contains('dark');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-pressed', String(!isDark));
+      logos.forEach(function (img) {
+        img.src = isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png';
+      });
+    };
+    var root = document.documentElement;
+    var icon = btn.querySelector('.theme-toggle-icon');
+    var logos = document.querySelectorAll('img[src*="rankup-mark-"]');
+    btn.addEventListener('click', function () {
+      var isDark = root.classList.contains('dark');
+      root.classList.toggle('dark', !isDark);
+      root.classList.toggle('light', isDark);
+      syncThemeUI();
+    });
+    syncThemeUI();
+  }
+  var shieldBtn = document.getElementById('toggle-shield-btn');
+  var shieldLabel = document.getElementById('toggle-shield-label');
+  var shieldBadge = document.getElementById('shield-status-badge');
+  if (shieldBtn && shieldLabel && shieldBadge) {
+    shieldBtn.addEventListener('click', function () {
+      var armed = shieldBtn.getAttribute('aria-pressed') === 'true';
+      var next = !armed;
+      shieldBtn.setAttribute('aria-pressed', String(next));
+      shieldLabel.textContent = next ? 'Armed' : 'Arm';
+      shieldBadge.textContent = next ? 'Armed · 1 of 2 Available' : 'Standby · 1 of 2 Available';
+    });
+  }
+  var profileBtn = document.getElementById('profile-menu-btn');
+  var profileMenu = document.getElementById('profile-dropdown-menu');
+  if (profileBtn && profileMenu) {
+    var closeProfileMenu = function closeProfileMenu() {
+      profileMenu.hidden = true;
+      profileBtn.setAttribute('aria-expanded', 'false');
+    };
+    profileBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = !profileMenu.hidden;
+      profileMenu.hidden = isOpen;
+      profileBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    document.addEventListener('click', function (e) {
+      if (!profileMenu.hidden && !profileMenu.contains(e.target) && !profileBtn.contains(e.target)) {
+        closeProfileMenu();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !profileMenu.hidden) {
+        closeProfileMenu();
+        profileBtn.focus();
+      }
+    });
+  }
+})();
+</script>
+
+
+</body></html>

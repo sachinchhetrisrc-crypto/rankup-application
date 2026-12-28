@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wrong Question Bank — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Profile Menu</span>
+        </a>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">
+          Wrong Question Bank
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Review missed Civil &amp; GK MCQs, inspect explanations, and master weak concepts.
+        </p>
+      </section>
+
+      <!-- Summary Banner + CTA -->
+      <section aria-label="Missed questions summary" class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Review Queue</span>
+            <span id="missed-count-label" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">24 Missed Questions</span>
+          </div>
+          <span id="due-today-label" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span>10 Due Today</span>
+          </span>
+        </div>
+        <button id="remediation-cta-btn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-2 border-light-secondary dark:border-dark-secondary font-label text-label-md flex items-center justify-center gap-gutter-xs hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          <span>Start 10-Q Remediation Drill</span>
+        </button>
+      </section>
+
+      <!-- Exam, Subject & Sort Controls -->
+      <section aria-label="Exam, subject, and sort controls" class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Exam Selection Dropdown -->
+          <div class="relative" data-exam-menu-root>
+            <button id="exam-toggle-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="exam-menu" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">quiz</span>
+              <span id="exam-btn-label">All Exams</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="exam-menu" role="menu" aria-labelledby="exam-toggle-btn" hidden class="absolute left-0 top-full mt-gutter-xs w-48 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg z-20 py-gutter-xs overflow-hidden">
+              <button type="button" role="menuitemradio" aria-checked="true" data-exam="all" class="exam-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left bg-light-secondary-container/50 dark:bg-dark-secondary-container/50 text-light-primary dark:text-dark-primary font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>All Exams</span>
+                <span class="material-symbols-outlined text-[16px] exam-check" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-exam="nec" class="exam-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>NEC Civil License</span>
+                <span class="material-symbols-outlined text-[16px] exam-check hidden" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-exam="psc" class="exam-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>PSC Sub-Engineer</span>
+                <span class="material-symbols-outlined text-[16px] exam-check hidden" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-exam="custom" class="exam-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>Custom Uploads</span>
+                <span class="material-symbols-outlined text-[16px] exam-check hidden" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- All Subjects Dropdown -->
+          <div class="relative" data-subject-menu-root>
+            <button id="subject-toggle-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="subject-menu" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+              <span id="subject-btn-label">All Subjects</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="subject-menu" role="menu" aria-labelledby="subject-toggle-btn" hidden class="absolute left-0 top-full mt-gutter-xs w-52 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg z-20 py-gutter-xs overflow-hidden">
+              <button type="button" role="menuitemradio" aria-checked="true" data-subject="all" class="subject-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left bg-light-secondary-container/50 dark:bg-dark-secondary-container/50 text-light-primary dark:text-dark-primary font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>All Subjects</span>
+                <span class="material-symbols-outlined text-[16px] subject-check" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-subject="structural" class="subject-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>Structural Analysis</span>
+                <span class="material-symbols-outlined text-[16px] subject-check hidden" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-subject="soil" class="subject-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>Soil Mechanics</span>
+                <span class="material-symbols-outlined text-[16px] subject-check hidden" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-subject="fluid" class="subject-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>Fluid Mechanics</span>
+                <span class="material-symbols-outlined text-[16px] subject-check hidden" aria-hidden="true">check</span>
+              </button>
+              <button type="button" role="menuitemradio" aria-checked="false" data-subject="highway" class="subject-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>Highway Engineering</span>
+                <span class="material-symbols-outlined text-[16px] subject-check hidden" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative shrink-0" data-sort-menu-root>
+          <button id="sort-toggle-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sort</span>
+            <span id="sort-btn-label">Sort</span>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="sort-menu" role="menu" aria-labelledby="sort-toggle-btn" hidden class="absolute right-0 top-full mt-gutter-xs w-44 rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-lg z-20 py-gutter-xs overflow-hidden">
+            <button type="button" role="menuitemradio" aria-checked="true" data-sort="missed-desc" class="sort-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left bg-light-secondary-container/50 dark:bg-dark-secondary-container/50 text-light-primary dark:text-dark-primary font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span>Most Missed</span>
+              <span class="material-symbols-outlined text-[16px] sort-check" aria-hidden="true">check</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-sort="missed-asc" class="sort-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span>Least Missed</span>
+              <span class="material-symbols-outlined text-[16px] sort-check hidden" aria-hidden="true">check</span>
+            </button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-sort="subject-asc" class="sort-option w-full flex items-center justify-between px-gutter-md py-gutter-sm text-left text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-body text-body-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <span>Subject (A–Z)</span>
+              <span class="material-symbols-outlined text-[16px] sort-check hidden" aria-hidden="true">check</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SM-2 Interval & Error-Type Filter Strip -->
+      <section aria-label="SM-2 interval and error type filters" class="flex flex-col gap-gutter-xs p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SM-2:</span>
+          <button type="button" data-interval-filter="all" aria-pressed="true" class="interval-filter-btn px-gutter-sm py-0.5 rounded-full font-mono text-mono-md tabular-nums bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">All</button>
+          <button type="button" data-interval-filter="1d" aria-pressed="false" class="interval-filter-btn px-gutter-sm py-0.5 rounded-full font-mono text-mono-md tabular-nums bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">1d</button>
+          <button type="button" data-interval-filter="3d" aria-pressed="false" class="interval-filter-btn px-gutter-sm py-0.5 rounded-full font-mono text-mono-md tabular-nums bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">3d</button>
+          <button type="button" data-interval-filter="7d" aria-pressed="false" class="interval-filter-btn px-gutter-sm py-0.5 rounded-full font-mono text-mono-md tabular-nums bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">7d</button>
+          <button type="button" data-interval-filter="21d" aria-pressed="false" class="interval-filter-btn px-gutter-sm py-0.5 rounded-full font-mono text-mono-md tabular-nums bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">21d</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Error:</span>
+          <button type="button" data-error-filter="all" aria-pressed="true" class="error-filter-btn px-gutter-sm py-0.5 rounded-full font-label text-label-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">All</button>
+          <button type="button" data-error-filter="concept-gap" aria-pressed="false" class="error-filter-btn px-gutter-sm py-0.5 rounded-full font-label text-label-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Concept Gap</button>
+          <button type="button" data-error-filter="careless-speed" aria-pressed="false" class="error-filter-btn px-gutter-sm py-0.5 rounded-full font-label text-label-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Careless Speed</button>
+        </div>
+      </section>
+
+      <!-- Wrong Question Cards -->
+      <section aria-label="Missed questions list" class="flex flex-col gap-gutter-md">
+
+        <article data-subject="structural" data-interval="1d" data-error-type="concept-gap" class="wrong-card p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Structural Analysis</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary">1d</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning/20 text-on-warning dark:text-dark-tertiary">Concept Gap</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error dark:text-dark-error">Missed 2x</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">
+            For a fixed-fixed beam of span L carrying a central point load W, what is the fixed-end moment at each support?
+          </p>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-error/10 dark:bg-dark-error/15 border border-light-error/30 dark:border-dark-error/30 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error">Your Answer: WL / 4</span>
+              <span class="material-symbols-outlined text-[16px] text-light-error dark:text-dark-error" aria-hidden="true">close</span>
+            </div>
+            <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container/70 dark:bg-dark-secondary-container/70 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Correct: WL / 8</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-secondary-container dark:text-dark-on-secondary-container" aria-hidden="true">check</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            WL/4 is the free-bending moment of a simply supported beam; fixed supports carry WL/8 at each end.
+          </p>
+          <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+            <button type="button" class="flex-1 py-gutter-xs px-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              Retry Question
+            </button>
+            <button type="button" class="mastered-btn flex-1 py-gutter-xs px-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+              Mark Mastered
+            </button>
+          </div>
+        </article>
+
+        <article data-subject="soil" data-interval="3d" data-error-type="careless-speed" class="wrong-card p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Soil Mechanics</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary">3d</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Careless Speed</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error dark:text-dark-error">Missed 1x</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">
+            Which apparatus is used in the laboratory to determine the permeability of fine-grained clayey soils?
+          </p>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-error/10 dark:bg-dark-error/15 border border-light-error/30 dark:border-dark-error/30 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error">Your Answer: Constant head permeameter</span>
+              <span class="material-symbols-outlined text-[16px] text-light-error dark:text-dark-error" aria-hidden="true">close</span>
+            </div>
+            <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container/70 dark:bg-dark-secondary-container/70 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Correct: Falling head permeameter</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-secondary-container dark:text-dark-on-secondary-container" aria-hidden="true">check</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Constant head is suited for coarse-grained sands/gravels; falling head measures low discharge in silts and clays.
+          </p>
+          <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+            <button type="button" class="flex-1 py-gutter-xs px-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              Retry Question
+            </button>
+            <button type="button" class="mastered-btn flex-1 py-gutter-xs px-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+              Mark Mastered
+            </button>
+          </div>
+        </article>
+
+        <article data-subject="fluid" data-interval="7d" data-error-type="concept-gap" class="wrong-card p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary">Fluid Mechanics</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary">7d</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning/20 text-on-warning dark:text-dark-tertiary">Concept Gap</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-error dark:text-dark-error">Missed 1x</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface font-medium">
+            In a circular pipe flowing full under laminar conditions, the ratio of maximum velocity to average velocity is:
+          </p>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-error/10 dark:bg-dark-error/15 border border-light-error/30 dark:border-dark-error/30 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error">Your Answer: 1.50</span>
+              <span class="material-symbols-outlined text-[16px] text-light-error dark:text-dark-error" aria-hidden="true">close</span>
+            </div>
+            <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-secondary-container/70 dark:bg-dark-secondary-container/70 border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-container dark:text-dark-on-secondary-container">Correct: 2.00</span>
+              <span class="material-symbols-outlined text-[16px] text-light-on-secondary-container dark:text-dark-on-secondary-container" aria-hidden="true">check</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Parabolic velocity profile in Hagen-Poiseuille flow gives u_max = 2 × V_avg (1.5 applies to parallel plates).
+          </p>
+          <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+            <button type="button" class="flex-1 py-gutter-xs px-gutter-sm rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              Retry Question
+            </button>
+            <button type="button" class="mastered-btn flex-1 py-gutter-xs px-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+              Mark Mastered
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Shared Mobile Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+(function () {
+  var list = document.querySelector('[aria-label="Missed questions list"]');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.wrong-card'));
+  var countLabel = document.getElementById('missed-count-label');
+  var dueTodayLabel = document.getElementById('due-today-label');
+  var remaining = 24;
+  var dueToday = 10;
+  var activeExam = 'all';
+  var activeSubject = 'all';
+  var activeInterval = 'all';
+  var activeError = 'all';
+  var activeSort = 'missed-desc';
+  function getMissedCount(card) {
+    var match = card.textContent.match(/Missed\s+(\d+)x/i);
+    return match ? parseInt(match[1], 10) : 1;
+  }
+  function applyView() {
+    var sorted = cards.slice().sort(function (a, b) {
+      if (activeSort === 'missed-desc') return getMissedCount(b) - getMissedCount(a);
+      if (activeSort === 'missed-asc') return getMissedCount(a) - getMissedCount(b);
+      return (a.getAttribute('data-subject') || '').localeCompare(b.getAttribute('data-subject') || '');
+    });
+    sorted.forEach(function (card) {
+      if (list) list.appendChild(card);
+      var examAttr = card.getAttribute('data-exam');
+      var examMatch = activeExam === 'all' || !examAttr || examAttr === activeExam;
+      var subMatch = activeSubject === 'all' || card.getAttribute('data-subject') === activeSubject;
+      var intervalMatch = activeInterval === 'all' || card.getAttribute('data-interval') === activeInterval;
+      var errorMatch = activeError === 'all' || card.getAttribute('data-error-type') === activeError;
+      card.hidden = !examMatch || !subMatch || !intervalMatch || !errorMatch || card.getAttribute('data-mastered') === 'true';
+    });
+  }
+  var examBtn = document.getElementById('exam-toggle-btn');
+  var examMenu = document.getElementById('exam-menu');
+  var examLabel = document.getElementById('exam-btn-label');
+  var subjectBtn = document.getElementById('subject-toggle-btn');
+  var subjectMenu = document.getElementById('subject-menu');
+  var subjectLabel = document.getElementById('subject-btn-label');
+  var sortBtn = document.getElementById('sort-toggle-btn');
+  var sortMenu = document.getElementById('sort-menu');
+  var sortLabel = document.getElementById('sort-btn-label');
+  var dropdownPairs = [[examBtn, examMenu], [subjectBtn, subjectMenu], [sortBtn, sortMenu]];
+  function closeDropdown(btn, menu) {
+    if (!btn || !menu) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  function closeAllDropdowns(exceptMenu) {
+    dropdownPairs.forEach(function (pair) {
+      if (pair[1] && pair[1] !== exceptMenu) closeDropdown(pair[0], pair[1]);
+    });
+  }
+  function toggleDropdown(btn, menu) {
+    closeAllDropdowns(menu);
+    var willOpen = menu.hidden;
+    menu.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+  }
+  function updateOptionStyles(menu, selectedOpt, checkSelector) {
+    menu.querySelectorAll('[role="menuitemradio"]').forEach(function (o) {
+      var isSel = o === selectedOpt;
+      o.setAttribute('aria-checked', String(isSel));
+      o.classList.toggle('bg-light-secondary-container/50', isSel);
+      o.classList.toggle('dark:bg-dark-secondary-container/50', isSel);
+      o.classList.toggle('text-light-primary', isSel);
+      o.classList.toggle('dark:text-dark-primary', isSel);
+      o.classList.toggle('text-light-on-surface', !isSel);
+      o.classList.toggle('dark:text-dark-on-surface', !isSel);
+      var chk = o.querySelector(checkSelector);
+      if (chk) chk.classList.toggle('hidden', !isSel);
+    });
+  }
+  if (examBtn && examMenu) {
+    examBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleDropdown(examBtn, examMenu);
+    });
+    examMenu.querySelectorAll('.exam-option').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        activeExam = opt.getAttribute('data-exam');
+        if (examLabel) examLabel.textContent = opt.querySelector('span').textContent;
+        updateOptionStyles(examMenu, opt, '.exam-check');
+        closeDropdown(examBtn, examMenu);
+        applyView();
+      });
+    });
+  }
+  if (subjectBtn && subjectMenu) {
+    subjectBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleDropdown(subjectBtn, subjectMenu);
+    });
+    subjectMenu.querySelectorAll('.subject-option').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        activeSubject = opt.getAttribute('data-subject');
+        if (subjectLabel) subjectLabel.textContent = opt.querySelector('span').textContent;
+        updateOptionStyles(subjectMenu, opt, '.subject-check');
+        closeDropdown(subjectBtn, subjectMenu);
+        applyView();
+      });
+    });
+  }
+  if (sortBtn && sortMenu) {
+    sortBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      toggleDropdown(sortBtn, sortMenu);
+    });
+    sortMenu.querySelectorAll('.sort-option').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        activeSort = opt.getAttribute('data-sort');
+        if (sortLabel) sortLabel.textContent = 'Sort: ' + opt.querySelector('span').textContent;
+        updateOptionStyles(sortMenu, opt, '.sort-check');
+        closeDropdown(sortBtn, sortMenu);
+        applyView();
+      });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (examMenu && !examMenu.hidden && !e.target.closest('[data-exam-menu-root]')) closeDropdown(examBtn, examMenu);
+    if (subjectMenu && !subjectMenu.hidden && !e.target.closest('[data-subject-menu-root]')) closeDropdown(subjectBtn, subjectMenu);
+    if (sortMenu && !sortMenu.hidden && !e.target.closest('[data-sort-menu-root]')) closeDropdown(sortBtn, sortMenu);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAllDropdowns(null);
+  });
+  var intervalBtns = document.querySelectorAll('.interval-filter-btn');
+  intervalBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeInterval = btn.getAttribute('data-interval-filter') || 'all';
+      intervalBtns.forEach(function (b) {
+        var isSel = b === btn;
+        b.setAttribute('aria-pressed', String(isSel));
+        b.classList.toggle('bg-light-primary', isSel);
+        b.classList.toggle('dark:bg-dark-primary', isSel);
+        b.classList.toggle('text-light-on-primary', isSel);
+        b.classList.toggle('dark:text-dark-on-primary', isSel);
+        b.classList.toggle('bg-light-surface-container-high', !isSel);
+        b.classList.toggle('dark:bg-dark-surface-container-high', !isSel);
+        b.classList.toggle('text-light-on-surface-variant', !isSel);
+        b.classList.toggle('dark:text-dark-on-surface-variant', !isSel);
+      });
+      applyView();
+    });
+  });
+  var errorBtns = document.querySelectorAll('.error-filter-btn');
+  errorBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeError = btn.getAttribute('data-error-filter') || 'all';
+      errorBtns.forEach(function (b) {
+        var isSel = b === btn;
+        b.setAttribute('aria-pressed', String(isSel));
+        b.classList.toggle('bg-light-secondary-container', isSel);
+        b.classList.toggle('dark:bg-dark-secondary-container', isSel);
+        b.classList.toggle('text-light-on-secondary-container', isSel);
+        b.classList.toggle('dark:text-dark-on-secondary-container', isSel);
+        b.classList.toggle('bg-light-surface-container-high', !isSel);
+        b.classList.toggle('dark:bg-dark-surface-container-high', !isSel);
+        b.classList.toggle('text-light-on-surface-variant', !isSel);
+        b.classList.toggle('dark:text-dark-on-surface-variant', !isSel);
+      });
+      applyView();
+    });
+  });
+  document.querySelectorAll('.mastered-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.wrong-card');
+      if (!card || card.getAttribute('data-mastered') === 'true') return;
+      card.setAttribute('data-mastered', 'true');
+      card.hidden = true;
+      remaining = Math.max(0, remaining - 1);
+      dueToday = Math.max(0, dueToday - 1);
+      if (countLabel) countLabel.textContent = remaining + ' Missed Questions';
+      if (dueTodayLabel) {
+        var dueSpan = dueTodayLabel.querySelector('span:last-child');
+        if (dueSpan) dueSpan.textContent = dueToday + ' Due Today';
+      }
+    });
+  });
+})();
+</script>
+  <script data-stitch-original-script="1eaece95471e9deb===../../images/rankup-mark-dark.png|||69d9e5db22e18f89===../../images/rankup-mark-light.png">
+(function () {
+  var btn = document.getElementById('theme-toggle-btn');
+  if (!btn) return;
+  var root = document.documentElement;
+  var icon = btn.querySelector('.theme-toggle-icon');
+  var logos = document.querySelectorAll('img[src*="rankup-mark-"]');
+  function syncThemeUI() {
+    var isDark = root.classList.contains('dark');
+    if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-pressed', String(!isDark));
+    logos.forEach(function (img) {
+      img.src = isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png';
+    });
+  }
+  btn.addEventListener('click', function () {
+    var isDark = root.classList.contains('dark');
+    root.classList.toggle('dark', !isDark);
+    root.classList.toggle('light', isDark);
+    syncThemeUI();
+  });
+  syncThemeUI();
+})();
+</script>
+  <script>
+(function () {
+  var btn = document.getElementById('profile-menu-btn');
+  var menu = document.getElementById('profile-dropdown-menu');
+  if (!btn || !menu) return;
+  function closeMenu() {
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.hidden) openMenu();else closeMenu();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !e.target.closest('[data-profile-menu-root]')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) {
+      closeMenu();
+      btn.focus();
+    }
+  });
+  menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+    item.addEventListener('click', closeMenu);
+  });
+})();
+</script>
+
+
+</body></html>

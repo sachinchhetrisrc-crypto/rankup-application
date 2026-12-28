@@ -1,0 +1,29 @@
+{
+  "name": "rankup-application",
+  "version": "5.0.0",
+  "private": true,
+  "description": "RankUp — Offline-first Civil Engineering & GK/IQ Exam Prep platform (Web PWA + Android 6.0–16)",
+  "scripts": {
+    "build:css": "npx tailwindcss -i ./src/styles/input.css -o ./dist/css/rankup.css --minify",
+    "build": "node scripts/build.mjs",
+    "sync:android": "node scripts/build.mjs --sync-android",
+    "dev": "npx http-server dist -p 4173 -c-1",
+    "verify": "node scripts/verify-compat.mjs"
+  },
+  "browserslist": [
+    "Chrome >= 44",
+    "Android >= 6",
+    "last 2 versions",
+    "iOS >= 12",
+    "not dead"
+  ],
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@tailwindcss/forms": "^0.5.9",
+    "autoprefixer": "^10.4.20",
+    "http-server": "^14.1.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
+  }
+}

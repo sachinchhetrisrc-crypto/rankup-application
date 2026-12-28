@@ -1,0 +1,54 @@
+name: Build Web & Android
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-web-and-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies & build Web + Android assets
+        run: |
+          npm ci
+          npm run sync:android
+
+      - name: Verify Web & Android 6 compatibility
+        run: npm run verify
+
+      - name: Upload Web PWA bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: rankup-web-dist
+          path: dist/
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build Android Debug APK (minSdk 23, targetSdk 36)
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Android Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: rankup-android-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk

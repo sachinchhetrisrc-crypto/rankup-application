@@ -1,0 +1,1099 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badges &amp; Achievements (Mobile · Dark) — RankUp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#264191',
+        'light-on-primary-container': '#EFF0FF',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#00201D',
+        'light-secondary-container': '#89F5E7',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#924628',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B05E3D',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAFCFF',
+        'light-surface-container': '#F7F9FC',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#4CBCAF',
+        'dark-on-secondary': '#00201D',
+        'dark-secondary-container': '#0F3D39',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#95491C',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#DC2626',
+        'dark-on-error-container': '#FFFFFF',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-container-lowest': '#0B1120',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Mobile Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">offline_pin</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <a href="../navigation-shell/NavigationShell.html" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to My Hub</span>
+        </a>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h1 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-light-on-surface dark:text-dark-on-surface">Badges &amp; Achievements</h1>
+          <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-warning/20 text-on-warning dark:text-warning font-label text-label-sm shrink-0">Gold II</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">General milestones &amp; department chapter mastery.</p>
+          <span id="pinned-count-pill" class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+            <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary" aria-hidden="true">push_pin</span>
+            <span id="pinned-count-text" class="font-mono text-mono-md tabular-nums">3 Pinned</span>
+          </span>
+        </div>
+        <a href="../earn-free-premium/EarnFreePremium.html" class="inline-flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-xs rounded-lg bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary border border-light-primary/30 dark:border-dark-primary/30 font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">redeem</span>
+            <span>Earn Free Premium via Badges &amp; Contributions</span>
+          </span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- KPI Summary (2x2 Grid) + Status Filter -->
+      <section aria-label="Badge summary metrics" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Unlocked</span>
+            <div class="flex items-baseline justify-between gap-1">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">8 / 14</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-secondary-container dark:text-dark-secondary">57%</span>
+            </div>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">General / Dept</span>
+            <div class="flex items-baseline justify-between gap-1">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-primary dark:text-dark-primary">4 + 4</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">of 8 + 6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50" role="group" aria-label="Badge status filter">
+          <button type="button" data-status="all" aria-pressed="true" class="badge-status-btn py-1 rounded-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">All</button>
+          <button type="button" data-status="unlocked" aria-pressed="false" class="badge-status-btn py-1 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Unlocked (8)</button>
+          <button type="button" data-status="locked" aria-pressed="false" class="badge-status-btn py-1 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Locked (6)</button>
+        </div>
+      </section>
+
+      <!-- SECTION 1: General Badges -->
+      <section aria-labelledby="general-badges-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-end justify-between gap-gutter-sm border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 pb-gutter-xs">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Section 01 · Universal</span>
+            <h2 id="general-badges-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+              <button type="button" data-section-toggle="general-badges-grid" aria-expanded="true" aria-controls="general-badges-grid" class="inline-flex items-center gap-gutter-xs text-left rounded-md py-0.5 pr-1 transition-colors hover:text-light-primary dark:hover:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span>General Badges</span>
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200" data-section-chevron aria-hidden="true">expand_more</span>
+              </button>
+            </h2>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">4 / 8</span>
+        </div>
+
+        <div id="general-badges-grid" class="flex flex-col gap-gutter-md">
+
+          <!-- G1: 7-Day Igniter (Gold · Unlocked · Pinned) -->
+          <article tabindex="0" role="button" aria-label="Inspect 7-Day Igniter badge" data-badge-id="g-streak-7" data-section="General Badges" data-track="Universal" data-tier="Gold" data-status="unlocked" data-title="7-Day Igniter" data-rule="Complete at least 15 MCQs daily for 7 consecutive days without breaking your streak." data-progress="7 / 7 days" data-pct="100" data-earned="Earned · Dec 24, 2026" data-xp="+150 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-amber-500/80 dark:border-amber-400/75 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12"></polygon>
+                    <path d="M14 7L17.5 14H14.5L16.5 21L10.5 13H13.5L14 7Z" fill="currentColor"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-amber-700 dark:text-amber-300">Gold Tier · Streak</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">7-Day Igniter</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Complete 15+ MCQs daily for 7 consecutive days.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">7/7 days</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 24</span>
+              <button type="button" data-pin-btn aria-pressed="true" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pinned</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- G2: SM-2 Recall Architect (Silver · Unlocked · Pinned) -->
+          <article tabindex="0" role="button" aria-label="Inspect SM-2 Recall Architect badge" data-badge-id="g-sm2" data-section="General Badges" data-track="Universal" data-tier="Silver" data-status="unlocked" data-title="SM-2 Recall Architect" data-rule="Complete 100 scheduled SM-2 spaced repetition review cards with 85%+ retention." data-progress="100 / 100 cards" data-pct="100" data-earned="Earned · Dec 21, 2026" data-xp="+125 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-slate-400/80 dark:border-slate-300/60 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"></rect>
+                    <path d="M9 15L12.5 18.5L19.5 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-slate-600 dark:text-slate-300">Silver Tier · SM-2 Reviews</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SM-2 Recall Architect</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Clear 100 scheduled SM-2 spaced repetition cards at 85%+ recall.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">100/100 cards</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 21</span>
+              <button type="button" data-pin-btn aria-pressed="true" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pinned</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- G3: Past Paper Grinder (Bronze · Unlocked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Past Paper Grinder badge" data-badge-id="g-pastpapers" data-section="General Badges" data-track="Universal" data-tier="Bronze" data-status="unlocked" data-title="Past Paper Grinder" data-rule="Finish 5 full-length official NEC or PSC past-year question papers under timed mode." data-progress="5 / 5 papers" data-pct="100" data-earned="Earned · Dec 18, 2026" data-xp="+100 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-orange-700/60 dark:border-orange-400/60 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-orange-700/15 text-orange-800 dark:text-orange-300 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path d="M7 4H17L22 9V24H7V4Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"></path>
+                    <path d="M17 4V9H22" stroke="currentColor" stroke-width="2"></path>
+                    <line x1="10" y1="14" x2="18" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                    <line x1="10" y1="18" x2="15" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-orange-800 dark:text-orange-300">Bronze Tier · Past Papers</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Past Paper Grinder</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Complete 5 official NEC / PSC past papers in timed exam mode.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">5/5 papers</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 18</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- G4: Verified Contributor (Silver · Unlocked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Verified Contributor badge" data-badge-id="g-contributor" data-section="General Badges" data-track="Universal" data-tier="Silver" data-status="unlocked" data-title="Verified Contributor" data-rule="Have 10 uploaded MCQs or errata fixes approved by the RankUp academic review team. Grants +2 Days Free Premium." data-progress="10 / 10 MCQs" data-pct="100" data-earned="Earned · Dec 16, 2026" data-xp="+150 XP · +2 Days Premium" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-slate-400/80 dark:border-slate-300/60 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"></circle>
+                    <polygon points="14,7 16,12 21,12 17,15.5 18.5,20.5 14,17.5 9.5,20.5 11,15.5 7,12 12,12" fill="currentColor"></polygon>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-slate-600 dark:text-slate-300">Silver Tier · Community</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Verified Contributor</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Have 10 uploaded MCQs approved by the RankUp review team (+2 Days Free Premium).</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">10/10 MCQs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 16</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- G5: Challenge Host (Bronze · Locked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Challenge Host badge" data-badge-id="g-host" data-section="General Badges" data-track="Universal" data-tier="Bronze" data-status="locked" data-title="Challenge Host" data-rule="Host 5 Study Group 6-char room challenges with at least 3 peers completing the set." data-progress="3 / 5 rooms" data-pct="60" data-earned="Locked · 2 rooms remaining" data-xp="+120 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-orange-700/45 dark:border-orange-400/45 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <polygon points="14,3 24,14 14,25 4,14" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08"></polygon>
+                    <circle cx="14" cy="14" r="3.5" stroke="currentColor" stroke-width="2"></circle>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bronze Tier · Challenge Host</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Challenge Host</h3>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                <span>Locked</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Host 5 live Study Group room challenges with 3+ peers.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">3/5 rooms</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 60%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 rooms left</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- G6: 30-Day Iron Prep (Gold · Locked) -->
+          <article tabindex="0" role="button" aria-label="Inspect 30-Day Iron Prep badge" data-badge-id="g-streak-30" data-section="General Badges" data-track="Universal" data-tier="Gold" data-status="locked" data-title="30-Day Iron Prep" data-rule="Maintain an unbroken 30-day NEC &amp; PSC study streak with at least 15 MCQs per day." data-progress="18 / 30 days" data-pct="60" data-earned="Locked · 12 days remaining" data-xp="+300 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-amber-500/45 dark:border-amber-400/45 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path d="M14 3L23 7V14C23 19.5 19.1 23.8 14 25C8.9 23.8 5 19.5 5 14V7L14 3Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08"></path>
+                    <path d="M14 8V19M9.5 13.5H18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gold Tier · Streak</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">30-Day Iron Prep</h3>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                <span>Locked</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Maintain an unbroken 30-day study streak across any track.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">18/30 days</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 60%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">12 days left</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- G7: Errata Hunter (Silver · Locked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Errata Hunter badge" data-badge-id="g-errata-hunter" data-section="General Badges" data-track="Universal" data-tier="Silver" data-status="locked" data-title="Errata Hunter" data-rule="Submit 10 approved corrections to existing questions, answer keys, or IS/NEC code citations. Grants +5 Days Free Premium." data-progress="4 / 10 fixes" data-pct="40" data-earned="Locked · 6 fixes remaining" data-xp="+175 XP · +5 Days Premium" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-slate-400/50 dark:border-slate-300/40 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path d="M18.5 5.5L22.5 9.5L10.5 21.5H6.5V17.5L18.5 5.5Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08" stroke-linejoin="round"></path>
+                    <path d="M15.5 8.5L19.5 12.5" stroke="currentColor" stroke-width="2"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Silver Tier · Q&amp;A Errata</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Errata Hunter</h3>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                <span>Locked</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Correct 10 provided questions or answer keys (+5 Days Free Premium).</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">4/10 fixes</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 40%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">+5 Days Premium</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- G8: Premium Contributor (Gold · Locked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Premium Contributor badge" data-badge-id="g-premium-contributor" data-section="General Badges" data-track="Universal" data-tier="Gold" data-status="locked" data-title="Premium Contributor" data-rule="Combine 25 approved MCQ uploads and 10 verified Q&amp;A errata fixes to unlock +14 Days Free Premium." data-progress="14 / 35 actions" data-pct="40" data-earned="Locked · 21 actions remaining" data-xp="+350 XP · +14 Days Premium" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-amber-500/45 dark:border-amber-400/45 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <polygon points="14,2 25,8.5 25,19.5 14,26 3,19.5 3,8.5" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08"></polygon>
+                    <path d="M14 8L16.2 12.2L20.8 12.9L17.4 16.1L18.2 20.6L14 18.4L9.8 20.6L10.6 16.1L7.2 12.9L11.8 12.2L14 8Z" stroke="currentColor" stroke-width="1.6"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gold Tier · Free Premium</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Premium Contributor</h3>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                <span>Locked</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">25 approved MCQ uploads + 10 Q&amp;A fixes (+14 Days Free Premium).</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">14/35 actions</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 40%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">+14 Days Premium</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECTION 2: Department Badges -->
+      <section aria-labelledby="dept-badges-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 pb-gutter-xs">
+          <div class="flex items-end justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-secondary uppercase tracking-wider">Section 02 · Department Tracks</span>
+              <h2 id="dept-badges-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                <button type="button" data-section-toggle="dept-badges-grid" aria-expanded="true" aria-controls="dept-badges-grid" class="inline-flex items-center gap-gutter-xs text-left rounded-md py-0.5 pr-1 transition-colors hover:text-light-primary dark:hover:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                  <span>Department Badges</span>
+                  <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200" data-section-chevron aria-hidden="true">expand_more</span>
+                </button>
+              </h2>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">4 / 6</span>
+          </div>
+
+          <!-- Track Selector Pills -->
+          <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1" role="group" aria-label="Department track selector">
+            <button type="button" data-track-filter="all" aria-pressed="true" class="dept-track-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">All (6)</button>
+            <button type="button" data-track-filter="civil" aria-pressed="false" class="dept-track-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Civil Engineering</button>
+            <button type="button" data-track-filter="gkiq" aria-pressed="false" class="dept-track-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">GK &amp; IQ</button>
+            <button type="button" data-track-filter="governance" aria-pressed="false" class="dept-track-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Governance</button>
+          </div>
+        </div>
+
+        <div id="dept-badges-grid" class="flex flex-col gap-gutter-md">
+
+          <!-- D1: RCC & Concrete Marshal (Civil Engineering · Gold · Unlocked · Pinned) -->
+          <article tabindex="0" role="button" aria-label="Inspect RCC &amp; Concrete Marshal badge" data-badge-id="d-rcc" data-section="Department Badges" data-track="civil" data-track-label="Civil Engineering" data-tier="Gold" data-status="unlocked" data-title="RCC &amp; Concrete Marshal" data-rule="Score 85%+ across 150 IS 456 &amp; RCC Design chapter MCQs." data-progress="150 / 150 Qs" data-pct="100" data-earned="Earned · Dec 22, 2026" data-xp="+200 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-amber-500/80 dark:border-amber-400/75 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="4" y="6" width="20" height="5" rx="1" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.14"></rect>
+                    <rect x="7" y="11" width="4" height="12" stroke="currentColor" stroke-width="2"></rect>
+                    <rect x="17" y="11" width="4" height="12" stroke="currentColor" stroke-width="2"></rect>
+                    <line x1="11" y1="17" x2="17" y2="17" stroke="currentColor" stroke-width="2"></line>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-amber-700 dark:text-amber-300">Gold Tier · Civil Engineering</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">RCC &amp; Concrete Marshal</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Master 150 IS 456 &amp; Limit State RCC Design MCQs at 85%+.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">150/150 Qs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 22</span>
+              <button type="button" data-pin-btn aria-pressed="true" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pinned</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- D2: Surveyor's Transit (Civil Engineering · Silver · Unlocked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Surveyor&#39;s Transit badge" data-badge-id="d-survey" data-section="Department Badges" data-track="civil" data-track-label="Civil Engineering" data-tier="Silver" data-status="unlocked" data-title="Surveyor&#39;s Transit" data-rule="Complete all 5 Surveying, Levelling &amp; Theodolite Traverse chapters with zero hints." data-progress="120 / 120 Qs" data-pct="100" data-earned="Earned · Dec 14, 2026" data-xp="+150 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-slate-400/80 dark:border-slate-300/60 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <circle cx="14" cy="11" r="6" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.1"></circle>
+                    <circle cx="14" cy="11" r="2" fill="currentColor"></circle>
+                    <path d="M14 17L8 25M14 17L20 25M14 17V25" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-slate-600 dark:text-slate-300">Silver Tier · Civil Engineering</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Surveyor&#39;s Transit</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Clear all Surveying &amp; Levelling chapters with zero hints.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">120/120 Qs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 14</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- D3: Soil & Foundation Ace (Civil Engineering · Bronze · Locked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Soil &amp; Foundation Ace badge" data-badge-id="d-soil" data-section="Department Badges" data-track="civil" data-track-label="Civil Engineering" data-tier="Bronze" data-status="locked" data-title="Soil &amp; Foundation Ace" data-rule="Solve 150 Geotechnical &amp; Shallow Foundation MCQs with 80%+ accuracy." data-progress="128 / 150 Qs" data-pct="85" data-earned="Locked · 22 Qs remaining" data-xp="+120 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-orange-700/45 dark:border-orange-400/45 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <polygon points="14,5 24,10 14,15 4,10" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08"></polygon>
+                    <path d="M4 15L14 20L24 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                    <path d="M4 20L14 25L24 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bronze Tier · Civil Engineering</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Soil &amp; Foundation Ace</h3>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                <span>Locked</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Solve 150 Geotechnical &amp; Foundation MCQs at 80%+ accuracy.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">128/150 Qs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 85%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">22 Qs left</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- D4: IQ Matrix (GK & IQ · Gold · Unlocked) -->
+          <article tabindex="0" role="button" aria-label="Inspect IQ Matrix badge" data-badge-id="d-iqmatrix" data-section="Department Badges" data-track="gkiq" data-track-label="GK &amp; IQ" data-tier="Gold" data-status="unlocked" data-title="IQ Matrix" data-rule="Solve 100 Spatial, Numerical &amp; Logical Reasoning matrices under 45 sec/Q." data-progress="100 / 100 Qs" data-pct="100" data-earned="Earned · Dec 19, 2026" data-xp="+180 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-amber-500/80 dark:border-amber-400/75 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.16"></rect>
+                    <rect x="16" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+                    <rect x="4" y="16" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"></rect>
+                    <rect x="16" y="16" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.16"></rect>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-amber-700 dark:text-amber-300">Gold Tier · GK &amp; IQ</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">IQ Matrix</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Solve 100 Spatial &amp; Logical Reasoning matrices under 45 sec/Q.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">100/100 Qs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 19</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- D5: Current Affairs Sentinel (GK & IQ · Bronze · Locked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Current Affairs Sentinel badge" data-badge-id="d-gk" data-section="Department Badges" data-track="gkiq" data-track-label="GK &amp; IQ" data-tier="Bronze" data-status="locked" data-title="Current Affairs Sentinel" data-rule="Reach 80% accuracy across 100 Nepal Geography, History &amp; Current Affairs MCQs." data-progress="68 / 100 Qs" data-pct="68" data-earned="Locked · 32 Qs remaining" data-xp="+110 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-orange-700/45 dark:border-orange-400/45 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.08"></circle>
+                    <ellipse cx="14" cy="14" rx="4.5" ry="10" stroke="currentColor" stroke-width="1.8"></ellipse>
+                    <line x1="4" y1="14" x2="24" y2="14" stroke="currentColor" stroke-width="1.8"></line>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bronze Tier · GK &amp; IQ</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Current Affairs Sentinel</h3>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                <span>Locked</span>
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Score 80%+ across 100 Nepal GK &amp; Current Affairs items.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">68/100 Qs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 68%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">32 Qs left</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- D6: Constitution & Act Scholar (Governance · Silver · Unlocked) -->
+          <article tabindex="0" role="button" aria-label="Inspect Constitution &amp; Act Scholar badge" data-badge-id="d-gov" data-section="Department Badges" data-track="governance" data-track-label="Governance" data-tier="Silver" data-status="unlocked" data-title="Constitution &amp; Act Scholar" data-rule="Complete 80 MCQs on Constitution of Nepal 2072, Local Gov Operation Act &amp; Public Procurement." data-progress="80 / 80 Qs" data-pct="100" data-earned="Earned · Dec 15, 2026" data-xp="+140 XP" class="badge-card cursor-pointer p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border-2 border-slate-400/80 dark:border-slate-300/60 flex flex-col gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <div class="w-11 h-11 rounded-lg bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path d="M5 10L14 4L23 10H5Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.12"></path>
+                    <line x1="8" y1="13" x2="8" y2="21" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="14" y1="13" x2="14" y2="21" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="20" y1="13" x2="20" y2="21" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="4" y1="24" x2="24" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                  </svg>
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label text-label-sm text-slate-600 dark:text-slate-300">Silver Tier · Governance</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Constitution &amp; Act Scholar</h3>
+                </div>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm shrink-0">Unlocked</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Master 80 Constitution 2072 &amp; Public Procurement Act MCQs.</p>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="font-label text-label-sm">Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">80/80 Qs</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Earned · Dec 15</span>
+              <button type="button" data-pin-btn aria-pressed="false" class="pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">push_pin</span>
+                <span class="pin-label">Pin to Profile</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Primary Mobile Bottom Navigation (Exactly 5 Items) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../daily-challenge/DailyChallenge.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../custom-test-builder/CustomTestBuilder.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../upload-questions/UploadQuestions.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../mock-hub-nec-only/MockHubNecOnly.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../navigation-shell/NavigationShell.html" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Compact Tap-to-Inspect Mobile Bottom-Sheet Drawer -->
+  <div id="badge-drawer-backdrop" hidden class="fixed inset-0 z-40 bg-black/40 backdrop-blur-[1px]"></div>
+  <aside id="badge-inspect-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-badge-title" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-50 rounded-t-2xl bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-2xl p-gutter-lg max-h-[751px] overflow-y-auto flex flex-col gap-gutter-md" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+    <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <span id="drawer-section-label" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wider">Badge Inspector</span>
+      <button id="drawer-close-btn" type="button" aria-label="Close badge inspector" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-gutter-md">
+      <div id="drawer-emblem-box" class="w-14 h-14 rounded-xl bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center shrink-0"></div>
+      <div class="flex flex-col gap-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span id="drawer-tier-pill" class="px-gutter-sm py-0.5 rounded-full font-label text-label-sm">Gold Tier</span>
+          <span id="drawer-status-pill" class="px-gutter-sm py-0.5 rounded-full font-label text-label-sm">Unlocked</span>
+        </div>
+        <h2 id="drawer-badge-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Badge Title</h2>
+      </div>
+    </div>
+
+    <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Unlock Criteria</span>
+      <p id="drawer-badge-rule" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"></p>
+    </div>
+
+    <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mastery Progress</span>
+        <span id="drawer-progress-text" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">0 / 0</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+        <div id="drawer-progress-bar" class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 0%;"></div>
+      </div>
+      <div class="flex items-center justify-between pt-gutter-xs">
+        <span id="drawer-earned-text" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+        <span id="drawer-xp-text" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary"></span>
+      </div>
+    </div>
+
+    <div class="pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+      <button id="drawer-pin-btn" type="button" aria-pressed="false" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">push_pin</span>
+        <span id="drawer-pin-label">Pin to Profile</span>
+      </button>
+      <button id="drawer-done-btn" type="button" class="px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">Close</button>
+    </div>
+  </aside>
+
+  <script data-stitch-original-script="ebc40f158f4ae721===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+    (function () {
+      const btn = document.getElementById("theme-toggle-btn");
+      const html = document.documentElement;
+      function sync() {
+        const isDark = html.classList.contains("dark");
+        if (btn) {
+          btn.setAttribute("aria-pressed", String(!isDark));
+          btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+          btn.querySelectorAll(".theme-toggle-icon").forEach((el) => {
+            el.textContent = isDark ? "light_mode" : "dark_mode";
+          });
+        }
+        document.querySelectorAll('img[src*="rankup-mark-"]').forEach((img) => {
+          img.setAttribute("src", isDark ? "https://lh3.googleusercontent.com/aida/ALJJyrDtAGaDrfl36eWUP0ulcEBRQozwm96Zayhs62NztMvp1O8XOM2ejQ_oI72Vxpv276vEqzAejdKVdbRHuxs4D-FVZWIvjiZDNWfM51g9r6qhOpwZIr5woGtcfqtbaPMnpooCqTuWnH3_-VLig3tty252-NE8YCH80LoyaxIx1bNC2EOSk3oUL7yaKMfFoJQm5MnZ8rA7O-RPCpArl7n9V4Ql7E0GFHNgSiCYX4Cb1LnevV2v4funbqik1w" : "https://lh3.googleusercontent.com/aida/ALJJyrA7tTMTtJDQYVEFjusFy6wXuMXzqsbpyHEGDRI7oIdkATWmKy79KJZ_epXKEE2tjF3U6jKGTVlBdO45vBZndhUPMIlFj30qtF9rhmIAomKYL4o0npEWMY7L4w6IHONzLDlcWHJER92dNDdmaxGSk-HCOQTSH_o3NTrNJCyTIX3aB-NpeWBRWDCmLag_q3AWF2E1Vd2VIW5gnSjLvBwLR1QytbgcdJXdmPjL6JQAkRq1NvNvgdYweQbAGd0N");
+        });
+      }
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const isDark = html.classList.contains("dark");
+          html.classList.toggle("dark", !isDark);
+          html.classList.toggle("light", isDark);
+          sync();
+        });
+      }
+      sync();
+    })();
+  </script>
+  <script>
+    (function () {
+      var activeStatus = "all";
+      var activeTrack = "all";
+      var statusBtns = document.querySelectorAll(".badge-status-btn");
+      var trackBtns = document.querySelectorAll(".dept-track-btn");
+      var allCards = document.querySelectorAll(".badge-card");
+      var pinnedCountText = document.getElementById("pinned-count-text");
+
+      function updatePinnedCount() {
+        var count = document.querySelectorAll('[data-pin-btn][aria-pressed="true"]').length;
+        if (pinnedCountText) {
+          pinnedCountText.textContent = count + " Pinned";
+        }
+      }
+
+      function applyFilters() {
+        allCards.forEach(function (card) {
+          var statusOk = activeStatus === "all" || card.dataset.status === activeStatus;
+          var isDept = card.dataset.section === "Department Badges";
+          var trackOk = !isDept || activeTrack === "all" || card.dataset.track === activeTrack;
+          card.hidden = !(statusOk && trackOk);
+        });
+      }
+
+      statusBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          activeStatus = b.dataset.status;
+          statusBtns.forEach(function (x) {
+            var active = x === b;
+            x.setAttribute("aria-pressed", String(active));
+            x.className = active
+              ? "badge-status-btn py-1 rounded-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+              : "badge-status-btn py-1 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+          });
+          applyFilters();
+        });
+      });
+
+      trackBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          activeTrack = b.dataset.trackFilter;
+          trackBtns.forEach(function (x) {
+            var active = x === b;
+            x.setAttribute("aria-pressed", String(active));
+            x.className = active
+              ? "dept-track-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+              : "dept-track-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+          });
+          applyFilters();
+        });
+      });
+
+      function setPinState(btn, pinned) {
+        btn.setAttribute("aria-pressed", String(pinned));
+        var label = btn.querySelector(".pin-label");
+        if (label) label.textContent = pinned ? "Pinned" : "Pin to Profile";
+        btn.className = pinned
+          ? "pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+          : "pin-toggle-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+        updatePinnedCount();
+      }
+
+      document.querySelectorAll("[data-pin-btn]").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var isPinned = btn.getAttribute("aria-pressed") === "true";
+          setPinState(btn, !isPinned);
+          if (inspectedCard && inspectedCard.contains(btn)) {
+            syncDrawerPin(!isPinned);
+          }
+        });
+      });
+
+      var drawer = document.getElementById("badge-inspect-drawer");
+      var backdrop = document.getElementById("badge-drawer-backdrop");
+      var closeBtn = document.getElementById("drawer-close-btn");
+      var doneBtn = document.getElementById("drawer-done-btn");
+      var drawerPinBtn = document.getElementById("drawer-pin-btn");
+      var drawerPinLabel = document.getElementById("drawer-pin-label");
+      var inspectedCard = null;
+
+      function syncDrawerPin(pinned) {
+        if (!drawerPinBtn || !drawerPinLabel) return;
+        drawerPinBtn.setAttribute("aria-pressed", String(pinned));
+        drawerPinLabel.textContent = pinned ? "Pinned to Profile" : "Pin to Profile";
+        drawerPinBtn.className = pinned
+          ? "flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+          : "flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary";
+      }
+
+      function openDrawer(card) {
+        inspectedCard = card;
+        var svg = card.querySelector("svg");
+        var emblemBox = document.getElementById("drawer-emblem-box");
+        if (emblemBox && svg) {
+          emblemBox.innerHTML = "";
+          var cloned = svg.cloneNode(true);
+          cloned.setAttribute("class", "w-8 h-8");
+          emblemBox.appendChild(cloned);
+        }
+        document.getElementById("drawer-section-label").textContent = card.dataset.section + (card.dataset.trackLabel ? " · " + card.dataset.trackLabel : "");
+        document.getElementById("drawer-badge-title").textContent = card.dataset.title;
+        document.getElementById("drawer-badge-rule").textContent = card.dataset.rule;
+        document.getElementById("drawer-progress-text").textContent = card.dataset.progress;
+        document.getElementById("drawer-progress-bar").style.width = (card.dataset.pct || "0") + "%";
+        document.getElementById("drawer-earned-text").textContent = card.dataset.earned;
+        document.getElementById("drawer-xp-text").textContent = card.dataset.xp;
+
+        var tierPill = document.getElementById("drawer-tier-pill");
+        var tier = card.dataset.tier || "Bronze";
+        tierPill.textContent = tier + " Tier";
+        if (tier === "Gold") {
+          tierPill.className = "px-gutter-sm py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-label text-label-sm";
+        } else if (tier === "Silver") {
+          tierPill.className = "px-gutter-sm py-0.5 rounded-full bg-slate-500/20 text-slate-700 dark:text-slate-200 font-label text-label-sm";
+        } else {
+          tierPill.className = "px-gutter-sm py-0.5 rounded-full bg-orange-700/20 text-orange-800 dark:text-orange-300 font-label text-label-sm";
+        }
+
+        var statusPill = document.getElementById("drawer-status-pill");
+        var isUnlocked = card.dataset.status === "unlocked";
+        statusPill.textContent = isUnlocked ? "Unlocked" : "Locked";
+        statusPill.className = isUnlocked
+          ? "px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm"
+          : "px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm";
+
+        var cardPin = card.querySelector("[data-pin-btn]");
+        syncDrawerPin(cardPin ? cardPin.getAttribute("aria-pressed") === "true" : false);
+
+        backdrop.hidden = false;
+        drawer.hidden = false;
+        closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        drawer.hidden = true;
+        backdrop.hidden = true;
+        if (inspectedCard) inspectedCard.focus();
+      }
+
+      allCards.forEach(function (card) {
+        card.addEventListener("click", function () { openDrawer(card); });
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            if (e.target === card) {
+              e.preventDefault();
+              openDrawer(card);
+            }
+          }
+        });
+      });
+
+      if (drawerPinBtn) {
+        drawerPinBtn.addEventListener("click", function () {
+          if (!inspectedCard) return;
+          var cardPin = inspectedCard.querySelector("[data-pin-btn]");
+          if (!cardPin) return;
+          var next = cardPin.getAttribute("aria-pressed") !== "true";
+          setPinState(cardPin, next);
+          syncDrawerPin(next);
+        });
+      }
+
+      if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+      if (doneBtn) doneBtn.addEventListener("click", closeDrawer);
+      if (backdrop) backdrop.addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !drawer.hidden) closeDrawer();
+      });
+
+      document.querySelectorAll("[data-section-toggle]").forEach(function (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          var targetId = toggleBtn.getAttribute("data-section-toggle");
+          var target = targetId ? document.getElementById(targetId) : null;
+          if (!target) return;
+          var nextExpanded = toggleBtn.getAttribute("aria-expanded") !== "true";
+          toggleBtn.setAttribute("aria-expanded", String(nextExpanded));
+          target.hidden = !nextExpanded;
+          var chevron = toggleBtn.querySelector("[data-section-chevron]");
+          if (chevron) {
+            chevron.classList.toggle("-rotate-90", !nextExpanded);
+          }
+        });
+      });
+
+      updatePinnedCount();
+    })();
+  </script>
+
+
+</body></html>

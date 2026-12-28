@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Review &amp; Mistake Analysis (Web) — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Top Navigation Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-9 h-9 object-contain shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+            <a href="../index.html#/home" data-rankup-route="home" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+            </a>
+            <a href="../index.html#/practice" data-rankup-route="practice" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+            </a>
+            <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload</span>
+            </a>
+            <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mock</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+          </span>
+          <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+              <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-full h-full rounded-full object-cover">
+            </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Desktop Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to My Hub</span>
+          </a>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            Review &amp; Mistake Analysis
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Inspect past mocks, flagged questions, and step-by-step explanations.
+          </p>
+        </div>
+        <a href="../index.html#/exam-runner" data-rankup-route="exam-runner" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center gap-gutter-xs hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+          <span>Start New Mock Test</span>
+        </a>
+      </section>
+
+      <!-- Summary Metrics -->
+      <section aria-label="Review summary metrics" class="grid grid-cols-3 gap-gutter-lg">
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Past Mocks</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">18</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-on-secondary-container bg-light-secondary-container dark:bg-dark-secondary-container px-gutter-sm py-0.5 rounded-full">+3 this week</span>
+          </div>
+        </div>
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Average Score</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-primary dark:text-dark-primary">76.4%</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">38.2 / 50</span>
+          </div>
+        </div>
+        <div class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Flagged Questions</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">6</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-secondary">Explanations ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Workspace -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Attempt History & Explanations -->
+        <div class="col-span-8 flex flex-col gap-gutter-lg">
+          <section aria-label="Filter attempts by type" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-type="all" aria-pressed="true" class="attempt-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              All Attempts
+            </button>
+            <button type="button" data-type="mock" aria-pressed="false" class="attempt-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              Past Mocks (50)
+            </button>
+            <button type="button" data-type="flagged" aria-pressed="false" class="attempt-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              Flagged (6)
+            </button>
+            <button type="button" data-type="drill" aria-pressed="false" class="attempt-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              Subject Drills
+            </button>
+            <button type="button" data-type="custom" aria-pressed="false" class="attempt-filter-chip px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+              Custom Uploads
+            </button>
+          </section>
+
+          <section aria-label="Completed exam attempts" class="flex flex-col gap-gutter-md">
+
+            <article data-type="mock" data-flagged="true" class="attempt-card p-gutter-xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Passed · 82.0%</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Today, 10:15 AM</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                    Mock Test #12 — Full NEC Syllabus (50 MCQs)
+                  </h2>
+                </div>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">41 / 50</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  38m 14s
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  41 Correct
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-error dark:text-dark-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+                  9 Wrong
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-tertiary dark:text-dark-tertiary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                  3 Flagged
+                </span>
+              </div>
+
+              <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+                <button type="button" data-review-answers class="px-gutter-lg py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+                  Review Answers
+                </button>
+                <a href="../index.html#/practice?mode=wrong&amp;count=9&amp;attempt=mock-12" data-rankup-route="practice" data-rankup-query="mode=wrong&amp;count=9&amp;attempt=mock-12" class="inline-flex items-center justify-center px-gutter-lg py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+                  Retry 9 Wrong Qs
+                </a>
+              </div>
+            </article>
+
+            <article data-type="drill" data-flagged="true" class="attempt-card p-gutter-xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-0.5 rounded-full bg-light-surface dark:bg-dark-error/15 border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error">Needs Review · 68.0%</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Yesterday</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                    Structural Analysis — Indeterminate Beams (25 MCQs)
+                  </h2>
+                </div>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">17 / 25</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  19m 40s
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  17 Correct
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-error dark:text-dark-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+                  8 Wrong
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-tertiary dark:text-dark-tertiary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                  2 Flagged
+                </span>
+              </div>
+
+              <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+                <button type="button" data-review-answers class="px-gutter-lg py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+                  Review Answers
+                </button>
+                <a href="../index.html#/practice?mode=wrong&amp;count=8&amp;attempt=structural-beams" data-rankup-route="practice" data-rankup-query="mode=wrong&amp;count=8&amp;attempt=structural-beams" class="inline-flex items-center justify-center px-gutter-lg py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+                  Retry 8 Wrong Qs
+                </a>
+              </div>
+            </article>
+
+            <article data-type="custom" data-flagged="true" class="attempt-card p-gutter-xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Passed · 85.0%</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 23</span>
+                  </div>
+                  <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                    Custom Pack — Soil &amp; Foundation Notes (20 MCQs)
+                  </h2>
+                </div>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">17 / 20</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">schedule</span>
+                  12m 18s
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  17 Correct
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-error dark:text-dark-error">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+                  3 Wrong
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-body text-body-md text-light-tertiary dark:text-dark-tertiary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                  1 Flagged
+                </span>
+              </div>
+
+              <div class="pt-gutter-xs flex items-center gap-gutter-sm">
+                <button type="button" data-review-answers class="px-gutter-lg py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+                  Review Answers
+                </button>
+                <a href="../index.html#/practice?mode=wrong&amp;count=3&amp;attempt=custom-soil" data-rankup-route="practice" data-rankup-query="mode=wrong&amp;count=3&amp;attempt=custom-soil" class="inline-flex items-center justify-center px-gutter-lg py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+                  Retry 3 Wrong Qs
+                </a>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- Flagged & Mistake Explanations -->
+          <section id="flagged-explanations" tabindex="-1" aria-label="Flagged and mistake explanations" class="flex flex-col gap-gutter-md pt-gutter-sm focus:outline-none">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Flagged &amp; Mistake Explanations</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Step-by-step solutions for flagged and incorrect questions from recent mocks.</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">6 Flagged</span>
+            </div>
+
+            <article class="p-gutter-xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-0.5 rounded-full bg-light-surface dark:bg-dark-error/15 border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error">Wrong · Flagged</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mock Test #12 · Q14 · Soil Mechanics</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">IS 2720 Part 4</span>
+                  <a href="../index.html#/result-report-flag-question" data-rankup-route="result-report-flag-question" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                    <span>Report Question</span>
+                  </a>
+                </div>
+              </div>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">
+                For a saturated clay specimen with void ratio e = 0.85 and specific gravity G = 2.70, what is the critical hydraulic gradient (i<sub>c</sub>) for piping?
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded-md bg-light-surface dark:bg-dark-error/10 border border-light-error/30 dark:border-dark-error/40 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error">Your Answer</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">B) 1.08</span>
+                </div>
+                <div class="p-gutter-md rounded-md bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 border border-light-secondary/30 dark:border-dark-secondary/40 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-secondary">Correct Answer</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">A) 0.92</span>
+                </div>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Step-by-Step Explanation</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Critical hydraulic gradient is i<sub>c</sub> = (G − 1) / (1 + e). Substituting G = 2.70 and e = 0.85 gives (2.70 − 1) / (1 + 0.85) = 1.70 / 1.85 = 0.919 ≈ 0.92.
+                </p>
+              </div>
+            </article>
+
+            <article class="p-gutter-xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-0.5 rounded-full bg-light-surface dark:bg-dark-error/15 border border-light-error/40 dark:border-dark-error/40 text-light-error dark:text-dark-error">Wrong · Flagged</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Structural Analysis · Q09 · Indeterminate Beams</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Slope-Deflection</span>
+                  <a href="../index.html#/result-report-flag-question" data-rankup-route="result-report-flag-question" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                    <span>Report Question</span>
+                  </a>
+                </div>
+              </div>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface">
+                A fixed-ended beam of span L carries a central point load W. What is the fixed-end moment at each support?
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded-md bg-light-surface dark:bg-dark-error/10 border border-light-error/30 dark:border-dark-error/40 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error">Your Answer</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">C) WL / 12</span>
+                </div>
+                <div class="p-gutter-md rounded-md bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 border border-light-secondary/30 dark:border-dark-secondary/40 flex flex-col gap-0.5">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container dark:text-dark-secondary">Correct Answer</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">B) WL / 8</span>
+                </div>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">Step-by-Step Explanation</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  For a fixed beam with a central point load W, M<sub>FA</sub> = M<sub>FB</sub> = WL / 8 (WL / 12 applies to a uniformly distributed load wL<sup>2</sup> / 12).
+                </p>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- Right Column: Subject Accuracy Breakdown -->
+        <aside aria-label="Subject accuracy breakdown" class="col-span-4 flex flex-col gap-gutter-lg">
+          <section class="p-gutter-xl rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Subject Accuracy</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Last 30 days</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Soil Mechanics</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">84%</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 84%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">GK &amp; Aptitude</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">86%</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 86%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Structural Analysis</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">78%</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 78%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Fluid Mechanics</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">71%</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary dark:bg-dark-primary" style="width: 71%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Highway Engineering</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-error dark:text-dark-error">64%</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-light-error dark:bg-dark-error" style="width: 64%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <a href="../index.html#/wrong-question-bank" data-rankup-route="wrong-question-bank" class="w-full py-gutter-sm px-gutter-md rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md flex items-center justify-center gap-gutter-xs hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_late</span>
+                <span>Open Wrong Question Bank (24)</span>
+              </a>
+            </div>
+          </section>
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+(function () {
+  var chips = document.querySelectorAll('.attempt-filter-chip');
+  var cards = document.querySelectorAll('.attempt-card');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var t = chip.getAttribute('data-type');
+      chips.forEach(function (c) {
+        var isSel = c === chip;
+        c.setAttribute('aria-pressed', String(isSel));
+        c.classList.toggle('bg-light-primary', isSel);
+        c.classList.toggle('dark:bg-dark-primary', isSel);
+        c.classList.toggle('text-light-on-primary', isSel);
+        c.classList.toggle('dark:text-dark-on-primary', isSel);
+        c.classList.toggle('bg-light-surface-container-high', !isSel);
+        c.classList.toggle('dark:bg-dark-surface-container-high', !isSel);
+        c.classList.toggle('text-light-on-surface-variant', !isSel);
+        c.classList.toggle('dark:text-dark-on-surface-variant', !isSel);
+      });
+      cards.forEach(function (card) {
+        var match = t === 'all' || (t === 'flagged' ? card.getAttribute('data-flagged') === 'true' : card.getAttribute('data-type') === t);
+        card.hidden = !match;
+      });
+    });
+  });
+  var expSection = document.getElementById('flagged-explanations');
+  document.querySelectorAll('[data-review-answers]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (expSection) {
+        expSection.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        expSection.focus({
+          preventScroll: true
+        });
+      }
+    });
+  });
+})();
+</script>
+  <script data-stitch-original-script="1eaece95471e9deb===../../images/rankup-mark-dark.png|||69d9e5db22e18f89===../../images/rankup-mark-light.png">
+(function () {
+  var btn = document.getElementById('theme-toggle-btn');
+  if (!btn) return;
+  var root = document.documentElement;
+  var icon = btn.querySelector('.theme-toggle-icon');
+  var logos = document.querySelectorAll('img[src*="rankup-mark-"]');
+  function syncThemeUI() {
+    var isDark = root.classList.contains('dark');
+    if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-pressed', String(!isDark));
+    logos.forEach(function (img) {
+      img.src = isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png';
+    });
+  }
+  btn.addEventListener('click', function () {
+    var isDark = root.classList.contains('dark');
+    root.classList.toggle('dark', !isDark);
+    root.classList.toggle('light', isDark);
+    syncThemeUI();
+  });
+  syncThemeUI();
+})();
+</script>
+  <script>
+(function () {
+  var btn = document.getElementById('profile-menu-btn');
+  var menu = document.getElementById('profile-dropdown-menu');
+  if (!btn || !menu) return;
+  function closeMenu() {
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.hidden) openMenu();else closeMenu();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !e.target.closest('[data-profile-menu-root]')) closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) {
+      closeMenu();
+      btn.focus();
+    }
+  });
+  menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+    item.addEventListener('click', closeMenu);
+  });
+})();
+</script>
+
+
+</body></html>

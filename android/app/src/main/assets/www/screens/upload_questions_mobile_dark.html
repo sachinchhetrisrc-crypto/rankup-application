@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Upload Questions — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors shrink-0">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+        
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- Upload Card -->
+      <section aria-label="Upload MCQ file" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Upload MCQ File</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Import MCQs from Word (.doc, .docx) or PDF (.pdf) files.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">.docx / .pdf</span>
+          </span>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Target chapter</span>
+          <select aria-label="Target chapter" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+            <option value="drawing" selected>Engineering Drawing &amp; Survey</option>
+            <option value="construction">Construction Management</option>
+            <option value="structural">Structural Analysis</option>
+            <option value="concrete">Concrete Technology</option>
+            <option value="soil">Soil Mechanics</option>
+            <option value="gk">GK &amp; Ability</option>
+          </select>
+        </label>
+
+        <label for="mobile-mcq-upload" class="flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-outline-variant dark:border-dark-outline-variant cursor-pointer text-center">
+          <div class="w-10 h-10 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          </div>
+          <span id="mobile-mcq-filename" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Tap to select Word or PDF</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">.doc, .docx, .pdf · Max 15 MB</span>
+          <input id="mobile-mcq-upload" type="file" accept=".doc,.docx,.pdf" class="sr-only">
+        </label>
+
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col min-w-0">
+              <span id="mobile-queued-name" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">Drawing_Set04.docx</span>
+              <span id="mobile-queued-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">25 MCQs · 22 unique · 3 flagged</span>
+            </div>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">library_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit 22 for Review</span>
+        </button>
+      </section>
+
+      <!-- Subjective Old Question Paper Upload Card -->
+      <section aria-label="Upload subjective old question paper" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Upload Subjective Old Question Paper</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Contribute past subjective exam papers (Paper II &amp; III) as PDF or scanned pages for the Past Papers archive.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">PDF / Scan</span>
+          </span>
+        </div>
+        <label class="flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dashed border-light-outline-variant dark:border-dark-outline-variant cursor-pointer text-center">
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">article</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Tap to upload Subjective Paper PDF</span>
+          <input type="file" accept=".pdf,.png,.jpg,.jpeg" class="sr-only">
+        </label>
+        <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">publish</span>
+          <span>Submit Subjective Paper</span>
+        </button>
+      </section>
+
+      <!-- Contributor Reward Card -->
+      <section aria-label="Contributor premium reward" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-primary/40 dark:border-dark-primary/40 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">workspace_premium</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Earn Free Premium</h2>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm shrink-0">+7 Days / 25 Qs</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Earn <strong class="font-label text-light-on-surface dark:text-dark-on-surface">+7 Days Free Premium</strong> per <strong class="font-label text-light-on-surface dark:text-dark-on-surface">25 verified MCQs</strong>, or <strong class="font-label text-light-secondary dark:text-dark-secondary">+1d / 2 Q&amp;A fixes</strong>. Every <strong class="font-label text-light-error dark:text-dark-error">4 duplicates</strong> deducts <strong class="font-label text-light-error dark:text-dark-error">20%</strong>.
+        </p>
+        <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Verified MCQ Milestone</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">10 / 25 Qs</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+            <div class="h-full w-[40%] rounded-full bg-light-primary dark:bg-dark-primary"></div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">15 more for +7d</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">22 pending review</span>
+          </div>
+          <div class="pt-gutter-xs border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error">Penalty: -20% / 4 duplicates</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">3 / 4 · 0%</span>
+          </div>
+        </div>
+        <div class="pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Q&amp;A Fixes: <strong class="font-mono text-mono-md tabular-nums text-light-secondary dark:text-dark-secondary">4/10</strong> (+2d)</span>
+          <a href="../index.html#/earn-free-premium" data-rankup-route="earn-free-premium" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-primary/40 dark:border-dark-primary/40 font-label text-label-sm hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit_note</span>
+            <span>Errata &amp; Rewards</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Flagged Duplicate Questions Section -->
+      <section aria-label="Flagged duplicate questions" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-error/40 dark:border-dark-error/40 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-error dark:text-dark-error shrink-0" aria-hidden="true">flag</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Flagged Duplicates</h2>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm shrink-0">3 Excluded</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Questions matching the existing bank are flagged and excluded. Every <strong class="font-label text-light-error dark:text-dark-error">4 duplicates</strong> triggers a <strong class="font-label text-light-error dark:text-dark-error">20% deduction</strong> from your Premium reward.
+        </p>
+        <div class="px-gutter-sm py-gutter-xs rounded-md bg-light-error-container/50 dark:bg-dark-error-container/30 border border-light-error/30 dark:border-dark-error/30 flex items-center justify-between gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-error-container dark:text-dark-on-error-container">-20% per 4 duplicates</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-error dark:text-dark-error">3 / 4 · 0% deducted</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">Q8. R.F. of a full-size scale is:</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Matches Bank #0412 · 100%</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm shrink-0">Flagged</span>
+          </div>
+          <div class="p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">Q14. Setting out right angles in chain survey:</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Matches Bank #0189 · 98%</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm shrink-0">Flagged</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Required MCQ Format Guide -->
+      <section aria-label="Required MCQ format" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Required Format</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">.docx / .pdf</span>
+        </div>
+        <div class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1. A plain scale is used to read</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">A) one dimension</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">B) two dimensions</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">C) three dimensions</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-md">D) all of these</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-success pt-gutter-xs">Answer: B</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary dark:text-dark-tertiary">Explanation:</span> A plain scale reads two consecutive units (e.g., metres and decimetres), i.e., two dimensions, whereas a diagonal scale is needed for three consecutive units.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-xs pt-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-light-on-surface dark:bg-dark-on-surface shrink-0"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">1. Question</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Bold · #000000</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-light-on-surface-variant dark:bg-dark-on-surface-variant shrink-0"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">A)–D) Options</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Reg · #000000</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-secondary shrink-0"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-secondary">Answer: X</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Bold · #008000</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-light-tertiary dark:bg-dark-tertiary shrink-0"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Explanation:</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cambria · 11pt Bold · #2F5496</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parsed Preview -->
+      <section aria-label="Parsed MCQ preview" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Parsed Preview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Q 02 / 22 Unique</span>
+        </div>
+
+        <article class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1. A plain scale is used to read</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low">A) one dimension</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary-container dark:text-dark-on-secondary-container px-gutter-md py-gutter-xs rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container border border-light-primary/60 dark:border-dark-primary/60">B) two dimensions</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low">C) three dimensions</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-low">D) all of these</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary pt-gutter-xs">Answer: B</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            <span class="font-label text-light-tertiary dark:text-dark-tertiary">Explanation:</span> A plain scale consists of a line divided into primary units and sub-divided into secondary units, allowing direct reading of two consecutive dimensions (such as metres and decimetres). To measure three consecutive units, a diagonal scale is required instead.
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared Mobile Bottom Navigation (5 tabs, Upload active) -->
+    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="1eaece95471e9deb===../../images/rankup-mark-dark.png|||69d9e5db22e18f89===../../images/rankup-mark-light.png">
+var mobileUploadInput = document.getElementById('mobile-mcq-upload');
+var mobileFilenameEl = document.getElementById('mobile-mcq-filename');
+var mobileQueuedNameEl = document.getElementById('mobile-queued-name');
+var mobileQueuedMetaEl = document.getElementById('mobile-queued-meta');
+if (mobileUploadInput && mobileFilenameEl && mobileQueuedNameEl && mobileQueuedMetaEl) {
+  mobileUploadInput.addEventListener('change', function () {
+    if (mobileUploadInput.files && mobileUploadInput.files[0]) {
+      var file = mobileUploadInput.files[0];
+      var sizeKb = Math.max(1, Math.round(file.size / 1024));
+      mobileFilenameEl.textContent = file.name;
+      mobileQueuedNameEl.textContent = file.name;
+      mobileQueuedMetaEl.textContent = sizeKb + ' KB · Ready to parse';
+    }
+  });
+}
+var themeToggleBtn = document.getElementById('theme-toggle-btn');
+if (themeToggleBtn) {
+  var syncThemeUi = function syncThemeUi() {
+    var isDark = document.documentElement.classList.contains('dark');
+    themeToggleBtn.setAttribute('aria-pressed', String(!isDark));
+    themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeToggleBtn.querySelectorAll('.theme-toggle-icon').forEach(function (el) {
+      el.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+    document.querySelectorAll('img[src*="rankup-mark-"]').forEach(function (img) {
+      img.setAttribute('src', isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png');
+    });
+  };
+  themeToggleBtn.addEventListener('click', function () {
+    var isDark = document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', !isDark);
+    document.documentElement.classList.toggle('light', isDark);
+    syncThemeUi();
+  });
+  syncThemeUi();
+}
+</script>
+  <script>
+(function () {
+  var btn = document.getElementById('profile-menu-btn');
+  var menu = document.getElementById('profile-dropdown-menu');
+  if (!btn || !menu) return;
+  function closeMenu() {
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.hidden) openMenu();else closeMenu();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !e.target.closest('[data-profile-menu-root]')) {
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) {
+      closeMenu();
+      btn.focus();
+    }
+  });
+  menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+    item.addEventListener('click', function () {
+      closeMenu();
+    });
+  });
+})();
+</script>
+
+
+</body></html>

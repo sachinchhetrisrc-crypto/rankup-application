@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mock Hub — RankUp</title>
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors shrink-0">
+          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        </button>
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+        </span>
+        
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <!-- Mock Sub-Tabs: Mock Test | Leaderboard -->
+      <div role="tablist" aria-label="Mock section tabs" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+        <button id="m-mock-subtab-test" role="tab" aria-selected="true" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Mock Test</span>
+        </button>
+        <button id="m-mock-subtab-leaderboard" role="tab" aria-selected="false" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">leaderboard</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Leaderboard</span>
+        </button>
+      </div>
+
+      <div id="m-mock-panel-test" class="flex flex-col gap-gutter-xl">
+
+      <!-- Dominant Wedge: Syllabus-Weighted Mock Test -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-light-tertiary dark:text-dark-tertiary" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary">Proportional Syllabus Engine</span>
+            </div>
+            <h1 id="m-mock-card-title" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-light-on-surface dark:text-dark-on-surface">
+              50-Mark GK &amp; Ability Mock
+            </h1>
+          </div>
+          <span id="m-mock-card-timer" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface shrink-0">30:00</span>
+        </header>
+
+        <p id="m-mock-card-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Sampled strictly by official GK, IQ &amp; Public Management weights across preloaded Lok Sewa packs.
+        </p>
+
+        <!-- Track Switcher Pills -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-track="civil" aria-pressed="false" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Civil Engg (50)</span>
+          </button>
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-track="gk" aria-pressed="true" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label">
+            <span data-design-text-token="label-md" class="font-label text-label-md">GK &amp; Ability (50)</span>
+          </button>
+          <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-track="combined" aria-pressed="false" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Combined Full (100)</span>
+          </button>
+        </div>
+
+        <footer>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.99]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            <span id="m-mock-card-cta" data-design-text-token="label-lg" class="font-label text-label-lg">Start 30-Min Mock</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Compact Readiness Strip -->
+      <section aria-label="Study readiness" class="grid grid-cols-3 gap-gutter-sm items-stretch">
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Accuracy</span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-primary dark:text-dark-primary">78%</span>
+        </div>
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Wrong Bank</span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-error dark:text-dark-error">24 Qs</span>
+        </div>
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Streak</span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums text-light-tertiary dark:text-dark-tertiary">5 Days</span>
+        </div>
+      </section>
+
+      <!-- Study Modes -->
+      <section aria-label="Practice modes" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Study Modes</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">10 Chapters · Wrong Bank</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Chapter-Wise Practice -->
+          <a href="../index.html#/practice" data-rankup-route="practice" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Chapter-Wise Practice</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instant feedback across 10 Civil &amp; GK topics</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Wrong Question Bank -->
+          <a href="../index.html#/wrong-question-bank" data-rankup-route="wrong-question-bank" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_late</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Wrong Question Bank</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">24 missed questions ready for retry</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Focus Chapters Card -->
+      <section aria-label="Focus chapters" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Focus Chapters</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lowest Accuracy</span>
+        </div>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Structural Analysis</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">9 Wrong Bank Qs</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-error dark:text-dark-error">68%</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Soil Mechanics</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">6 Wrong Bank Qs</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary">74%</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Hydraulics &amp; Irrigation</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">5 Wrong Bank Qs</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">79%</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Mock History Card -->
+      <section aria-label="Recent mock tests" class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Mocks</h2>
+          <a href="../index.html#/review" data-rankup-route="review" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">View all</a>
+        </div>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Civil Engg Mock #14</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Today · 26m 18s</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">41 / 50</span>
+          </li>
+          <li class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">GK &amp; Ability Mock #09</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Yesterday · 28m 44s</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">38 / 50</span>
+          </li>
+        </ul>
+      </section>
+      </div>
+
+      <!-- Leaderboard Panel (inside Mock tab) -->
+      <div id="m-mock-panel-leaderboard" hidden class="flex flex-col gap-gutter-lg">
+        <section class="flex flex-col gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Leaderboard</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">By Exam</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Exam Track</span>
+              <select id="m-lb-track-select" aria-label="Select exam track" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md px-gutter-md py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <option value="all" selected>All Exams</option>
+                <option value="nec">NEC License</option>
+                <option value="psc">Lok Sewa</option>
+                <option value="msc">Master&#39;s</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Timeframe</span>
+              <select id="m-lb-period-select" aria-label="Select ranking period" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md px-gutter-md py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <option value="week" selected>This Week</option>
+                <option value="month">This Month</option>
+                <option value="all">All Time</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <div id="m-lb-exam-sections" class="flex flex-col gap-gutter-xl"></div>
+      </div>
+
+    </main>
+
+    <!-- Shared Mobile Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
+      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
+      </a>
+      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
+      </a>
+      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
+      </a>
+      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+var trackMeta = {
+  civil: {
+    title: '50-Mark Full Mock Test',
+    timer: '30:00',
+    desc: 'Sampled strictly by official chapter weights (5, 7, 6, 5, 6, 6, 5, 4, 3, 3) across preloaded Lok Sewa packs.',
+    cta: 'Start 30-Min Mock'
+  },
+  gk: {
+    title: '50-Mark GK & Ability Mock',
+    timer: '30:00',
+    desc: 'Sampled strictly by official GK, IQ & Public Management weights across preloaded Lok Sewa packs.',
+    cta: 'Start 30-Min Mock'
+  },
+  combined: {
+    title: '100-Mark Combined Full Mock',
+    timer: '60:00',
+    desc: 'Combines both sections by official syllabus weightage: 50 Civil Engg (5, 7, 6, 5, 6, 6, 5, 4, 3, 3) + 50 GK & Ability.',
+    cta: 'Start 60-Min Full Mock'
+  }
+};
+var trackButtons = document.querySelectorAll('button[data-component-type="chip"][data-track]');
+var mockTitle = document.getElementById('m-mock-card-title');
+var mockTimer = document.getElementById('m-mock-card-timer');
+var mockDesc = document.getElementById('m-mock-card-desc');
+var mockCta = document.getElementById('m-mock-card-cta');
+trackButtons.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    trackButtons.forEach(function (other) {
+      other.setAttribute('aria-pressed', 'false');
+      other.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label';
+    });
+    btn.setAttribute('aria-pressed', 'true');
+    btn.className = 'inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label';
+    var info = trackMeta[btn.dataset.track];
+    if (info) {
+      if (mockTitle) mockTitle.textContent = info.title;
+      if (mockTimer) mockTimer.textContent = info.timer;
+      if (mockDesc) mockDesc.textContent = info.desc;
+      if (mockCta) mockCta.textContent = info.cta;
+    }
+  });
+});
+</script>
+  <script data-stitch-original-script="1eaece95471e9deb===../../images/rankup-mark-dark.png|||69d9e5db22e18f89===../../images/rankup-mark-light.png">
+(function () {
+  var btn = document.getElementById('theme-toggle-btn');
+  if (!btn) return;
+  var root = document.documentElement;
+  var icon = btn.querySelector('.theme-toggle-icon');
+  var logos = document.querySelectorAll('img[src*="rankup-mark-"]');
+  function syncThemeUI() {
+    var isDark = root.classList.contains('dark');
+    if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-pressed', String(!isDark));
+    logos.forEach(function (img) {
+      img.src = isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png';
+    });
+  }
+  btn.addEventListener('click', function () {
+    var isDark = root.classList.contains('dark');
+    root.classList.toggle('dark', !isDark);
+    root.classList.toggle('light', isDark);
+    syncThemeUI();
+  });
+  syncThemeUI();
+})();
+</script>
+  <script>
+(function () {
+  var btn = document.getElementById('profile-menu-btn');
+  var menu = document.getElementById('profile-dropdown-menu');
+  if (!btn || !menu) return;
+  function closeMenu() {
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (menu.hidden) openMenu();else closeMenu();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.hidden && !e.target.closest('[data-profile-menu-root]')) {
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) {
+      closeMenu();
+      btn.focus();
+    }
+  });
+  menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+    item.addEventListener('click', function () {
+      closeMenu();
+    });
+  });
+})();
+</script>
+  <script>
+(function () {
+  var tabTest = document.getElementById("m-mock-subtab-test");
+  var tabLb = document.getElementById("m-mock-subtab-leaderboard");
+  var panelTest = document.getElementById("m-mock-panel-test");
+  var panelLb = document.getElementById("m-mock-panel-leaderboard");
+  var activeCls = "inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors";
+  var idleCls = "inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors";
+  function switchTab(which) {
+    var isLb = which === "leaderboard";
+    if (panelTest) panelTest.hidden = isLb;
+    if (panelLb) panelLb.hidden = !isLb;
+    if (tabTest) {
+      tabTest.className = isLb ? idleCls : activeCls;
+      tabTest.setAttribute("aria-selected", String(!isLb));
+    }
+    if (tabLb) {
+      tabLb.className = isLb ? activeCls : idleCls;
+      tabLb.setAttribute("aria-selected", String(isLb));
+    }
+  }
+  if (tabTest) tabTest.addEventListener("click", function () {
+    return switchTab("test");
+  });
+  if (tabLb) tabLb.addEventListener("click", function () {
+    return switchTab("leaderboard");
+  });
+  var examSections = [{
+    id: "nec",
+    title: "NEC License Examination",
+    format: "100 Qs · 120m",
+    you: {
+      rank: "#9",
+      percentile: "Top 4%",
+      score: "44.2",
+      acc: "90.1%",
+      meta: "642 NEC candidates"
+    },
+    podium: [{
+      rank: 1,
+      name: "Srijana Thapa",
+      track: "Kathmandu",
+      score: "48.4",
+      acc: "97.0%"
+    }, {
+      rank: 2,
+      name: "Prakash Karki",
+      track: "Lalitpur",
+      score: "46.0",
+      acc: "92.5%"
+    }, {
+      rank: 3,
+      name: "Nabin Basnet",
+      track: "Biratnagar",
+      score: "44.8",
+      acc: "90.4%"
+    }],
+    rows: [{
+      rank: 4,
+      name: "Ashish Regmi",
+      track: "Kathmandu",
+      score: "44.6",
+      acc: "90.3%"
+    }, {
+      rank: 5,
+      name: "Dipesh Khadka",
+      track: "Hetauda",
+      score: "44.5",
+      acc: "90.2%"
+    }, {
+      rank: 6,
+      name: "Manisha Subedi",
+      track: "Pokhara",
+      score: "44.4",
+      acc: "90.2%"
+    }]
+  }, {
+    id: "psc",
+    title: "Lok Sewa (PSC) Examination",
+    format: "50 / 100 Qs · -20%",
+    you: {
+      rank: "#19",
+      percentile: "Top 9%",
+      score: "42.4",
+      acc: "87.6%",
+      meta: "418 Lok Sewa candidates"
+    },
+    podium: [{
+      rank: 1,
+      name: "Bikash Gurung",
+      track: "Pokhara",
+      score: "47.2",
+      acc: "94.8%"
+    }, {
+      rank: 2,
+      name: "Ramesh Poudel",
+      track: "Chitwan",
+      score: "45.2",
+      acc: "91.0%"
+    }, {
+      rank: 3,
+      name: "Suman Dahal",
+      track: "Butwal",
+      score: "44.2",
+      acc: "89.8%"
+    }],
+    rows: [{
+      rank: 4,
+      name: "Puja Tamang",
+      track: "Dharan",
+      score: "43.8",
+      acc: "89.4%"
+    }, {
+      rank: 5,
+      name: "Hari Koirala",
+      track: "Nepalgunj",
+      score: "43.4",
+      acc: "88.9%"
+    }, {
+      rank: 6,
+      name: "Sarita Gautam",
+      track: "Janakpur",
+      score: "43.1",
+      acc: "88.5%"
+    }]
+  }, {
+    id: "msc",
+    title: "Master's Entrance Exam",
+    format: "100 Qs · IOE / KU",
+    you: {
+      rank: "#11",
+      percentile: "Top 8%",
+      score: "43.0",
+      acc: "88.4%",
+      meta: "224 Master's candidates"
+    },
+    podium: [{
+      rank: 1,
+      name: "Anisha Shrestha",
+      track: "Bhaktapur",
+      score: "45.6",
+      acc: "91.8%"
+    }, {
+      rank: 2,
+      name: "Kritika Maharjan",
+      track: "Lalitpur",
+      score: "44.4",
+      acc: "90.1%"
+    }, {
+      rank: 3,
+      name: "Sagar Pandey",
+      track: "Kathmandu",
+      score: "44.0",
+      acc: "89.6%"
+    }],
+    rows: [{
+      rank: 4,
+      name: "Roshan Adhikari",
+      track: "Pulchowk",
+      score: "43.7",
+      acc: "89.2%"
+    }, {
+      rank: 5,
+      name: "Aayush Joshi",
+      track: "Lalitpur",
+      score: "43.5",
+      acc: "89.0%"
+    }, {
+      rank: 6,
+      name: "Prativa Ghimire",
+      track: "Pokhara",
+      score: "43.3",
+      acc: "88.7%"
+    }]
+  }];
+  var periodOffset = {
+    week: 0,
+    month: 0.2,
+    all: 0.4
+  };
+  var currentTrack = "all";
+  var currentPeriod = "week";
+  var trackSelect = document.getElementById("m-lb-track-select");
+  var periodSelect = document.getElementById("m-lb-period-select");
+  var sectionsContainer = document.getElementById("m-lb-exam-sections");
+  function adjustScore(valStr, delta) {
+    if (!delta) return valStr;
+    return Math.min(50, Math.max(0, parseFloat(valStr) + delta)).toFixed(1);
+  }
+  function renderSection(sec, delta) {
+    var podiumHtml = sec.podium.map(function (p) {
+      var isFirst = p.rank === 1;
+      var badgeClass = isFirst ? "bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary border border-light-primary/30 dark:border-dark-primary/30" : "bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container";
+      return "\n            <div class=\"p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border " + (isFirst ? "border-light-primary/60 dark:border-dark-primary/60" : "border-light-outline-variant/40 dark:border-dark-outline-variant/40") + " flex items-center justify-between gap-gutter-sm\">\n              <div class=\"flex items-center gap-gutter-sm\">\n                <span data-design-text-token=\"mono-md\" class=\"font-mono text-mono-md tabular-nums px-gutter-sm py-0.5 rounded-full " + badgeClass + " shrink-0\">#" + p.rank + "</span>\n                <div class=\"flex flex-col\">\n                  <span data-design-text-token=\"body-md\" class=\"font-body text-body-md text-light-on-surface dark:text-dark-on-surface\">" + p.name + "</span>\n                  <span data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\">" + p.track + "</span>\n                </div>\n              </div>\n              <div class=\"flex flex-col items-end shrink-0\">\n                <span data-design-text-token=\"mono-md\" class=\"font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary\">" + adjustScore(p.score, delta) + "</span>\n                <span data-design-text-token=\"body-sm\" class=\"font-mono text-body-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary\">" + p.acc + "</span>\n              </div>\n            </div>\n          ";
+    }).join("");
+    var rowsHtml = sec.rows.map(function (r) {
+      return "\n          <div class=\"px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm\">\n            <div class=\"flex items-center gap-gutter-sm\">\n              <span data-design-text-token=\"mono-md\" class=\"font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant w-7 shrink-0\">#" + r.rank + "</span>\n              <div class=\"flex flex-col\">\n                <span data-design-text-token=\"body-md\" class=\"font-body text-body-md text-light-on-surface dark:text-dark-on-surface\">" + r.name + "</span>\n                <span data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\">" + r.track + "</span>\n              </div>\n            </div>\n            <div class=\"flex flex-col items-end shrink-0\">\n              <span data-design-text-token=\"mono-md\" class=\"font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface\">" + adjustScore(r.score, delta) + "</span>\n              <span data-design-text-token=\"body-sm\" class=\"font-mono text-body-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary\">" + r.acc + "</span>\n            </div>\n          </div>\n        ";
+    }).join("");
+    return "\n          <section aria-label=\"" + sec.title + "\" class=\"flex flex-col gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60\">\n            <div class=\"flex items-start justify-between gap-gutter-sm\">\n              <div class=\"flex flex-col gap-gutter-xs\">\n                <h3 data-design-text-token=\"title-md\" class=\"font-title text-title-md text-light-on-surface dark:text-dark-on-surface\">" + sec.title + "</h3>\n                <span data-design-text-token=\"body-sm\" class=\"font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\">" + sec.you.meta + "</span>\n              </div>\n              <span data-design-text-token=\"label-sm\" class=\"font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0\">" + sec.format + "</span>\n            </div>\n\n            <div class=\"p-gutter-sm rounded-md bg-light-secondary-container/35 dark:bg-dark-secondary-container/35 border border-light-secondary/35 dark:border-dark-secondary/35 flex items-center justify-between gap-gutter-sm\">\n              <div class=\"flex items-center gap-gutter-sm\">\n                <span data-design-text-token=\"label-sm\" class=\"font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant\">You</span>\n                <span data-design-text-token=\"mono-md\" class=\"font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary\">" + sec.you.rank + "</span>\n                <span data-design-text-token=\"label-sm\" class=\"font-label text-label-sm px-gutter-xs py-0.5 rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary\">" + sec.you.percentile + "</span>\n              </div>\n              <div class=\"flex items-center gap-gutter-sm\">\n                <span data-design-text-token=\"mono-md\" class=\"font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface\">" + adjustScore(sec.you.score, delta) + "</span>\n                <span data-design-text-token=\"mono-md\" class=\"font-mono text-mono-md tabular-nums text-light-on-secondary-container dark:text-dark-secondary\">" + sec.you.acc + "</span>\n              </div>\n            </div>\n\n            <div class=\"flex flex-col gap-gutter-xs\">" + podiumHtml + "</div>\n\n            <div class=\"rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 divide-y divide-light-outline-variant/30 dark:divide-dark-outline-variant/30\">" + rowsHtml + "</div>\n          </section>\n        ";
+  }
+  function renderLb() {
+    var delta = periodOffset[currentPeriod] || 0;
+    var visible = currentTrack === "all" ? examSections : examSections.filter(function (s) {
+      return s.id === currentTrack;
+    });
+    if (sectionsContainer) {
+      sectionsContainer.innerHTML = visible.map(function (s) {
+        return renderSection(s, delta);
+      }).join("");
+    }
+  }
+  if (trackSelect) trackSelect.addEventListener("change", function () {
+    currentTrack = trackSelect.value;
+    renderLb();
+  });
+  if (periodSelect) periodSelect.addEventListener("change", function () {
+    currentPeriod = periodSelect.value;
+    renderLb();
+  });
+  renderLb();
+})();
+</script>
+
+
+</body></html>

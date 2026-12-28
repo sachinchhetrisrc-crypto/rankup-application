@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F172A" id="meta-theme-color">
+  <meta name="description" content="RankUp — Offline-first Civil Engineering & GK/IQ exam preparation for NEC License, Master's Entrance & PSC aspirants.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>RankUp — Prepare. Practice. Rank Up.</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/rankup.css">
+  <script src="./js/compat-polyfills.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <!-- Unified App Shell Top Bar (Web + Android 6.0–16) -->
+  <header class="rankup-shell-bar" id="shell-bar">
+    <div style="display:flex;align-items:center;min-width:0;">
+      <button type="button" id="btn-back" title="Back" aria-label="Back"
+        style="display:none;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:inherit;cursor:pointer;margin-right:4px;">
+        <span class="material-symbols-outlined" style="font-size:20px;">arrow_back</span>
+      </button>
+      <a href="#/home" id="shell-brand" style="display:flex;align-items:center;text-decoration:none;color:inherit;margin-right:10px;flex-shrink:0;">
+        <img id="shell-logo" src="./assets/rankup-logo-dark.png" alt="RankUp" width="24" height="24" style="width:24px;height:24px;border-radius:6px;margin-right:6px;">
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:14px;letter-spacing:-0.01em;">RankUp</span>
+      </a>
+      <span id="shell-screen-title" style="font-size:12px;opacity:0.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;">Daily Challenge</span>
+    </div>
+
+    <div style="display:flex;align-items:center;flex-shrink:0;">
+      <div id="layout-toggle" style="display:flex;align-items:center;margin-right:6px;border-radius:8px;padding:2px;background:rgba(148,163,184,0.14);">
+        <button type="button" data-mode="auto" title="Auto layout" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:600;display:flex;align-items:center;">
+          <span class="material-symbols-outlined" style="font-size:15px;">devices</span>
+        </button>
+        <button type="button" data-mode="mobile" title="Mobile layout" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:600;display:flex;align-items:center;">
+          <span class="material-symbols-outlined" style="font-size:15px;">smartphone</span>
+        </button>
+        <button type="button" data-mode="web" title="Web layout" style="border:0;background:transparent;color:inherit;cursor:pointer;padding:3px 6px;border-radius:6px;font-size:11px;font-weight:600;display:flex;align-items:center;">
+          <span class="material-symbols-outlined" style="font-size:15px;">desktop_windows</span>
+        </button>
+      </div>
+      <button type="button" id="btn-theme" title="Toggle theme" aria-label="Toggle theme"
+        style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:rgba(148,163,184,0.14);color:inherit;cursor:pointer;margin-right:6px;">
+        <span class="material-symbols-outlined" id="shell-theme-icon" style="font-size:18px;">light_mode</span>
+      </button>
+      <button type="button" id="btn-directory" title="All Screens" aria-label="All Screens"
+        style="display:flex;align-items:center;justify-content:center;height:30px;padding:0 9px;border-radius:8px;border:0;background:#0D9488;color:#FFFFFF;cursor:pointer;font-size:12px;font-weight:600;">
+        <span class="material-symbols-outlined" style="font-size:17px;margin-right:4px;">apps</span>
+        <span>Screens</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Active Screen Viewport -->
+  <div class="rankup-frame-wrap mode-auto" id="frame-wrap">
+    <div class="rankup-frame-inner" id="frame-inner">
+      <iframe id="screen-frame" title="RankUp Screen" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <!-- All-Screens Directory Drawer -->
+  <div id="drawer-root" style="display:none;">
+    <div class="rankup-drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="rankup-drawer-panel" role="dialog" aria-label="RankUp Screens">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,0.22);">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;">All RankUp Screens</div>
+          <div id="drawer-count" style="font-size:11px;opacity:0.68;">47 Modules · Web &amp; Android 6–16</div>
+        </div>
+        <button type="button" id="btn-drawer-close" aria-label="Close"
+          style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:rgba(148,163,184,0.16);color:inherit;cursor:pointer;">
+          <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+        </button>
+      </div>
+      <div style="padding:10px 14px;border-bottom:1px solid rgba(148,163,184,0.16);">
+        <input type="search" id="drawer-search" placeholder="Search screens (e.g. mock, exam, admin)..."
+          style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.28);color:inherit;font-size:13px;outline:none;">
+      </div>
+      <div id="drawer-list" class="scroll-touch" style="flex:1;overflow-y:auto;padding:8px 10px 24px 10px;"></div>
+    </aside>
+  </div>
+
+  <script>window.RANKUP_MANIFEST = {"appName":"RankUp","version":"5.0.0","defaultRoute":"home","routes":[{"id":"admin-panel","slug":"admin_panel","title":"Admin Panel","category":"Admin","mobile":"screens/admin_panel_mobile_dark.html","web":"screens/admin_panel_web_dark.html"},{"id":"audit-logs","slug":"audit_logs","title":"Audit Logs","category":"Admin","mobile":"screens/audit_logs_mobile_dark.html","web":"screens/audit_logs_web_dark.html"},{"id":"bulk-upload-import","slug":"bulk_upload_import","title":"Bulk Upload & Import","category":"Admin","mobile":"screens/bulk_upload_import_mobile_dark.html","web":"screens/bulk_upload_import_web_dark.html"},{"id":"import-staging-queue","slug":"import_staging_queue","title":"Import Staging Queue","category":"Admin","mobile":"screens/import_staging_queue_mobile_dark.html","web":"screens/import_staging_queue_web_dark.html"},{"id":"admin-overview","slug":"admin_overview","title":"Overview","category":"Admin","mobile":"screens/admin_overview_mobile_dark.html","web":"screens/admin_overview_web_dark.html"},{"id":"payment-qr-proofs","slug":"payment_qr_proofs","title":"Payment QR & Proofs","category":"Admin","mobile":"screens/payment_qr_proofs_mobile_dark.html","web":"screens/payment_qr_proofs_web_dark.html"},{"id":"reported-mcqs-errata","slug":"reported_mcqs_errata","title":"Reported MCQs","category":"Admin","mobile":"screens/reported_mcqs_errata_mobile_dark.html","web":"screens/reported_mcqs_errata_web_dark.html"},{"id":"study-rooms-badges-rewards","slug":"study_rooms_badges_rewards","title":"Study Rooms, Badges & Rewards","category":"Admin","mobile":"screens/study_rooms_badges_rewards_mobile_dark.html","web":"screens/study_rooms_badges_rewards_web_dark.html"},{"id":"syllabus-blueprints","slug":"syllabus_blueprints","title":"Syllabus Blueprints","category":"Admin","mobile":"screens/syllabus_blueprints_mobile_dark.html","web":"screens/syllabus_blueprints_web_dark.html"},{"id":"users-subscriptions","slug":"users_subscriptions","title":"Users & Billing","category":"Admin","mobile":"screens/users_subscriptions_mobile_dark.html","web":"screens/users_subscriptions_web_dark.html"},{"id":"writers-packs","slug":"writers_packs","title":"Writers & Packs","category":"Admin","mobile":"screens/writers_packs_mobile_dark.html","web":"screens/writers_packs_web_dark.html"},{"id":"create-account","slug":"create_account","title":"Create Account","category":"Auth","mobile":"screens/create_account_mobile_dark.html","web":"screens/create_account_web_dark.html"},{"id":"forgot-password-otp-reset","slug":"forgot_password_otp_reset","title":"Reset Password & OTP","category":"Auth","mobile":"screens/forgot_password_otp_reset_mobile_dark.html","web":"screens/forgot_password_otp_reset_web_dark.html"},{"id":"login-sign-in","slug":"login_sign_in","title":"Sign In","category":"Auth","mobile":"screens/login_sign_in_mobile_dark.html","web":"screens/login_sign_in_web_dark.html"},{"id":"earn-free-premium","slug":"earn_free_premium","title":"Earn Free Premium","category":"Billing & Legal","mobile":"screens/earn_free_premium_mobile_dark.html","web":"screens/earn_free_premium_web_dark.html"},{"id":"help-disclaimer-legal","slug":"help_disclaimer_legal","title":"Help, Disclaimer & Legal","category":"Billing & Legal","mobile":"screens/help_disclaimer_legal_mobile_dark.html","web":"screens/help_disclaimer_legal_web_dark.html"},{"id":"payment-checkout","slug":"payment_checkout","title":"Payment Checkout","category":"Billing & Legal","mobile":"screens/payment_checkout_mobile_dark.html","web":"screens/payment_checkout_web_dark.html"},{"id":"reusable-banners-empty-states","slug":"reusable_banners_empty_states","title":"Reusable Banners & Empty States","category":"Billing & Legal","mobile":"screens/reusable_banners_empty_states_mobile_dark.html","web":"screens/reusable_banners_empty_states_web_dark.html"},{"id":"subscription","slug":"subscription","title":"Subscription","category":"Billing & Legal","mobile":"screens/subscription_mobile_dark.html","web":"screens/subscription_web_dark.html"},{"id":"syllabus","slug":"syllabus","title":"Department Syllabus","category":"Core Study","mobile":"screens/syllabus_mobile_dark.html","web":"screens/syllabus_web_dark.html"},{"id":"syllabus-nec-passed","slug":"syllabus_nec_passed","title":"Department Syllabus (NEC Passed)","category":"Core Study","mobile":"screens/syllabus_nec_passed_mobile_dark.html","web":"screens/syllabus_nec_passed_web_dark.html"},{"id":"exam-runner","slug":"exam_runner","title":"Exam Runner","category":"Core Study","mobile":"screens/exam_runner_mobile_dark.html","web":"screens/exam_runner_web_dark.html"},{"id":"exam-runner-flag-question","slug":"exam_runner_flag_question","title":"Exam Runner — Flag Question","category":"Core Study","mobile":"screens/exam_runner_flag_question_sheet_mobile_dark.html","web":"screens/exam_runner_flag_question_modal_web_dark.html"},{"id":"home","slug":"home","title":"Home — Daily Challenge","category":"Core Study","mobile":"screens/home_mobile_dark.html","web":"screens/home_web_dark.html"},{"id":"past-papers","slug":"past_papers","title":"Past Papers","category":"Core Study","mobile":"screens/past_papers_mobile_dark.html","web":"screens/past_papers_web_dark.html"},{"id":"practice","slug":"practice","title":"Practice","category":"Core Study","mobile":"screens/practice_mobile_dark.html","web":"screens/practice_web_dark.html"},{"id":"result-report-flag-question","slug":"result_report_flag_question","title":"Result Report — Flag Question","category":"Core Study","mobile":"screens/result_report_flag_question_sheet_mobile_dark.html","web":"screens/result_report_flag_question_modal_web_dark.html"},{"id":"review","slug":"review","title":"Review & Mistake Analysis","category":"Core Study","mobile":"screens/review_mobile_dark.html","web":"screens/review_web_dark.html"},{"id":"upload-questions","slug":"upload_questions","title":"Upload Questions","category":"Core Study","mobile":"screens/upload_questions_mobile_dark.html","web":"screens/upload_questions_web_dark.html"},{"id":"wrong-question-bank","slug":"wrong_question_bank","title":"Wrong Question Bank","category":"Core Study","mobile":"screens/wrong_question_bank_mobile_dark.html","web":"screens/wrong_question_bank_web_dark.html"},{"id":"mock-hub-civil-engg-50","slug":"mock_hub_civil_engg_50","title":"Mock Hub — Civil Engg 50","category":"Mock Hubs","mobile":"screens/mock_hub_civil_engg_50_mobile_dark.html","web":"screens/mock_hub_civil_engg_50_web_dark.html"},{"id":"mock-hub-gk-ability-50","slug":"mock_hub_gk_ability_50","title":"Mock Hub — GK & Ability 50","category":"Mock Hubs","mobile":"screens/mock_hub_gk_ability_50_mobile_dark.html","web":"screens/mock_hub_gk_ability_50_web_dark.html"},{"id":"mock-hub-master-s-entrance-only","slug":"mock_hub_master_s_entrance_only","title":"Mock Hub — Master's Entrance","category":"Mock Hubs","mobile":"screens/mock_hub_master_s_entrance_only_mobile_dark.html","web":"screens/mock_hub_master_s_entrance_only_web_dark.html"},{"id":"mock-hub-nec-master-s","slug":"mock_hub_nec_master_s","title":"Mock Hub — NEC + Master's","category":"Mock Hubs","mobile":"screens/mock_hub_nec_master_s_mobile_dark.html","web":"screens/mock_hub_nec_master_s_web_dark.html"},{"id":"mock-hub-nec-license-only","slug":"mock_hub_nec_license_only","title":"Mock Hub — NEC License","category":"Mock Hubs","mobile":"screens/mock_hub_nec_license_only_mobile_dark.html","web":"screens/mock_hub_nec_license_only_web_dark.html"},{"id":"mock-hub-psc-master-s","slug":"mock_hub_psc_master_s","title":"Mock Hub — PSC + Master's","category":"Mock Hubs","mobile":"screens/mock_hub_psc_master_s_mobile_dark.html","web":"screens/mock_hub_psc_master_s_web_dark.html"},{"id":"mock-hub-psc-nec-license","slug":"mock_hub_psc_nec_license","title":"Mock Hub — PSC + NEC License","category":"Mock Hubs","mobile":"screens/mock_hub_psc_nec_license_mobile_dark.html","web":"screens/mock_hub_psc_nec_license_web_dark.html"},{"id":"mock-hub-psc-only","slug":"mock_hub_psc_only","title":"Mock Hub — PSC Only","category":"Mock Hubs","mobile":"screens/mock_hub_psc_only_mobile_dark.html","web":"screens/mock_hub_psc_only_web_dark.html"},{"id":"account-preferences","slug":"account_preferences","title":"Account & Preferences","category":"Progress & Profile","mobile":"screens/account_preferences_mobile_dark.html","web":"screens/account_preferences_web_dark.html"},{"id":"badges-achievements","slug":"badges_achievements","title":"Badges & Achievements","category":"Progress & Profile","mobile":"screens/badges_achievements_mobile_dark.html","web":"screens/badges_achievements_web_dark.html"},{"id":"bookmarks-notes","slug":"bookmarks_notes","title":"Bookmarks & Notes","category":"Progress & Profile","mobile":"screens/bookmarks_notes_mobile_dark.html","web":"screens/bookmarks_notes_web_dark.html"},{"id":"exam-readiness-analytics-hub","slug":"exam_readiness_analytics_hub","title":"Exam Readiness & Analytics Hub","category":"Progress & Profile","mobile":"screens/exam_readiness_analytics_hub_mobile_dark.html","web":"screens/exam_readiness_analytics_hub_web_dark.html"},{"id":"my-hub","slug":"my_hub","title":"My Hub","category":"Progress & Profile","mobile":"screens/my_hub_mobile_dark.html","web":"screens/my_hub_web_dark.html"},{"id":"my-profile","slug":"my_profile","title":"My Profile","category":"Progress & Profile","mobile":"screens/my_profile_mobile_dark.html","web":"screens/my_profile_web_dark.html"},{"id":"notifications","slug":"notifications","title":"Notifications","category":"Progress & Profile","mobile":"screens/notifications_mobile_dark.html","web":"screens/notifications_web_dark.html"},{"id":"study-groups-friend-challenges","slug":"study_groups_friend_challenges","title":"Study Groups & Friend Challenges","category":"Progress & Profile","mobile":"screens/study_groups_friend_challenges_mobile_dark.html","web":"screens/study_groups_friend_challenges_web_dark.html"},{"id":"study-timeline","slug":"study_timeline","title":"Study Timeline","category":"Progress & Profile","mobile":"screens/study_timeline_mobile_dark.html","web":"screens/study_timeline_web_dark.html"}],"aliases":{"account-preferences":"account-preferences","admin-overview":"admin-overview","admin-panel":"admin-panel","admin-payment-qr":"payment-qr-proofs","audit-logs":"audit-logs","badges":"badges-achievements","bookmarks-notes":"bookmarks-notes","bulk-upload-import":"bulk-upload-import","custom-test-builder":"practice","daily-challenge":"home","earn-free-premium":"earn-free-premium","exam-readiness":"exam-readiness-analytics-hub","exam-runner-flag":"exam-runner-flag-question","exam-runner":"exam-runner","help-legal":"help-disclaimer-legal","import-staging-queue":"import-staging-queue","leaderboard":"study-groups-friend-challenges","login-sign-in":"login-sign-in","mock-hub-nec-only":"mock-hub-nec-license-only","mock-test":"mock-hub-civil-engg-50","navigation-shell":"my-hub","notifications":"notifications","past-papers":"past-papers","practice-hub":"practice","profile":"my-profile","reported-mcqs-users":"reported-mcqs-errata","result-report-flag":"result-report-flag-question","review":"review","study-groups":"study-groups-friend-challenges","study-timeline":"study-timeline","subscription":"subscription","syllabus-blueprints":"syllabus-blueprints","syllabus":"syllabus","upload-questions":"upload-questions","users-subscriptions":"users-subscriptions","writers-packs":"writers-packs","wrong-question-bank":"wrong-question-bank"}};</script>
+  <script src="./js/shell.js"></script>
+</body>
+</html>

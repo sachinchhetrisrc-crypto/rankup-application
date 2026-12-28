@@ -1,0 +1,775 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department Syllabus (Web) — RankUp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'light-primary': '#1E3A8A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#264191',
+        'light-on-primary-container': '#EFF0FF',
+        'light-secondary': '#0D9488',
+        'light-on-secondary': '#00201D',
+        'light-secondary-container': '#89F5E7',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#924628',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B05E3D',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAFCFF',
+        'light-surface-container': '#F7F9FC',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#4CBCAF',
+        'dark-on-secondary': '#00201D',
+        'dark-secondary-container': '#0F3D39',
+        'dark-on-secondary-container': '#CCFBF1',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#95491C',
+        'dark-on-tertiary-container': '#FFEDE6',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#DC2626',
+        'dark-on-error-container': '#FFFFFF',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-surface-container-lowest': '#0B1120',
+        'dark-surface-container-low': '#162032',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#273549',
+        'dark-surface-container-highest': '#334155',
+        'dark-on-surface': '#F1F5F9',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Desktop Top Navigation Shell -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-9 h-9 object-contain shrink-0">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs">
+            <a href="../daily-challenge-web/DailyChallengeWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+            </a>
+            <a href="../custom-test-builder-web/CustomTestBuilderWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Practice</span>
+            </a>
+            <a href="../upload-questions-web/UploadQuestionsWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload</span>
+            </a>
+            <a href="../mock-hub-nec-only-web/MockHubNecOnlyWeb.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mock</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+            <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+          </button>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
+            <span id="syl-total-qs" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
+          </span>
+          <a href="../navigation-shell-web/NavigationShellWeb.html" aria-label="Open My Hub" title="My Hub" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
+              <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-full h-full rounded-full object-cover">
+            </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Desktop Syllabus Workspace -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Department & License Status Filter Bar -->
+      <section aria-label="Department and license filter" class="flex flex-wrap items-center justify-between gap-gutter-lg p-gutter-lg rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Department Syllabus</h1>
+            <span id="syl-dept-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Civil Engineering</span>
+          </div>
+          <p id="syl-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Official syllabus chapters, weightage, and mock test alignment tailored to your engineering department.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span id="syl-license-status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">verified_user</span>
+            <span>NEC License Passed: Yes</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Hidden-License Notice (Shown ONLY when License Passed is ON) -->
+      <section id="syl-passed-banner" aria-label="License passed notice" class="p-gutter-md rounded-lg bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 border border-light-secondary/50 dark:border-dark-secondary/50 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NEC License Exam Passed</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC License syllabus and NEC License mock test questions are hidden. Showing departmental competitive &amp; Lok Sewa syllabus only.</span>
+          </div>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">License Hidden</span>
+      </section>
+
+      <!-- NEC License Exam Syllabus Section (Hidden when License Passed is ON) -->
+      <section id="syl-license-section" hidden aria-label="NEC License syllabus" class="flex flex-col gap-gutter-md">
+        <button type="button" data-syllabus-toggle="syl-license-body" aria-expanded="true" aria-controls="syl-license-body" class="w-full flex flex-wrap items-center justify-between gap-gutter-md text-left cursor-pointer group rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors">NEC License Exam Syllabus &amp; Mock Allocation</h2>
+              <span id="syl-license-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container">ACiE · Pre-License</span>
+            </div>
+            <p id="syl-license-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Ch 1–4: Fundamentals &amp; Principles · Ch 5–9: Practice &amp; Design · Ch 10: Project Planning &amp; Implementation
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span id="syl-license-meta" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">10 Chapters · 100 Marks · 1,100 Qs</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200 rotate-180" data-syllabus-chevron aria-hidden="true">expand_more</span>
+          </div>
+        </button>
+
+        <div id="syl-license-body" class="flex flex-col gap-gutter-md">
+          <div id="syl-license-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <!-- Populated dynamically by department -->
+          </div>
+
+          <p id="syl-license-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-xs">
+            NEC License mock test chapters and question pools follow the official 100-mark registration exam blueprint.
+          </p>
+        </div>
+      </section>
+
+      <!-- Department Syllabus Breakdown -->
+      <section aria-label="Department syllabus chapters" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+        <button type="button" data-syllabus-toggle="syl-dept-body" aria-expanded="true" aria-controls="syl-dept-body" class="w-full flex flex-wrap items-center justify-between gap-gutter-sm text-left cursor-pointer group rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="syl-dept-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors">Civil Engineering Syllabus &amp; Mock Allocation</h2>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span id="syl-dept-meta" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">10 Chapters · 50 Mock Qs · 1,240 Bank</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200 rotate-180" data-syllabus-chevron aria-hidden="true">expand_more</span>
+          </div>
+        </button>
+
+        <div id="syl-dept-body" class="flex flex-col gap-gutter-md">
+          <div id="syl-chapters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <!-- Populated dynamically by department -->
+          </div>
+
+          <p id="syl-mock-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-xs">
+            Mock test chapters and question pools automatically match your selected department and license status.
+          </p>
+        </div>
+      </section>
+
+      <!-- Master's Entrance Exam Syllabus by University -->
+      <section id="syl-masters-section" aria-label="Master&#39;s entrance syllabus by university" class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+        <button type="button" data-syllabus-toggle="syl-masters-body" aria-expanded="true" aria-controls="syl-masters-body" class="w-full flex flex-wrap items-center justify-between gap-gutter-md text-left cursor-pointer group rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 id="syl-masters-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors">Master&#39;s (M.Sc.) Entrance Syllabus</h2>
+              <span id="syl-uni-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">TU · IOE</span>
+            </div>
+            <p id="syl-masters-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              University-specific M.Sc. / ME entrance syllabus and mark distribution for your selected department.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span id="syl-masters-meta" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">140 Marks · 120 Mins</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200 rotate-180" data-syllabus-chevron aria-hidden="true">expand_more</span>
+          </div>
+        </button>
+
+        <div id="syl-masters-body" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Select university">
+            <button type="button" data-uni="tu" role="tab" aria-selected="true" class="uni-tab px-gutter-lg py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors">TU · IOE</button>
+            <button type="button" data-uni="pu" role="tab" aria-selected="false" class="uni-tab px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors">Pokhara University</button>
+            <button type="button" data-uni="purbanchal" role="tab" aria-selected="false" class="uni-tab px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors">Purbanchal University</button>
+            <button type="button" data-uni="ku" role="tab" aria-selected="false" class="uni-tab px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors">Kathmandu University</button>
+          </div>
+
+          <div id="syl-masters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <!-- Populated dynamically by university and department -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script data-stitch-original-script="ebc40f158f4ae721===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+    (function () {
+      const deptData = {
+        civil: {
+          name: "Civil Engineering",
+          bank: 1240,
+          licenseMeta: "10 Chapters · 100 Marks · 1,100 Qs",
+          licenseSubtitle: "Ch 1–4: Fundamentals & Principles · Ch 5–9: Practice & Design · Ch 10: Project Planning & Implementation",
+          licenseModules: [
+            ["1. Basic Civil Engineering (ACiE01)", "Materials, NS/IS tests, building technology, geometric properties, survey & estimating", "10 Marks · 120 Qs"],
+            ["2. Soil Mechanics & Foundation Engg (ACiE02)", "Soil tests, effective stress & seepage, shear strength, retaining walls, foundations & settlement", "10 Marks · 110 Qs"],
+            ["3. Basic Water Resources Engg (ACiE03)", "Fluid properties, hydrostatics, kinematics/dynamics, pipe flow, open channel & hydrology", "10 Marks · 105 Qs"],
+            ["4. Structural Mechanics (ACiE04)", "AF/SF/BM diagrams, stress-strain & torsion, flexure & columns, determinate & indeterminate", "10 Marks · 115 Qs"],
+            ["5. Design of Structures (ACiE05)", "Loads, concrete tech, RCC beams/slabs/columns/footings, steel, timber & masonry (NBC)", "12 Marks · 130 Qs"],
+            ["6. Water Supply, Sanitation & Env. (ACiE06)", "Water quality & demand, intakes & distribution, treatment, sewers, wastewater & BES/IEE/EIA", "10 Marks · 100 Qs"],
+            ["7. Irrigation and Drainage (ACiE07)", "Crop water demand, canal design (Kennedy/Lacey), headworks, river training & drainage", "10 Marks · 100 Qs"],
+            ["8. Hydropower (ACiE08)", "Power potential, storage & ROR headworks, settling basins, tunnels, penstocks & turbines", "10 Marks · 105 Qs"],
+            ["9. Transportation (ACiE09)", "Highway planning, geometric design, materials, traffic safety, pavements & construction", "10 Marks · 110 Qs"],
+            ["10. Project Planning & Implementation (AALL10)", "Drawings, economics (NPV/IRR), CPM/PERT, contracts, professional practice, NEA & NEC Acts", "8 Marks · 105 Qs"]
+          ],
+          chapters: [
+            ["1. Structural Engineering", "Beams, frames, RCC & steel design", "5 Qs", "142 bank"],
+            ["2. Engineering Survey", "Levelling, traversing, curves & GIS", "7 Qs", "186 bank"],
+            ["3. Construction Materials", "Cement, aggregates, timber & bricks", "6 Qs", "154 bank"],
+            ["4. Concrete Technology", "Mix design, workability & curing", "5 Qs", "128 bank"],
+            ["5. Geotechnical Engineering", "Soil classification, bearing capacity", "6 Qs", "140 bank"],
+            ["6. Construction Management", "CPM/PERT, scheduling & contracts", "6 Qs", "132 bank"],
+            ["7. Estimating & Costing", "Rate analysis, BOQ & valuation", "5 Qs", "118 bank"],
+            ["8. Hydraulics & Irrigation", "Open channel flow, canals & dams", "4 Qs", "96 bank"],
+            ["9. Highway Engineering", "Geometric design, pavement & traffic", "3 Qs", "76 bank"],
+            ["10. Water Supply & Sanitary", "Treatment, distribution & sewerage", "3 Qs", "68 bank"]
+          ]
+        },
+        electrical: {
+          name: "Electrical Engineering",
+          bank: 980,
+          licenseCore: "NEC Electrical Core: Circuits, Machines, Power & Protection (60 Marks · 260 Qs)",
+          chapters: [
+            ["1. Power Systems & Transmission", "Load flow, fault analysis & stability", "7 Qs", "148 bank"],
+            ["2. Electrical Machines", "Transformers, induction & synchronous", "7 Qs", "136 bank"],
+            ["3. Circuit Theory & Networks", "Thevenin, AC transients & resonance", "6 Qs", "118 bank"],
+            ["4. Power Electronics & Drives", "Rectifiers, inverters & choppers", "5 Qs", "96 bank"],
+            ["5. Control Systems", "Root locus, Bode plot & PID tuning", "5 Qs", "94 bank"],
+            ["6. Switchgear & Protection", "Relays, circuit breakers & earthing", "5 Qs", "92 bank"],
+            ["7. Electrical Measurements", "Bridges, CT/PT & energy meters", "4 Qs", "84 bank"],
+            ["8. Microprocessors & Embedded", "8085/8086, interrupts & interfacing", "4 Qs", "78 bank"],
+            ["9. Renewable Energy & Hydropower", "Micro-hydro, solar PV & grid tie", "4 Qs", "72 bank"],
+            ["10. Utilization & Illumination", "Traction, heating & lighting design", "3 Qs", "62 bank"]
+          ]
+        },
+        mechanical: {
+          name: "Mechanical Engineering",
+          bank: 910,
+          licenseCore: "NEC Mechanical Core: Thermo, Fluids, Design & Manufacturing (60 Marks · 240 Qs)",
+          chapters: [
+            ["1. Engineering Thermodynamics", "Laws, cycles, entropy & steam", "7 Qs", "132 bank"],
+            ["2. Fluid Mechanics & Machinery", "Bernoulli, turbines & pumps", "7 Qs", "128 bank"],
+            ["3. Strength of Materials", "Stress-strain, torsion & bending", "6 Qs", "114 bank"],
+            ["4. Machine Design", "Shafts, gears, bearings & fatigue", "6 Qs", "108 bank"],
+            ["5. Theory of Machines", "Kinematics, cams, governors & gears", "5 Qs", "96 bank"],
+            ["6. Heat & Mass Transfer", "Conduction, convection & exchangers", "5 Qs", "88 bank"],
+            ["7. Manufacturing Processes", "Machining, casting, welding & CNC", "4 Qs", "76 bank"],
+            ["8. Refrigeration & HVAC", "VCRS cycles, psychrometry & loads", "4 Qs", "68 bank"],
+            ["9. Industrial Engineering", "Operations research, quality & lean", "3 Qs", "54 bank"],
+            ["10. Automobile & IC Engines", "SI/CI cycles, fuel & emissions", "3 Qs", "46 bank"]
+          ]
+        },
+        computer: {
+          name: "Computer Engineering",
+          bank: 1060,
+          licenseCore: "NEC Computer Core: DSA, OS, DBMS, Networks & Architecture (60 Marks · 280 Qs)",
+          chapters: [
+            ["1. Data Structures & Algorithms", "Trees, graphs, sorting & complexity", "7 Qs", "156 bank"],
+            ["2. Operating Systems", "Scheduling, deadlocks & virtual memory", "6 Qs", "134 bank"],
+            ["3. Database Management Systems", "Normalization, SQL, ACID & indexing", "6 Qs", "128 bank"],
+            ["4. Computer Networks", "TCP/IP, routing, DNS & security", "6 Qs", "124 bank"],
+            ["5. Computer Architecture", "Pipelining, cache & instruction sets", "5 Qs", "104 bank"],
+            ["6. Software Engineering", "SDLC, testing, Agile & UML", "5 Qs", "98 bank"],
+            ["7. Theory of Computation", "DFA/NFA, CFG, Turing machines", "4 Qs", "86 bank"],
+            ["8. Digital Logic & Microprocessors", "Boolean algebra, FSM & assembly", "4 Qs", "82 bank"],
+            ["9. Artificial Intelligence", "Search, heuristics, ML & logic", "4 Qs", "78 bank"],
+            ["10. Web & Distributed Systems", "REST, concurrency & cloud basics", "3 Qs", "70 bank"]
+          ]
+        },
+        architecture: {
+          name: "Architecture",
+          bank: 840,
+          licenseCore: "NEC Architecture Core: Design, History, Building Science & Codes (60 Marks · 220 Qs)",
+          chapters: [
+            ["1. Architectural Design Theory", "Spatial organization, form & function", "7 Qs", "124 bank"],
+            ["2. History of Architecture", "Nepali vernacular, classical & modern", "6 Qs", "110 bank"],
+            ["3. Building Construction & Materials", "Timber, masonry, steel & detailing", "6 Qs", "106 bank"],
+            ["4. Building Science & Climatology", "Passive solar, acoustics & lighting", "5 Qs", "92 bank"],
+            ["5. Urban & Regional Planning", "Zoning, land use & heritage towns", "5 Qs", "88 bank"],
+            ["6. Structural Systems for Architects", "Load paths, trusses & seismic form", "5 Qs", "82 bank"],
+            ["7. Building Bye-Laws & Codes", "NBC, FAR, setbacks & fire safety", "5 Qs", "78 bank"],
+            ["8. Landscape Architecture", "Site grading, ecology & planting", "4 Qs", "62 bank"],
+            ["9. Estimation & Professional Practice", "Specifications, BOQ & contracts", "4 Qs", "54 bank"],
+            ["10. Interior & Conservation", "Adaptive reuse & heritage preservation", "3 Qs", "44 bank"]
+          ]
+        }
+      };
+
+      const mastersData = {
+        tu: {
+          label: "TU · IOE",
+          meta: "140 Marks · 120 Mins · M.Sc. Entrance",
+          subtitle: "Tribhuvan University (IOE) M.Sc. Entrance syllabus & section marks for ",
+          modules: {
+            civil: [
+              ["1. Engineering Mathematics", "Linear algebra, calculus, differential equations & probability", "20 Marks · 160 Qs"],
+              ["2. Structural & Geotech Core", "Theory of structures, RCC, steel, soil mechanics & foundation", "60 Marks · 280 Qs"],
+              ["3. Hydraulics, Survey & Highway", "Fluid mechanics, open channel, surveying & transportation", "40 Marks · 210 Qs"],
+              ["4. Construction Mgmt & Aptitude", "CPM/PERT, engineering economics, English & analytical ability", "20 Marks · 110 Qs"]
+            ],
+            electrical: [
+              ["1. Engineering Mathematics", "Complex variables, Laplace, Fourier & numerical methods", "20 Marks · 150 Qs"],
+              ["2. Power Systems & Machines", "Load flow, fault analysis, transformers & synchronous drives", "60 Marks · 240 Qs"],
+              ["3. Control, Circuits & Electronics", "Networks, power electronics, control stability & signals", "40 Marks · 190 Qs"],
+              ["4. Instrumentation & Aptitude", "Measurements, embedded basics, English & research aptitude", "20 Marks · 100 Qs"]
+            ],
+            mechanical: [
+              ["1. Engineering Mathematics", "Vector calculus, PDEs, probability & numerical analysis", "20 Marks · 140 Qs"],
+              ["2. Thermo, Fluids & Heat Transfer", "Thermodynamics, turbomachinery, CFD & HVAC systems", "60 Marks · 230 Qs"],
+              ["3. Mechanics & Machine Design", "Strength of materials, dynamics, vibrations & design", "40 Marks · 180 Qs"],
+              ["4. Manufacturing & Aptitude", "CAD/CAM, industrial engineering & analytical reasoning", "20 Marks · 95 Qs"]
+            ],
+            computer: [
+              ["1. Discrete & Engineering Math", "Graph theory, probability, linear algebra & calculus", "20 Marks · 150 Qs"],
+              ["2. Algorithms, OS & Architecture", "DSA complexity, scheduling, memory & CPU pipelining", "60 Marks · 260 Qs"],
+              ["3. DBMS, Networks & AI", "SQL/ACID, TCP/IP routing, machine learning & TOC", "40 Marks · 210 Qs"],
+              ["4. Software Engg & Aptitude", "SDLC, distributed systems, English & logical reasoning", "20 Marks · 110 Qs"]
+            ],
+            architecture: [
+              ["1. Urban & Regional Planning", "Land use, housing, heritage conservation & spatial policy", "40 Marks · 160 Qs"],
+              ["2. Building Science & Energy", "Climatology, passive solar, daylighting & acoustics", "40 Marks · 150 Qs"],
+              ["3. Design Theory & Construction", "Architectural history, structural systems & NBC codes", "40 Marks · 140 Qs"],
+              ["4. Research Methods & Aptitude", "Portfolio synthesis, math, English & analytical reasoning", "20 Marks · 90 Qs"]
+            ]
+          }
+        },
+        pu: {
+          label: "Pokhara University",
+          meta: "100 Marks · 120 Mins · ME / M.Sc.",
+          subtitle: "Pokhara University Master's entrance syllabus & weightage for ",
+          modules: {
+            civil: [
+              ["1. Core Civil Specialization", "Structures, geotech, water resources & transportation", "60 Marks · 240 Qs"],
+              ["2. Applied Engineering Math", "Matrices, ODEs, numerical methods & statistics", "20 Marks · 120 Qs"],
+              ["3. Construction & Environmental", "Project management, estimating & water supply", "10 Marks · 80 Qs"],
+              ["4. Research & General Aptitude", "Technical English, logic & research methodology", "10 Marks · 70 Qs"]
+            ],
+            electrical: [
+              ["1. Power & Control Core", "Power systems, machines, switchgear & control theory", "60 Marks · 220 Qs"],
+              ["2. Applied Engineering Math", "Transforms, linear algebra & numerical techniques", "20 Marks · 110 Qs"],
+              ["3. Electronics & Microprocessors", "Power electronics, digital systems & instrumentation", "10 Marks · 75 Qs"],
+              ["4. Research & General Aptitude", "Technical English, logic & research methodology", "10 Marks · 65 Qs"]
+            ],
+            mechanical: [
+              ["1. Thermal & Fluid Core", "Thermodynamics, fluid mechanics & heat transfer", "60 Marks · 210 Qs"],
+              ["2. Applied Engineering Math", "Calculus, differential equations & numerical methods", "20 Marks · 110 Qs"],
+              ["3. Design & Manufacturing", "Machine design, SOM & production processes", "10 Marks · 75 Qs"],
+              ["4. Research & General Aptitude", "Technical English, logic & research methodology", "10 Marks · 65 Qs"]
+            ],
+            computer: [
+              ["1. Core CS & Systems", "DSA, OS, DBMS, computer networks & architecture", "60 Marks · 240 Qs"],
+              ["2. Discrete Math & Statistics", "Logic, combinatorics, probability & linear algebra", "20 Marks · 120 Qs"],
+              ["3. AI & Software Engineering", "Machine learning basics, testing & web systems", "10 Marks · 80 Qs"],
+              ["4. Research & General Aptitude", "Technical English, logic & research methodology", "10 Marks · 70 Qs"]
+            ],
+            architecture: [
+              ["1. Urban Design & Planning", "Settlement planning, zoning, conservation & housing", "60 Marks · 190 Qs"],
+              ["2. Building Science & Codes", "Climatology, energy efficiency & Nepal Building Code", "20 Marks · 100 Qs"],
+              ["3. Structures & Materials", "Seismic-resilient forms & sustainable materials", "10 Marks · 70 Qs"],
+              ["4. Research & General Aptitude", "Design methodology, English & analytical skills", "10 Marks · 60 Qs"]
+            ]
+          }
+        },
+        purbanchal: {
+          label: "Purbanchal University",
+          meta: "100 Marks · 120 Mins · M.Sc. Engg",
+          subtitle: "Purbanchal University Master's entrance syllabus & section split for ",
+          modules: {
+            civil: [
+              ["1. Civil Core Engineering", "Structural analysis, RCC, soil mechanics & hydraulics", "70 Marks · 260 Qs"],
+              ["2. Applied Math & Statistics", "Differential equations, probability & numerical methods", "20 Marks · 110 Qs"],
+              ["3. English & General Aptitude", "Comprehension, technical writing & logical reasoning", "10 Marks · 60 Qs"]
+            ],
+            electrical: [
+              ["1. Electrical Core Engineering", "Power systems, electrical machines & control systems", "70 Marks · 230 Qs"],
+              ["2. Applied Math & Statistics", "Laplace/Fourier transforms, matrices & probability", "20 Marks · 105 Qs"],
+              ["3. English & General Aptitude", "Comprehension, technical writing & logical reasoning", "10 Marks · 60 Qs"]
+            ],
+            mechanical: [
+              ["1. Mechanical Core Engineering", "Thermodynamics, fluid machinery, SOM & machine design", "70 Marks · 220 Qs"],
+              ["2. Applied Math & Statistics", "Calculus, PDEs, numerical analysis & probability", "20 Marks · 100 Qs"],
+              ["3. English & General Aptitude", "Comprehension, technical writing & logical reasoning", "10 Marks · 60 Qs"]
+            ],
+            computer: [
+              ["1. Computer Core Engineering", "DSA, OS, DBMS, networks & software engineering", "70 Marks · 250 Qs"],
+              ["2. Applied Math & Discrete", "Discrete structures, probability & linear algebra", "20 Marks · 110 Qs"],
+              ["3. English & General Aptitude", "Comprehension, technical writing & logical reasoning", "10 Marks · 60 Qs"]
+            ],
+            architecture: [
+              ["1. Architecture & Urban Core", "Planning, building science, history & bye-laws", "70 Marks · 200 Qs"],
+              ["2. Applied Math & Quantitative", "Statistics, geometry & site surveying basics", "20 Marks · 90 Qs"],
+              ["3. English & General Aptitude", "Comprehension, architectural critique & reasoning", "10 Marks · 55 Qs"]
+            ]
+          }
+        },
+        ku: {
+          label: "Kathmandu University",
+          meta: "100 Marks · Written + Interview",
+          subtitle: "Kathmandu University (SOE) M.Sc. / ME entrance syllabus for ",
+          modules: {
+            civil: [
+              ["1. Core Specialization Track", "Structural, geotech, hydropower & environmental core", "60 Marks · 230 Qs"],
+              ["2. Engg Math & Numericals", "Linear algebra, PDEs, finite difference & statistics", "25 Marks · 130 Qs"],
+              ["3. Research & Analytical Methods", "Experimental design, data interpretation & essay", "15 Marks · 80 Qs"]
+            ],
+            electrical: [
+              ["1. Power, Renewable & Control", "Smart grids, hydropower, drives & modern control", "60 Marks · 215 Qs"],
+              ["2. Engg Math & Numericals", "State-space math, transforms & optimization", "25 Marks · 120 Qs"],
+              ["3. Research & Analytical Methods", "Signal analysis, technical writing & interview prep", "15 Marks · 75 Qs"]
+            ],
+            mechanical: [
+              ["1. Energy, Fluids & Design", "Turbines, renewable energy, FEM & machine design", "60 Marks · 205 Qs"],
+              ["2. Engg Math & Numericals", "Vector calculus, numerical PDEs & statistics", "25 Marks · 115 Qs"],
+              ["3. Research & Analytical Methods", "Lab methodology, technical writing & interview prep", "15 Marks · 70 Qs"]
+            ],
+            computer: [
+              ["1. CS, Data Science & AI", "Algorithms, distributed systems, ML & databases", "60 Marks · 240 Qs"],
+              ["2. Math, Stats & Optimization", "Probability, linear algebra, calculus & graph theory", "25 Marks · 125 Qs"],
+              ["3. Research & Analytical Methods", "Problem formulation, paper critique & coding logic", "15 Marks · 80 Qs"]
+            ],
+            architecture: [
+              ["1. Sustainable Urbanism & Design", "Climate-responsive architecture, heritage & planning", "60 Marks · 185 Qs"],
+              ["2. Quantitative & Building Tech", "Energy modeling, daylighting & structural concepts", "25 Marks · 100 Qs"],
+              ["3. Research & Portfolio Critique", "Research proposal framing & analytical writing", "15 Marks · 65 Qs"]
+            ]
+          }
+        }
+      };
+
+      const deptSelect = document.getElementById("syl-dept-select");
+      const deptBadge = document.getElementById("syl-dept-badge");
+      const deptHeading = document.getElementById("syl-dept-heading");
+      const deptMeta = document.getElementById("syl-dept-meta");
+      const totalQsEl = document.getElementById("syl-total-qs");
+      const chaptersGrid = document.getElementById("syl-chapters-grid");
+      const launchCta = document.getElementById("syl-launch-cta");
+      const licenseYesBtn = document.getElementById("syl-license-yes-btn");
+      const licenseNoBtn = document.getElementById("syl-license-no-btn");
+      const licenseSection = document.getElementById("syl-license-section");
+      const licenseGrid = document.getElementById("syl-license-grid");
+      const licenseMeta = document.getElementById("syl-license-meta");
+      const licenseSubtitle = document.getElementById("syl-license-subtitle");
+      const passedBanner = document.getElementById("syl-passed-banner");
+      const uniBadge = document.getElementById("syl-uni-badge");
+      const mastersMeta = document.getElementById("syl-masters-meta");
+      const mastersSubtitle = document.getElementById("syl-masters-subtitle");
+      const mastersGrid = document.getElementById("syl-masters-grid");
+      const uniTabs = document.querySelectorAll(".uni-tab");
+
+      let currentDept = "civil";
+      let currentUni = "tu";
+      let licensePassed = true;
+
+      const licBtnActive = "px-gutter-md py-0.5 rounded-full font-label text-label-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors";
+      const licBtnIdle = "px-gutter-md py-0.5 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors";
+      const uniTabActive = "uni-tab px-gutter-lg py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md transition-colors";
+      const uniTabIdle = "uni-tab px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md transition-colors";
+
+      function renderMasters() {
+        const d = deptData[currentDept] || deptData.civil;
+        const u = mastersData[currentUni] || mastersData.tu;
+        const mods = (u.modules && u.modules[currentDept]) || u.modules.civil;
+        if (uniBadge) uniBadge.textContent = u.label;
+        if (mastersMeta) mastersMeta.textContent = u.meta;
+        if (mastersSubtitle) mastersSubtitle.textContent = u.subtitle + d.name + ".";
+        if (mastersGrid) {
+          mastersGrid.innerHTML = mods.map(([title, desc, weight]) => `
+            <article class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${title}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${desc}</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary shrink-0">${weight}</span>
+            </article>
+          `).join("");
+        }
+      }
+
+      function render() {
+        const d = deptData[currentDept] || deptData.civil;
+        if (deptBadge) deptBadge.textContent = d.name;
+        if (deptHeading) deptHeading.textContent = d.name + " Syllabus & Mock Allocation";
+        if (launchCta) launchCta.textContent = "Open " + d.name + " Mock Test";
+
+        const activeBank = licensePassed ? Math.round(d.bank * 0.78) : d.bank;
+        if (totalQsEl) totalQsEl.textContent = activeBank.toLocaleString() + " Qs";
+        if (deptMeta) {
+          deptMeta.textContent = "10 Chapters · 50 Mock Qs · " + activeBank.toLocaleString() + " Bank" + (licensePassed ? " (Non-License)" : "");
+        }
+
+        if (licenseSection) licenseSection.hidden = licensePassed;
+        if (passedBanner) passedBanner.hidden = !licensePassed;
+        if (licenseYesBtn) {
+          licenseYesBtn.setAttribute("aria-pressed", String(licensePassed));
+          licenseYesBtn.className = licensePassed ? licBtnActive : licBtnIdle;
+        }
+        if (licenseNoBtn) {
+          licenseNoBtn.setAttribute("aria-pressed", String(!licensePassed));
+          licenseNoBtn.className = !licensePassed ? licBtnActive : licBtnIdle;
+        }
+
+        if (licenseMeta) licenseMeta.textContent = d.licenseMeta || "100 Marks · Core Modules";
+        if (licenseSubtitle) licenseSubtitle.textContent = d.licenseSubtitle || (d.licenseCore || "NEC License registration examination syllabus for " + d.name + ".");
+        if (licenseGrid) {
+          const licMods = d.licenseModules || [
+            ["1. Engineering Ethics & NEC Act", "Professional conduct, NEC regulations, contracts & safety", "20 Marks"],
+            ["2. Engineering Drawing & Economics", "Project appraisal, cash flow, orthographic projections", "20 Marks"],
+            ["3. Core Departmental Modules", d.licenseCore || (d.name + " core engineering principles & practice"), "60 Marks"]
+          ];
+          licenseGrid.innerHTML = licMods.map(([title, desc, badge]) => `
+            <article class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${title}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${desc}</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary shrink-0">${badge}</span>
+            </article>
+          `).join("");
+        }
+
+        if (chaptersGrid) {
+          chaptersGrid.innerHTML = d.chapters.map(([title, desc, weight, bank]) => `
+            <article class="p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${title}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${desc}</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary shrink-0">${weight} · ${bank}</span>
+            </article>
+          `).join("");
+        }
+
+        renderMasters();
+      }
+
+      if (deptSelect) {
+        deptSelect.addEventListener("change", () => {
+          currentDept = deptSelect.value;
+          render();
+        });
+      }
+      if (licenseYesBtn) {
+        licenseYesBtn.addEventListener("click", () => {
+          licensePassed = true;
+          render();
+        });
+      }
+      if (licenseNoBtn) {
+        licenseNoBtn.addEventListener("click", () => {
+          licensePassed = false;
+          render();
+        });
+      }
+      uniTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          currentUni = tab.getAttribute("data-uni") || "tu";
+          uniTabs.forEach((t) => {
+            const active = t === tab;
+            t.className = active ? uniTabActive : uniTabIdle;
+            t.setAttribute("aria-selected", String(active));
+          });
+          renderMasters();
+        });
+      });
+      render();
+
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        var root = document.documentElement;
+        var icon = btn.querySelector('.theme-toggle-icon');
+        var logos = document.querySelectorAll('img[src*="rankup-mark-"]');
+        function syncThemeUI() {
+          var isDark = root.classList.contains('dark');
+          if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+          btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+          btn.setAttribute('aria-pressed', String(!isDark));
+          logos.forEach(function (img) {
+            img.src = isDark ? 'https://lh3.googleusercontent.com/aida/ALJJyrDtAGaDrfl36eWUP0ulcEBRQozwm96Zayhs62NztMvp1O8XOM2ejQ_oI72Vxpv276vEqzAejdKVdbRHuxs4D-FVZWIvjiZDNWfM51g9r6qhOpwZIr5woGtcfqtbaPMnpooCqTuWnH3_-VLig3tty252-NE8YCH80LoyaxIx1bNC2EOSk3oUL7yaKMfFoJQm5MnZ8rA7O-RPCpArl7n9V4Ql7E0GFHNgSiCYX4Cb1LnevV2v4funbqik1w' : 'https://lh3.googleusercontent.com/aida/ALJJyrA7tTMTtJDQYVEFjusFy6wXuMXzqsbpyHEGDRI7oIdkATWmKy79KJZ_epXKEE2tjF3U6jKGTVlBdO45vBZndhUPMIlFj30qtF9rhmIAomKYL4o0npEWMY7L4w6IHONzLDlcWHJER92dNDdmaxGSk-HCOQTSH_o3NTrNJCyTIX3aB-NpeWBRWDCmLag_q3AWF2E1Vd2VIW5gnSjLvBwLR1QytbgcdJXdmPjL6JQAkRq1NvNvgdYweQbAGd0N';
+          });
+        }
+        btn.addEventListener('click', function () {
+          var isDark = root.classList.contains('dark');
+          root.classList.toggle('dark', !isDark);
+          root.classList.toggle('light', isDark);
+          syncThemeUI();
+        });
+        syncThemeUI();
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById('profile-menu-btn');
+      var menu = document.getElementById('profile-dropdown-menu');
+      if (!btn || !menu) return;
+      function closeMenu() {
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      function openMenu() {
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+      }
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (menu.hidden) openMenu();
+        else closeMenu();
+      });
+      document.addEventListener('click', function (e) {
+        if (!menu.hidden && !e.target.closest('[data-profile-menu-root]')) {
+          closeMenu();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !menu.hidden) {
+          closeMenu();
+          btn.focus();
+        }
+      });
+      menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
+        item.addEventListener('click', function () {
+          closeMenu();
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      document.querySelectorAll('[data-syllabus-toggle]').forEach(function (toggle) {
+        var targetId = toggle.getAttribute('data-syllabus-toggle');
+        var body = targetId ? document.getElementById(targetId) : null;
+        if (!body) return;
+        toggle.addEventListener('click', function () {
+          var isExpanded = toggle.getAttribute('aria-expanded') !== 'false';
+          var nextExpanded = !isExpanded;
+          toggle.setAttribute('aria-expanded', String(nextExpanded));
+          body.hidden = !nextExpanded;
+          var chevron = toggle.querySelector('[data-syllabus-chevron]');
+          if (chevron) {
+            chevron.classList.toggle('rotate-180', nextExpanded);
+          }
+        });
+      });
+    })();
+  </script>
+
+</body></html>

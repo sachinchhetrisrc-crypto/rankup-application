@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Import Staging Queue — RankUp Admin (Mobile · Dark)</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Rail Backdrop -->
+    <div id="rail-backdrop" hidden class="fixed inset-0 z-30 bg-dark-surface-container-lowest/60 "></div>
+
+    <!-- Fixed Left Navigation Rail -->
+    <aside id="admin-nav-rail" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[884px] -translate-x-full transition-transform duration-surface-enter bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Lockup -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Admin Console</span>
+            </div>
+          </div>
+          <button id="rail-close-btn" type="button" aria-label="Close navigation" class=" inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../index.html#/admin-overview" data-rankup-route="admin-overview" data-nav-item="overview" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/import-staging-queue" data-rankup-route="import-staging-queue" data-nav-item="import-staging" aria-current="page" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Import Staging</span>
+            </span>
+            <span id="rail-staging-badge" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-warning/20 dark:bg-dark-surface-container-high text-on-warning dark:text-dark-tertiary">42</span>
+          </a>
+
+          <a href="../index.html#/writers-packs" data-rankup-route="writers-packs" data-nav-item="writers" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Writers &amp; Packs</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/syllabus-blueprints" data-rankup-route="syllabus-blueprints" data-nav-item="blueprints" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Syllabus Blueprints</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/reported-mcqs-errata" data-rankup-route="reported-mcqs-errata" data-nav-item="reported" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reported MCQs</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error">19</span>
+          </a>
+
+          <a href="../index.html#/users-subscriptions" data-rankup-route="users-subscriptions" data-nav-item="users" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Users &amp; Billing</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/audit-logs" data-rankup-route="audit-logs" data-nav-item="audit" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit Logs</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Offline Sync Status Footer in Rail -->
+      <div class="p-gutter-lg border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline Bundle</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary">v4.2.8</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prepare. Practice. Rank Up.</span>
+      </div>
+    </aside>
+
+    <!-- Compact Top Bar -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="rail-open-btn" type="button" aria-label="Open navigation" class=" inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Import Staging Queue</h1>
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">PROD · OCR + LATEX</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <label class="sr-only" for="top-exam-filter">Filter by exam</label>
+        <select id="top-exam-filter" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md px-gutter-md py-gutter-xs focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <option value="all" selected>All Exams</option>
+          <option value="nec">NEC Civil License</option>
+          <option value="psc">Lok Sewa (PSC)</option>
+          <option value="msc">Master&#39;s Entrance</option>
+        </select>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest transition-colors shrink-0">
+          <span class="theme-toggle-icon material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+        </button>
+
+        <!-- Admin Profile -->
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="hidden md:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-tight">Aarav Adhikari</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Lead Reviewer</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg max-w-[1600px] w-full mx-auto">
+
+      <!-- Upload Dropzone & Active Batch Progress -->
+      <section aria-label="Pack upload and batch parsing progress" class="grid grid-cols-1 grid-cols-1 gap-gutter-md items-stretch">
+        <!-- Upload Dropzone -->
+        <div id="pack-dropzone" class="col-span-1 rounded-md bg-light-surface dark:bg-dark-surface border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md transition-colors">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Drop MCQ pack to parse</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Supports .docx, .pdf (OCR + diagram crop), and .csv up to 50 MB</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <input id="pack-file-input" type="file" accept=".docx,.pdf,.csv" class="sr-only">
+            <button id="browse-pack-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md inline-flex items-center gap-gutter-xs hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
+              <span>Browse Pack</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Batch Progress Card -->
+        <div class="col-span-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs min-w-0">
+              <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">description</span>
+              <span id="batch-filename" data-design-text-token="label-lg" class="font-mono text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">NEC_Civil_2081_Batch_04.docx</span>
+            </div>
+            <span id="batch-count-label" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">42/100 parsed</span>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Batch parsing progress">
+            <div id="batch-progress-bar" class="h-full rounded-full bg-light-secondary dark:bg-dark-secondary" style="width: 42%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Extracting LaTeX &amp; checking duplicates</span>
+            <span id="batch-pct-label" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary">42% · ~18s left</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Tabs & Queue Strip -->
+      <section aria-label="Staging queue filters and items" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <!-- Filter Tabs -->
+          <div role="tablist" aria-label="Staging status filters" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" role="tab" aria-selected="true" data-filter-tab="all" class="staging-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors">
+              <span>All</span>
+              <span id="tab-count-all" class="font-mono text-label-sm tabular-nums opacity-90">42</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-tab="needs-review" class="staging-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors">
+              <span>Needs Review</span>
+              <span id="tab-count-review" class="font-mono text-label-sm tabular-nums">14</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-tab="duplicate-warning" class="staging-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors">
+              <span>Duplicate Warning</span>
+              <span id="tab-count-dup" class="font-mono text-label-sm tabular-nums">5</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-tab="ready" class="staging-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors">
+              <span>Ready to Publish</span>
+              <span id="tab-count-ready" class="font-mono text-label-sm tabular-nums">23</span>
+            </button>
+          </div>
+
+          <span id="queue-showing-label" data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Showing 4 staged items</span>
+        </div>
+
+        <!-- Compact Queue Item Selector -->
+        <div id="queue-strip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-sm items-stretch">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Split View: Raw Extracted Text (Left) + Structured MCQ Fields (Right) -->
+      <section aria-label="Raw extraction and structured MCQ editor" class="grid grid-cols-1 grid-cols-1 gap-gutter-lg items-stretch">
+
+        <!-- Left Pane: Raw Extracted Text + Diagram Crop -->
+        <article class="col-span-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">article</span>
+              <div class="flex flex-col min-w-0">
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Raw Extracted Text</h2>
+                <span id="raw-provenance" data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Page 14 · Block #3 · OCR 98.4%</span>
+              </div>
+            </div>
+            <button id="copy-raw-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-sm inline-flex items-center gap-gutter-xs hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              <span>Copy Raw</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+            <pre id="raw-text-block" data-design-text-token="body-sm" class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-lowest border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-mono text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-pre-wrap leading-relaxed overflow-x-auto"></pre>
+
+            <!-- Extracted Diagram / LaTeX Crop Preview -->
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-body-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">crop</span>
+                  <span>Extracted Diagram Crop</span>
+                </span>
+                <span id="crop-meta" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">fig_14_beam_udl.png · 480×210</span>
+              </div>
+              <div class="rounded-md bg-light-surface dark:bg-dark-surface-container-lowest border border-light-outline-variant/40 dark:border-dark-outline-variant/40 p-gutter-md flex items-center justify-center">
+                <svg viewBox="0 0 360 110" class="w-full max-w-[340px] h-auto text-light-primary dark:text-dark-primary" aria-label="Simply supported beam with uniformly distributed load diagram">
+                  <!-- UDL Arrows -->
+                  <line x1="50" y1="22" x2="310" y2="22" stroke="currentColor" stroke-width="1.5"></line>
+                  <line x1="65" y1="22" x2="65" y2="48" stroke="currentColor" stroke-width="1.5"></line>
+                  <line x1="115" y1="22" x2="115" y2="48" stroke="currentColor" stroke-width="1.5"></line>
+                  <line x1="165" y1="22" x2="165" y2="48" stroke="currentColor" stroke-width="1.5"></line>
+                  <line x1="215" y1="22" x2="215" y2="48" stroke="currentColor" stroke-width="1.5"></line>
+                  <line x1="265" y1="22" x2="265" y2="48" stroke="currentColor" stroke-width="1.5"></line>
+                  <line x1="300" y1="22" x2="300" y2="48" stroke="currentColor" stroke-width="1.5"></line>
+                  <text x="180" y="14" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="11">w (kN/m)</text>
+                  <!-- Beam -->
+                  <rect x="45" y="50" width="270" height="8" rx="2" fill="currentColor"></rect>
+                  <!-- Supports -->
+                  <polygon points="50,58 40,76 60,76" fill="none" stroke="#0D9488" stroke-width="2"></polygon>
+                  <circle cx="310" cy="67" r="8" fill="none" stroke="#0D9488" stroke-width="2"></circle>
+                  <!-- Span L -->
+                  <line x1="50" y1="92" x2="310" y2="92" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                  <text x="180" y="105" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="11">Span L</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Pane: Structured MCQ Fields -->
+        <article class="col-span-1 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">edit_note</span>
+              <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Structured MCQ Fields</h2>
+              <span id="editor-item-id" data-design-text-token="label-md" class="font-mono text-label-md tabular-nums px-gutter-sm py-0.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">IMP-4082</span>
+            </div>
+            <span id="editor-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning/20 dark:bg-dark-surface-container-high text-on-warning dark:text-dark-tertiary">Needs Review</span>
+          </div>
+
+          <!-- Duplicate Warning Banner (shown when item has duplicate warning) -->
+          <div id="duplicate-banner" hidden class="mx-gutter-lg mt-gutter-md p-gutter-md rounded-md bg-light-error-container/60 dark:bg-dark-error-container/20 border border-light-error/40 dark:border-dark-error/40 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-light-error dark:text-dark-error shrink-0" aria-hidden="true">warning</span>
+              <span id="duplicate-banner-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-error-container dark:text-dark-error">94% semantic match with published Q-1184 (Soil Mechanics). Verify before publishing.</span>
+            </div>
+          </div>
+
+          <!-- Form Fields -->
+          <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md">
+            <!-- Chapter & Writer -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="field-chapter" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Chapter</label>
+                <input id="field-chapter" type="text" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="field-writer" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Writer / Source Pack</label>
+                <input id="field-writer" type="text" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              </div>
+            </div>
+
+            <!-- Question Stem -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-stem" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Question Stem</label>
+              <textarea id="field-stem" rows="2" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md p-gutter-md focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></textarea>
+            </div>
+
+            <!-- Options A-D & Correct Answer -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Options A–D &amp; Correct Answer</span>
+                <span id="correct-answer-badge" data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Correct: Option B</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-answer-opt="A" class="ans-btn w-8 h-9 rounded-md font-mono text-label-md tabular-nums shrink-0 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">A</button>
+                  <input id="field-opt-a" type="text" aria-label="Option A" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-answer-opt="B" class="ans-btn w-8 h-9 rounded-md font-mono text-label-md tabular-nums shrink-0 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-secondary dark:border-dark-secondary">B</button>
+                  <input id="field-opt-b" type="text" aria-label="Option B" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-answer-opt="C" class="ans-btn w-8 h-9 rounded-md font-mono text-label-md tabular-nums shrink-0 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">C</button>
+                  <input id="field-opt-c" type="text" aria-label="Option C" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" data-answer-opt="D" class="ans-btn w-8 h-9 rounded-md font-mono text-label-md tabular-nums shrink-0 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">D</button>
+                  <input id="field-opt-d" type="text" aria-label="Option D" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                </div>
+              </div>
+            </div>
+
+            <!-- Explanation & LaTeX / Diagram Crop -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md">
+              <div class="sm:col-span-7 flex flex-col gap-gutter-xs">
+                <label for="field-explanation" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Explanation</label>
+                <textarea id="field-explanation" rows="2" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm p-gutter-md focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"></textarea>
+              </div>
+              <div class="sm:col-span-5 flex flex-col gap-gutter-xs">
+                <label for="field-latex" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">LaTeX / Diagram Crop</label>
+                <input id="field-latex" type="text" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-mono text-body-sm px-gutter-md py-gutter-sm focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Diagram attached: fig_14_beam_udl.png</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="px-gutter-lg py-gutter-md border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+            <span id="action-feedback" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ready for verification against NEC syllabus blueprint.</span>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <button id="flag-duplicate-btn" type="button" class="px-gutter-md py-gutter-sm rounded-md border border-light-error/60 dark:border-dark-error/60 text-light-error dark:text-dark-error hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/20 font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+                <span>Flag Duplicate</span>
+              </button>
+              <button id="approve-publish-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md inline-flex items-center gap-gutter-xs hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span>Approve &amp; Publish</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script data-stitch-original-script="15b922e5a4798c3c===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
+(function (_document$getElementB, _document$getElementB2, _document$getElementB3, _document$getElementB4, _document$getElementB5, _document$getElementB6, _document$getElementB7) {
+  var stagedItems = [{
+    id: 'IMP-4082',
+    status: 'needs-review',
+    exam: 'nec',
+    chapter: 'Structural Analysis — Determinate Beams',
+    writer: 'Er. Ramesh Koirala · NEC Pack #04',
+    provenance: 'Page 14 · Block #3 · OCR 98.4%',
+    cropMeta: 'fig_14_beam_udl.png · 480×210',
+    raw: 'Q14. A simply supported beam of span L carries a uniformly distributed load w per unit length over its entire span. What is the maximum bending moment at mid-span?\n(a) wL^2 / 4\n(b) wL^2 / 8  [Ans]\n(c) wL^2 / 12\n(d) wL / 2\nExp: For S.S. beam with UDL, M_max occurs at L/2 = wL^2 / 8. [Fig 14]',
+    stem: 'A simply supported beam of span L carries a uniformly distributed load w per unit length over its entire span. What is the maximum bending moment at mid-span?',
+    optA: 'wL² / 4',
+    optB: 'wL² / 8',
+    optC: 'wL² / 12',
+    optD: 'wL / 2',
+    answer: 'B',
+    explanation: 'For a simply supported beam under UDL, shear force is zero at mid-span (L/2), yielding M_max = wL² / 8.',
+    latex: 'M_{max} = \\frac{wL^2}{8}',
+    dupNote: ''
+  }, {
+    id: 'IMP-4083',
+    status: 'duplicate-warning',
+    exam: 'psc',
+    chapter: 'Soil Mechanics — Index Properties',
+    writer: 'Er. Sita Gurung · PSC Set #11',
+    provenance: 'Page 15 · Block #1 · OCR 96.1%',
+    cropMeta: 'fig_15_phase_diag.png · 420×190',
+    raw: 'Q15. The ratio of volume of voids to total volume of a given soil mass is defined as:\n(a) Void ratio (e)\n(b) Porosity (n)  [Ans]\n(c) Degree of saturation (S)\n(d) Water content (w)\nNote: n = V_v / V, ranges 0 < n < 1.',
+    stem: 'The ratio of volume of voids to the total volume of a given soil mass is defined as:',
+    optA: 'Void ratio (e)',
+    optB: 'Porosity (n)',
+    optC: 'Degree of saturation (S)',
+    optD: 'Water content (w)',
+    answer: 'B',
+    explanation: 'Porosity n = Vv / V (expressed as a percentage), whereas void ratio e = Vv / Vs.',
+    latex: 'n = \\frac{V_v}{V} = \\frac{e}{1 + e}',
+    dupNote: '94% semantic match with published Q-1184 (Soil Mechanics). Verify before publishing.'
+  }, {
+    id: 'IMP-4084',
+    status: 'ready',
+    exam: 'nec',
+    chapter: 'Fluid Mechanics — Pipe Flow',
+    writer: 'Er. Ramesh Koirala · NEC Pack #04',
+    provenance: 'Page 16 · Block #2 · OCR 99.2%',
+    cropMeta: 'fig_16_reynolds.png · 400×180',
+    raw: 'Q16. In laminar flow through a circular pipe, the ratio of maximum velocity to average velocity is:\n(a) 1.5\n(b) 2.0  [Ans]\n(c) 1.33\n(d) 2.5\nExp: Parabolic profile u_max = 2 * V_avg.',
+    stem: 'In laminar flow through a circular pipe, the ratio of maximum velocity to average velocity is:',
+    optA: '1.5',
+    optB: '2.0',
+    optC: '1.33',
+    optD: '2.5',
+    answer: 'B',
+    explanation: 'For Hagen-Poiseuille laminar flow in a circular pipe, the velocity profile is parabolic with u_max = 2.0 × V_avg.',
+    latex: '\\frac{u_{max}}{V_{avg}} = 2.0',
+    dupNote: ''
+  }, {
+    id: 'IMP-4085',
+    status: 'needs-review',
+    exam: 'msc',
+    chapter: 'Highway Engineering — Geometric Design',
+    writer: 'Er. Bikram Thapa · M.Sc. Pack #02',
+    provenance: 'Page 17 · Block #4 · OCR 95.8%',
+    cropMeta: 'fig_17_superelevation.png · 460×200',
+    raw: 'Q17. As per NRS 2070, maximum superelevation in plain and rolling terrain is:\n(a) 5%\n(b) 7%  [Ans]\n(c) 10%\n(d) 12%\nRef: Nepal Road Standard 2070, Clause 5.4.',
+    stem: 'As per Nepal Road Standard (NRS 2070), the maximum superelevation allowed in plain and rolling terrain is:',
+    optA: '5%',
+    optB: '7%',
+    optC: '10%',
+    optD: '12%',
+    answer: 'B',
+    explanation: 'NRS 2070 specifies 7% maximum superelevation for plain/rolling terrain and 10% for mountainous/steep terrain.',
+    latex: 'e + f = \\frac{V^2}{127R},\\; e_{max} = 0.07',
+    dupNote: ''
+  }];
+  var activeTab = 'all';
+  var activeId = 'IMP-4082';
+  var examFilter = 'all';
+  var queueStrip = document.getElementById('queue-strip');
+  var rawBlock = document.getElementById('raw-text-block');
+  var rawProvenance = document.getElementById('raw-provenance');
+  var cropMeta = document.getElementById('crop-meta');
+  var editorId = document.getElementById('editor-item-id');
+  var editorStatusPill = document.getElementById('editor-status-pill');
+  var dupBanner = document.getElementById('duplicate-banner');
+  var dupBannerText = document.getElementById('duplicate-banner-text');
+  var fieldChapter = document.getElementById('field-chapter');
+  var fieldWriter = document.getElementById('field-writer');
+  var fieldStem = document.getElementById('field-stem');
+  var fieldOptA = document.getElementById('field-opt-a');
+  var fieldOptB = document.getElementById('field-opt-b');
+  var fieldOptC = document.getElementById('field-opt-c');
+  var fieldOptD = document.getElementById('field-opt-d');
+  var fieldExp = document.getElementById('field-explanation');
+  var fieldLatex = document.getElementById('field-latex');
+  var ansBadge = document.getElementById('correct-answer-badge');
+  var actionFeedback = document.getElementById('action-feedback');
+  var queueShowingLabel = document.getElementById('queue-showing-label');
+  function statusMeta(status) {
+    if (status === 'ready') {
+      return {
+        label: 'Ready to Publish',
+        cls: 'bg-success text-on-success'
+      };
+    }
+    if (status === 'duplicate-warning') {
+      return {
+        label: 'Duplicate Warning',
+        cls: 'bg-light-error-container dark:bg-dark-error-container/30 text-light-on-error-container dark:text-dark-error'
+      };
+    }
+    return {
+      label: 'Needs Review',
+      cls: 'bg-warning/20 dark:bg-dark-surface-container-high text-on-warning dark:text-dark-tertiary'
+    };
+  }
+  function getFiltered() {
+    return stagedItems.filter(function (item) {
+      var tabOk = activeTab === 'all' || item.status === activeTab;
+      var examOk = examFilter === 'all' || item.exam === examFilter;
+      return tabOk && examOk;
+    });
+  }
+  function renderQueueStrip() {
+    var items = getFiltered();
+    if (queueShowingLabel) {
+      queueShowingLabel.textContent = 'Showing ' + items.length + ' staged item' + (items.length === 1 ? '' : 's');
+    }
+    if (!queueStrip) return;
+    queueStrip.innerHTML = items.map(function (item) {
+      var isSel = item.id === activeId;
+      var sm = statusMeta(item.status);
+      return "\n            <button type=\"button\" data-queue-id=\"" + item.id + "\" class=\"queue-card h-full text-left p-gutter-md rounded-md border transition-colors flex flex-col justify-between gap-gutter-xs " + (isSel ? 'bg-light-primary/10 dark:bg-dark-primary/15 border-light-primary dark:border-dark-primary' : 'bg-light-surface dark:bg-dark-surface border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high') + "\">\n              <div class=\"flex items-center justify-between gap-gutter-xs w-full\">\n                <span class=\"font-mono text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface\">" + item.id + "</span>\n                <span class=\"font-label text-label-sm px-gutter-sm py-0.5 rounded-full " + sm.cls + "\">" + sm.label + "</span>\n              </div>\n              <span class=\"font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1\">" + item.chapter + "</span>\n            </button>\n          ";
+    }).join('');
+    queueStrip.querySelectorAll('.queue-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        activeId = card.getAttribute('data-queue-id');
+        renderQueueStrip();
+        renderSplitEditor();
+      });
+    });
+  }
+  function syncAnswerButtons(ans) {
+    if (ansBadge) ansBadge.textContent = 'Correct: Option ' + ans;
+    document.querySelectorAll('.ans-btn').forEach(function (btn) {
+      var isSel = btn.getAttribute('data-answer-opt') === ans;
+      btn.className = isSel ? 'ans-btn w-8 h-9 rounded-md font-mono text-label-md tabular-nums shrink-0 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-secondary dark:border-dark-secondary' : 'ans-btn w-8 h-9 rounded-md font-mono text-label-md tabular-nums shrink-0 border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant';
+    });
+  }
+  function renderSplitEditor() {
+    var item = stagedItems.find(function (x) {
+      return x.id === activeId;
+    }) || stagedItems[0];
+    if (!item) return;
+    if (rawBlock) rawBlock.textContent = item.raw;
+    if (rawProvenance) rawProvenance.textContent = item.provenance;
+    if (cropMeta) cropMeta.textContent = item.cropMeta;
+    if (editorId) editorId.textContent = item.id;
+    if (editorStatusPill) {
+      var sm = statusMeta(item.status);
+      editorStatusPill.textContent = sm.label;
+      editorStatusPill.className = 'font-label text-label-sm px-gutter-sm py-0.5 rounded-full ' + sm.cls;
+    }
+    if (dupBanner) {
+      dupBanner.hidden = item.status !== 'duplicate-warning';
+      if (dupBannerText && item.dupNote) dupBannerText.textContent = item.dupNote;
+    }
+    if (fieldChapter) fieldChapter.value = item.chapter;
+    if (fieldWriter) fieldWriter.value = item.writer;
+    if (fieldStem) fieldStem.value = item.stem;
+    if (fieldOptA) fieldOptA.value = item.optA;
+    if (fieldOptB) fieldOptB.value = item.optB;
+    if (fieldOptC) fieldOptC.value = item.optC;
+    if (fieldOptD) fieldOptD.value = item.optD;
+    if (fieldExp) fieldExp.value = item.explanation;
+    if (fieldLatex) fieldLatex.value = item.latex;
+    syncAnswerButtons(item.answer);
+  }
+  document.querySelectorAll('.ans-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = stagedItems.find(function (x) {
+        return x.id === activeId;
+      });
+      if (!item) return;
+      item.answer = btn.getAttribute('data-answer-opt');
+      syncAnswerButtons(item.answer);
+    });
+  });
+  document.querySelectorAll('.staging-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      activeTab = tab.getAttribute('data-filter-tab');
+      document.querySelectorAll('.staging-tab').forEach(function (t) {
+        var isSel = t === tab;
+        t.setAttribute('aria-selected', String(isSel));
+        t.className = isSel ? 'staging-tab px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors' : 'staging-tab px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/50 dark:border-dark-outline-variant/50 font-label text-label-md inline-flex items-center gap-gutter-xs transition-colors';
+      });
+      var visible = getFiltered();
+      if (visible.length && !visible.some(function (x) {
+        return x.id === activeId;
+      })) activeId = visible[0].id;
+      renderQueueStrip();
+      renderSplitEditor();
+    });
+  });
+  (_document$getElementB = document.getElementById('top-exam-filter')) == null || _document$getElementB.addEventListener('change', function (e) {
+    examFilter = e.target.value;
+    var visible = getFiltered();
+    if (visible.length && !visible.some(function (x) {
+      return x.id === activeId;
+    })) activeId = visible[0].id;
+    renderQueueStrip();
+    renderSplitEditor();
+  });
+  (_document$getElementB2 = document.getElementById('approve-publish-btn')) == null || _document$getElementB2.addEventListener('click', function () {
+    var item = stagedItems.find(function (x) {
+      return x.id === activeId;
+    });
+    if (!item) return;
+    item.status = 'ready';
+    if (actionFeedback) actionFeedback.textContent = item.id + ' approved and queued for offline bundle publish.';
+    renderQueueStrip();
+    renderSplitEditor();
+  });
+  (_document$getElementB3 = document.getElementById('flag-duplicate-btn')) == null || _document$getElementB3.addEventListener('click', function () {
+    var item = stagedItems.find(function (x) {
+      return x.id === activeId;
+    });
+    if (!item) return;
+    item.status = 'duplicate-warning';
+    item.dupNote = 'Manually flagged as potential duplicate by Lead Reviewer.';
+    if (actionFeedback) actionFeedback.textContent = item.id + ' flagged as duplicate for key audit.';
+    renderQueueStrip();
+    renderSplitEditor();
+  });
+  (_document$getElementB4 = document.getElementById('copy-raw-btn')) == null || _document$getElementB4.addEventListener('click', function () {
+    if (rawBlock && navigator.clipboard) {
+      navigator.clipboard.writeText(rawBlock.textContent).catch(function () {});
+    }
+    if (actionFeedback) actionFeedback.textContent = 'Copied raw extracted block to clipboard.';
+  });
+  var fileInput = document.getElementById('pack-file-input');
+  (_document$getElementB5 = document.getElementById('browse-pack-btn')) == null || _document$getElementB5.addEventListener('click', function () {
+    return fileInput == null ? void 0 : fileInput.click();
+  });
+  fileInput == null || fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files[0]) {
+      var fname = document.getElementById('batch-filename');
+      if (fname) fname.textContent = fileInput.files[0].name;
+      if (actionFeedback) actionFeedback.textContent = 'Queued ' + fileInput.files[0].name + ' for OCR + LaTeX extraction.';
+    }
+  });
+  var rail = document.getElementById('admin-nav-rail');
+  var railBackdrop = document.getElementById('rail-backdrop');
+  (_document$getElementB6 = document.getElementById('rail-open-btn')) == null || _document$getElementB6.addEventListener('click', function () {
+    rail == null || rail.classList.remove('-translate-x-full');
+    if (railBackdrop) railBackdrop.hidden = false;
+  });
+  function closeRail() {
+    rail == null || rail.classList.add('-translate-x-full');
+    if (railBackdrop) railBackdrop.hidden = true;
+  }
+  (_document$getElementB7 = document.getElementById('rail-close-btn')) == null || _document$getElementB7.addEventListener('click', closeRail);
+  railBackdrop == null || railBackdrop.addEventListener('click', closeRail);
+  var themeBtn = document.getElementById('theme-toggle-btn');
+  if (themeBtn) {
+    var syncThemeUI = function syncThemeUI() {
+      var isDark = root.classList.contains('dark');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeBtn.setAttribute('aria-pressed', String(!isDark));
+      logos.forEach(function (img) {
+        img.src = isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png';
+      });
+    };
+    var root = document.documentElement;
+    var icon = themeBtn.querySelector('.theme-toggle-icon');
+    var logos = document.querySelectorAll('img[src*="rankup-mark-"]');
+    themeBtn.addEventListener('click', function () {
+      var isDark = root.classList.contains('dark');
+      root.classList.toggle('dark', !isDark);
+      root.classList.toggle('light', isDark);
+      syncThemeUI();
+    });
+    syncThemeUI();
+  }
+  renderQueueStrip();
+  renderSplitEditor();
+})();
+</script>
+
+
+</body></html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Users &amp; Billing — RankUp Admin (Web · Dark)</title>
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-[1024px] w-full flex flex-col lg:pl-64" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Rail Backdrop -->
+    <div id="rail-backdrop" hidden class="fixed inset-0 z-30 bg-dark-surface-container-lowest/60 lg:hidden"></div>
+
+    <!-- Fixed Left Navigation Rail -->
+    <aside id="admin-nav-rail" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter bg-light-surface dark:bg-dark-surface border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Lockup -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Admin Console</span>
+            </div>
+          </div>
+          <button id="rail-close-btn" type="button" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="../index.html#/admin-overview" data-rankup-route="admin-overview" data-nav-item="overview" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/import-staging-queue" data-rankup-route="import-staging-queue" data-nav-item="import-staging" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Import Staging</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-warning/20 dark:bg-dark-surface-container-high text-on-warning dark:text-dark-tertiary">42</span>
+          </a>
+
+          <a href="../index.html#/writers-packs" data-rankup-route="writers-packs" data-nav-item="writers" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">inventory_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Writers &amp; Packs</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/syllabus-blueprints" data-rankup-route="syllabus-blueprints" data-nav-item="blueprints" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">account_tree</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Syllabus Blueprints</span>
+            </span>
+          </a>
+
+          <a href="../index.html#/reported-mcqs-errata" data-rankup-route="reported-mcqs-errata" data-nav-item="reported" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reported MCQs</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error">19</span>
+          </a>
+
+          <a href="../index.html#/users-subscriptions" data-rankup-route="users-subscriptions" data-nav-item="users" aria-current="page" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">group</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg leading-tight">Users &amp; Billing</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums shrink-0 px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">4,820</span>
+          </a>
+
+          <a href="../index.html#/payment-qr-proofs" data-rankup-route="payment-qr-proofs" data-nav-item="payment-qr" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg leading-tight">Payment QR &amp; Proofs</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums shrink-0 px-gutter-sm py-0.5 rounded-full bg-warning/20 text-on-warning dark:text-dark-tertiary">3</span>
+          </a>
+
+          <a href="../index.html#/audit-logs" data-rankup-route="audit-logs" data-nav-item="audit" class="admin-nav-link flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">history</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit Logs</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Offline Sync Status Footer in Rail -->
+      <div class="p-gutter-lg border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Blueprint</span>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary">v2.3</span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prepare. Practice. Rank Up.</span>
+      </div>
+    </aside>
+
+    <!-- Compact Top Bar -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="rail-open-btn" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Users &amp; Billing</h1>
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">BILLING &amp; ACCESS</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <label class="sr-only" for="top-exam-filter">Select exam scope</label>
+        <select id="top-exam-filter" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md px-gutter-md py-gutter-xs focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <option value="all" selected>All Exams (NEC &amp; PSC)</option>
+          <option value="nec">NEC Civil License (50 Marks)</option>
+          <option value="psc">Lok Sewa PSC Sub-Engineer</option>
+        </select>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-highest transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+          <span class="theme-toggle-icon material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+        </button>
+
+        <!-- Admin Profile -->
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-8 h-8 rounded-full object-cover shrink-0">
+          <div class="hidden md:flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface leading-tight">Aarav Adhikari</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">Lead Reviewer</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1600px] w-full mx-auto">
+
+      <!-- Toast Banner -->
+      <div id="action-toast" hidden role="status" aria-live="polite" class="self-end inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-md bg-success text-on-success font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+        <span id="action-toast-text" data-design-text-token="label-sm">Entitlement updated in immutable audit log.</span>
+      </div>
+
+      <!-- Users & Subscriptions KPI Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Registered Users</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">+124 this week</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">4,820</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC &amp; PSC candidates</span>
+          </div>
+        </article>
+
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Paid Entitlements</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-success text-on-success">40.2% Paid</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span id="kpi-paid-count" data-design-text-token="headline-lg" class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">1,940</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pro Annual &amp; Mock Pass</span>
+          </div>
+        </article>
+
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline Pack Sync Rate</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-warning/20 text-on-warning dark:text-dark-tertiary">312 Stale 7d+</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-mono text-headline-lg tabular-nums text-light-on-surface dark:text-dark-on-surface">94.8%</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pack v2.3 · 1,240 Qs</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Merchant QR & Payment Proofs Quick Banner -->
+      <section aria-label="Payment QR and proof verification" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-primary/40 dark:border-dark-primary/40 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 rounded-md bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_2</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">
+              eSewa, Khalti &amp; Fonepay QR Setup · 3 Payment Proofs Pending
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Upload merchant QR codes for checkout and verify user-submitted screenshots or PDF receipts.
+            </span>
+          </div>
+        </div>
+        <a href="../index.html#/payment-qr-proofs" data-rankup-route="payment-qr-proofs" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+          <span>Manage QRs &amp; Proofs</span>
+        </a>
+      </section>
+
+      <!-- User Search & Filters -->
+      <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="relative flex-1 min-w-[260px]">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person_search</span>
+          <label class="sr-only" for="user-search-input">Search by email or User ID</label>
+          <input id="user-search-input" type="search" placeholder="Search by email or User ID (e.g., USR-90421)..." class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-sm pl-10 pr-gutter-md py-gutter-xs focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <label class="sr-only" for="plan-status-filter">Filter by plan status</label>
+          <select id="plan-status-filter" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm px-gutter-md py-gutter-xs focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <option value="all" selected>All Plan Statuses</option>
+            <option value="Pro Annual">Pro Annual</option>
+            <option value="Mock Pass">Mock Pass</option>
+            <option value="Free Tier">Free Tier</option>
+            <option value="Revoked">Revoked</option>
+          </select>
+
+          <label class="sr-only" for="sync-state-filter">Filter by offline-sync state</label>
+          <select id="sync-state-filter" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm px-gutter-md py-gutter-xs focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <option value="all" selected>All Sync States</option>
+            <option value="Synced">Synced (v2.3)</option>
+            <option value="Pending Delta">Pending Delta</option>
+            <option value="Stale">Offline 7d+</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Users & Subscriptions Table -->
+      <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">User &amp; ID</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Plan Status</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Offline-Sync State</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Last Active</th>
+                <th class="px-gutter-lg py-gutter-md font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Access Control</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody" class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+              <!-- User 1 -->
+              <tr class="user-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 transition-colors" data-user-id="USR-90421" data-email="rohan.sharma@rankup.edu.np" data-plan="Pro Annual" data-sync="Synced">
+                <td class="px-gutter-lg py-gutter-md align-middle">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Rohan Sharma</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">USR-90421 · rohan.sharma@rankup.edu.np</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span class="user-plan-badge font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-success text-on-success">Pro Annual</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary">Synced · Pack v2.3 (1,240 Qs)</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">18m ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle text-right whitespace-nowrap">
+                  <button type="button" class="toggle-access-btn px-gutter-md py-gutter-xs rounded-md bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error font-label text-label-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-action="revoke">Revoke Access</button>
+                </td>
+              </tr>
+
+              <!-- User 2 -->
+              <tr class="user-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 transition-colors" data-user-id="USR-88310" data-email="sita.gurung@necprep.org" data-plan="Mock Pass" data-sync="Pending Delta">
+                <td class="px-gutter-lg py-gutter-md align-middle">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Sita Gurung</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">USR-88310 · sita.gurung@necprep.org</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span class="user-plan-badge font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Mock Pass</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-on-warning dark:text-dark-tertiary">Pending Delta · 142 Qs queued</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">2h ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle text-right whitespace-nowrap">
+                  <button type="button" class="toggle-access-btn px-gutter-md py-gutter-xs rounded-md bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error font-label text-label-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-action="revoke">Revoke Access</button>
+                </td>
+              </tr>
+
+              <!-- User 3 -->
+              <tr class="user-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 transition-colors" data-user-id="USR-77105" data-email="bikash.thapa@ioe.edu.np" data-plan="Free Tier" data-sync="Stale">
+                <td class="px-gutter-lg py-gutter-md align-middle">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Bikash Thapa</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">USR-77105 · bikash.thapa@ioe.edu.np</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span class="user-plan-badge font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">Free Tier</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-error dark:text-dark-error">Offline 9d · Needs Sync</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">9d ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle text-right whitespace-nowrap">
+                  <button type="button" class="toggle-access-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-action="grant">Grant Pro</button>
+                </td>
+              </tr>
+
+              <!-- User 4 -->
+              <tr class="user-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-low/60 transition-colors" data-user-id="USR-64902" data-email="anita.karki@pscprep.np" data-plan="Revoked" data-sync="Stale">
+                <td class="px-gutter-lg py-gutter-md align-middle">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Anita Karki</span>
+                    <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">USR-64902 · anita.karki@pscprep.np</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span class="user-plan-badge font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error">Revoked</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">Token Revoked · Offline Locked</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle whitespace-nowrap">
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">14d ago</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md align-middle text-right whitespace-nowrap">
+                  <button type="button" class="toggle-access-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary" data-action="grant">Grant Pro</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Recent Billing & Invoices -->
+      <section aria-label="Recent Billing and Invoices" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">receipt_long</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Recent Billing &amp; Invoices</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-mono text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant">ESEWA · KHALTI · CARD</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Invoice ID</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Candidate</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Plan &amp; Gateway</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Amount</th>
+                <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+              <tr>
+                <td class="px-gutter-lg py-gutter-sm font-mono text-body-sm tabular-nums text-light-primary dark:text-dark-primary whitespace-nowrap">INV-2026-8412</td>
+                <td class="px-gutter-lg py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Rohan Sharma · USR-90421</td>
+                <td class="px-gutter-lg py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Pro Annual · eSewa</td>
+                <td class="px-gutter-lg py-gutter-sm font-mono text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">NPR 1,499</td>
+                <td class="px-gutter-lg py-gutter-sm whitespace-nowrap"><span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-success text-on-success">Settled</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-sm font-mono text-body-sm tabular-nums text-light-primary dark:text-dark-primary whitespace-nowrap">INV-2026-8409</td>
+                <td class="px-gutter-lg py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Sita Gurung · USR-88310</td>
+                <td class="px-gutter-lg py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Mock Pass (90d) · Khalti</td>
+                <td class="px-gutter-lg py-gutter-sm font-mono text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">NPR 599</td>
+                <td class="px-gutter-lg py-gutter-sm whitespace-nowrap"><span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-success text-on-success">Settled</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-sm font-mono text-body-sm tabular-nums text-light-primary dark:text-dark-primary whitespace-nowrap">INV-2026-8394</td>
+                <td class="px-gutter-lg py-gutter-sm font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Anita Karki · USR-64902</td>
+                <td class="px-gutter-lg py-gutter-sm font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">Pro Annual · Visa Card</td>
+                <td class="px-gutter-lg py-gutter-sm font-mono text-body-sm tabular-nums text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">NPR 1,499</td>
+                <td class="px-gutter-lg py-gutter-sm whitespace-nowrap"><span class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error">Chargeback</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  var htmlEl = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle-btn');
+  var themeIcon = themeBtn ? themeBtn.querySelector('.theme-toggle-icon') : null;
+  function applyTheme(isDark) {
+    htmlEl.classList.toggle('dark', isDark);
+    htmlEl.classList.toggle('light', !isDark);
+    if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(!isDark));
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      return applyTheme(!htmlEl.classList.contains('dark'));
+    });
+  }
+  var rail = document.getElementById('admin-nav-rail');
+  var backdrop = document.getElementById('rail-backdrop');
+  var openBtn = document.getElementById('rail-open-btn');
+  var closeBtn = document.getElementById('rail-close-btn');
+  function setRail(open) {
+    if (!rail || !backdrop) return;
+    rail.classList.toggle('-translate-x-full', !open);
+    backdrop.hidden = !open;
+  }
+  if (openBtn) openBtn.addEventListener('click', function () {
+    return setRail(true);
+  });
+  if (closeBtn) closeBtn.addEventListener('click', function () {
+    return setRail(false);
+  });
+  if (backdrop) backdrop.addEventListener('click', function () {
+    return setRail(false);
+  });
+  var toastEl = document.getElementById('action-toast');
+  var toastText = document.getElementById('action-toast-text');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastText.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.hidden = true;
+    }, 3200);
+  }
+  var userSearch = document.getElementById('user-search-input');
+  var planFilter = document.getElementById('plan-status-filter');
+  var syncFilter = document.getElementById('sync-state-filter');
+  var userRows = document.querySelectorAll('.user-row');
+  function filterUsers() {
+    var q = userSearch.value.trim().toLowerCase();
+    var plan = planFilter.value;
+    var sync = syncFilter.value;
+    userRows.forEach(function (row) {
+      var matchQ = !q || row.dataset.email.toLowerCase().includes(q) || row.dataset.userId.toLowerCase().includes(q) || row.textContent.toLowerCase().includes(q);
+      var matchPlan = plan === 'all' || row.dataset.plan === plan;
+      var matchSync = sync === 'all' || row.dataset.sync === sync;
+      row.hidden = !(matchQ && matchPlan && matchSync);
+    });
+  }
+  userSearch.addEventListener('input', filterUsers);
+  planFilter.addEventListener('change', filterUsers);
+  syncFilter.addEventListener('change', filterUsers);
+  document.querySelectorAll('.toggle-access-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var row = btn.closest('.user-row');
+      var uid = row.dataset.userId;
+      var badge = row.querySelector('.user-plan-badge');
+      var isGrant = btn.dataset.action === 'grant';
+      if (isGrant) {
+        row.dataset.plan = 'Pro Annual';
+        badge.textContent = 'Pro Annual';
+        badge.className = 'user-plan-badge font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-success text-on-success';
+        btn.dataset.action = 'revoke';
+        btn.textContent = 'Revoke Access';
+        btn.className = 'toggle-access-btn px-gutter-md py-gutter-xs rounded-md bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error font-label text-label-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+      } else {
+        row.dataset.plan = 'Revoked';
+        badge.textContent = 'Revoked';
+        badge.className = 'user-plan-badge font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container/25 text-light-on-error-container dark:text-dark-error';
+        btn.dataset.action = 'grant';
+        btn.textContent = 'Grant Pro';
+        btn.className = 'toggle-access-btn px-gutter-md py-gutter-xs rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary';
+      }
+      var actionCode = isGrant ? 'GRANT_PRO_ACCESS' : 'REVOKE_ACCESS';
+      showToast(actionCode + " applied for " + uid + ". Logged to Audit Logs.");
+    });
+  });
+})();
+</script>
+
+
+</body></html>
