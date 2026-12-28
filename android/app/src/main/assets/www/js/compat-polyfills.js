@@ -116,6 +116,32 @@
       return this.substring(l - search.length, l) === search;
     };
   }
+  if (!String.prototype.padStart) {
+    String.prototype.padStart = function (targetLength, padString) {
+      var str = String(this);
+      targetLength = targetLength >> 0;
+      padString = String(padString !== undefined ? padString : ' ');
+      if (str.length >= targetLength || padString.length === 0) return str;
+      targetLength = targetLength - str.length;
+      while (padString.length < targetLength) {
+        padString += padString;
+      }
+      return padString.slice(0, targetLength) + str;
+    };
+  }
+  if (!String.prototype.padEnd) {
+    String.prototype.padEnd = function (targetLength, padString) {
+      var str = String(this);
+      targetLength = targetLength >> 0;
+      padString = String(padString !== undefined ? padString : ' ');
+      if (str.length >= targetLength || padString.length === 0) return str;
+      targetLength = targetLength - str.length;
+      while (padString.length < targetLength) {
+        padString += padString;
+      }
+      return str + padString.slice(0, targetLength);
+    };
+  }
   if (typeof w.URLSearchParams === 'undefined') {
     var SimpleParams = function SimpleParams(init) {
       this._data = {};

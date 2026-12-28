@@ -251,36 +251,61 @@
   // ---------------------------------------------------------------------------
   // 4. Interactive Timed Exam Runner + Flag Modal
   // ---------------------------------------------------------------------------
+  function formatClock(sec) {
+    var s = Math.max(0, sec | 0);
+    var mm = String(Math.floor(s / 60));
+    var ss = String(s % 60);
+    return (mm.length < 2 ? '0' : '') + mm + ':' + (ss.length < 2 ? '0' : '') + ss;
+  }
+
   function wireExamRunner() {
     var q = parseQuery();
     if (!ensureSetupNotice()) return;
     var trackSlug = q.track || 'nec-license';
     var mode = q.mode || 'mock';
+    var totalTarget = mode === 'daily' ? 10 : 50;
 
-    w.RankUpAPI.rpc('sample_weighted_mock', { p_track_slug: trackSlug, p_total_questions: 50 }).then(function (data) {
+    var loaderP;
+    if (mode === 'past_paper' && q.paper_id) {
+      loaderP = w.RankUpAPI.select('past_papers', { select: '*', id: 'eq.' + q.paper_id, limit: 1 }).then(function (papers) {
+        var paper = papers && papers[0];
+        if (!paper || !paper.mcq_ids || !paper.mcq_ids.length) {
+          return { track_name: (paper && paper.title) || 'Past Paper', duration_minutes: (paper && paper.duration_minutes) || 30, negative_marking_ratio: 0.2, past_paper_id: q.paper_id, questions: [] };
+        }
+        return w.RankUpAPI.select('mcqs', { select: 'id,chapter_id,question_text,option_a,option_b,option_c,option_d,diagram_path,difficulty', id: 'in.(' + paper.mcq_ids.join(',') + ')' }).then(function (qs) {
+          return { track_id: paper.track_id, track_name: paper.title, duration_minutes: paper.duration_minutes || 30, negative_marking_ratio: 0.2, past_paper_id: paper.id, questions: qs || [] };
+        });
+      });
+    } else {
+      loaderP = w.RankUpAPI.rpc('sample_weighted_mock', { p_track_slug: trackSlug, p_total_questions: totalTarget });
+    }
+
+    loaderP.then(function (data) {
       var qs = (data && data.questions) || [];
       if (!qs.length) {
-        injectLiveCard('rk-live-exam', 'Live Exam Session', 'No published MCQs found yet for <strong>' + escapeHtml(trackSlug) + '</strong>. Add questions via Admin → Bulk Upload or Upload Questions.');
+        injectLiveCard('rk-live-exam', 'Live Exam Session', 'No published MCQs found yet for <strong>' + escapeHtml(data && data.track_name ? data.track_name : trackSlug) + '</strong>. Add questions via Admin → Bulk Upload or Upload Questions.');
         return;
       }
-      var state = { idx: 0, answers: {}, startedAt: Date.now(), secondsLeft: (data.duration_minutes || 30) * 60 };
+      var state = { idx: 0, answers: {}, startedAt: Date.now(), secondsLeft: (data.duration_minutes || 30) * 60, submitted: false };
       var card = injectLiveCard('rk-live-exam', (data.track_name || 'Live Mock') + ' — Timed Runner', '<div id="rk-exam-mount"></div>');
       var mount = card.querySelector('#rk-exam-mount');
       var timer = setInterval(function () {
+        if (state.submitted || !d.body.contains(mount)) {
+          clearInterval(timer);
+          return;
+        }
         state.secondsLeft = Math.max(0, state.secondsLeft - 1);
         var tEl = d.getElementById('rk-exam-timer');
-        if (tEl) {
-          var mm = String(Math.floor(state.secondsLeft / 60));
-          var ss = String(state.secondsLeft % 60);
-          tEl.textContent = (mm.length < 2 ? '0' : '') + mm + ':' + (ss.length < 2 ? '0' : '') + ss;
-        }
+        if (tEl) tEl.textContent = formatClock(state.secondsLeft);
         if (state.secondsLeft === 0) {
-          clearInterval(timer);
           submitExam();
         }
       }, 1000);
+      w.addEventListener('beforeunload', function () { clearInterval(timer); });
 
       function submitExam() {
+        if (state.submitted) return;
+        state.submitted = true;
         clearInterval(timer);
         var payloadAnswers = qs.map(function (item) {
           return { mcq_id: item.id, selected_option: state.answers[item.id] !== undefined ? state.answers[item.id] : null };
@@ -291,8 +316,8 @@
           p_title: data.track_name || 'Live Mock',
           p_track_id: data.track_id || null,
           p_blueprint_id: data.blueprint_id || null,
-          p_daily_challenge_id: null,
-          p_past_paper_id: null,
+          p_daily_challenge_id: q.daily_id || null,
+          p_past_paper_id: data.past_paper_id || q.paper_id || null,
           p_negative_ratio: data.negative_marking_ratio || 0,
           p_duration_seconds: elapsed,
           p_answers: payloadAnswers,
@@ -306,6 +331,7 @@
             w.RankUpBridge.navigate('review', 'attempt_id=' + encodeURIComponent(res.attempt_id));
           });
         }).catch(function (err) {
+          state.submitted = false;
           showToast(err.message, true);
         });
       }
@@ -316,7 +342,7 @@
         var html =
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-family:JetBrains Mono,monospace;">' +
             '<span>Q ' + (state.idx + 1) + ' / ' + qs.length + '</span>' +
-            '<span id="rk-exam-timer">' + Math.floor(state.secondsLeft / 60) + ':00</span>' +
+            '<span id="rk-exam-timer">' + formatClock(state.secondsLeft) + '</span>' +
           '</div>' +
           '<div style="font-size:15px;font-weight:600;margin-bottom:10px;">' + escapeHtml(cur.question_text) + '</div>' +
           '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">';
@@ -347,7 +373,11 @@
         d.getElementById('rk-prev').addEventListener('click', function () { if (state.idx > 0) { state.idx--; renderQ(); } });
         d.getElementById('rk-next').addEventListener('click', function () { if (state.idx < qs.length - 1) { state.idx++; renderQ(); } });
         d.getElementById('rk-flag').addEventListener('click', function () {
-          w.RankUpAPI.insert('reported_mcqs', { mcq_id: cur.id, reason: 'Incorrect key / typo', source_screen: 'exam-runner', status: 'open' })
+          var sess = w.RankUpAPI.getSession();
+          var reporterId = (sess && sess.user && sess.user.id) || null;
+          var payload = { mcq_id: cur.id, reason: 'Incorrect key / typo', source_screen: 'exam-runner', status: 'open' };
+          if (reporterId) payload.reporter_id = reporterId;
+          w.RankUpAPI.insert('reported_mcqs', payload)
             .then(function () { showToast('Question flagged for admin review.'); })
             .catch(function (err) { showToast(err.message, true); });
         });
@@ -393,7 +423,7 @@
   // ---------------------------------------------------------------------------
   function wireStudyRooms() {
     if (!ensureSetupNotice()) return;
-    w.RankUpAPI.select('study_rooms', { select: '*', is_active: 'eq.true', order: 'created_at.desc', limit: 15 }).then(function (rooms) {
+    function renderRooms(rooms) {
       var html = rooms && rooms.length
         ? rooms.map(function (r) {
             return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(71,85,105,0.3);">' +
@@ -402,11 +432,21 @@
           }).join('')
         : 'No active study rooms right now.';
       injectLiveCard('rk-live-rooms', 'Live Study Rooms (Supabase Realtime)', html);
-      var ch = w.RankUpAPI.subscribeRealtime('realtime:public:study_rooms', function (msg) {
-        if (msg && msg.event === 'postgres_changes') {
-          showToast('Study rooms updated live!');
-        }
-      });
+    }
+    function loadRooms() {
+      return w.RankUpAPI.select('study_rooms', { select: '*', is_active: 'eq.true', order: 'created_at.desc', limit: 15 }).then(renderRooms);
+    }
+    loadRooms().then(function () {
+      var ch = w.RankUpAPI.subscribeRealtime(
+        'realtime:public:study_rooms',
+        function (msg) {
+          if (msg && msg.event === 'postgres_changes') {
+            loadRooms().catch(function () {});
+            showToast('Study rooms updated live!');
+          }
+        },
+        { event: '*', schema: 'public', table: 'study_rooms' }
+      );
       w.addEventListener('beforeunload', function () { ch.close(); });
     }).catch(function (err) { showBanner(err.message, 'error'); });
   }
@@ -430,18 +470,19 @@
       var file = d.getElementById('rk-pack-file').files[0];
       var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) + '-' + Date.now();
       var sess = w.RankUpAPI.getSession();
-      if (!sess || !sess.user) {
+      if (!sess || !sess.user || !sess.user.id) {
         showToast('Please sign in first to submit a question pack.', true);
         return;
       }
+      var safeName = file ? w.RankUpAPI.sanitizeFilename(file.name) : '';
       var uploadP = file && file.type.indexOf('image/') === 0
-        ? w.RankUpAPI.uploadFile('mcq-diagrams', sess.user.id + '/' + slug + '-' + file.name, file)
+        ? w.RankUpAPI.uploadFile('mcq-diagrams', sess.user.id + '/' + slug + '-' + safeName, file)
         : Promise.resolve(null);
       uploadP.then(function () {
         return w.RankUpAPI.insert('packs', {
           slug: slug,
           title: title,
-          source_filename: file ? file.name : null,
+          source_filename: safeName || null,
           status: 'pending_review',
           submitted_by: sess.user.id,
         });

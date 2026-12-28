@@ -261,7 +261,10 @@ create policy "storage_mcq_diagrams_read" on storage.objects
 create policy "storage_mcq_diagrams_insert" on storage.objects
   for insert with check (
     bucket_id = 'mcq-diagrams'
-    and public.has_any_role(array['super_admin','lead_reviewer','writer']::public.user_role[])
+    and (
+      public.has_any_role(array['super_admin','lead_reviewer','writer']::public.user_role[])
+      or (auth.uid() is not null and (storage.foldername(name))[1] = auth.uid()::text)
+    )
   );
 create policy "storage_mcq_diagrams_delete" on storage.objects
   for delete using (

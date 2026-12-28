@@ -125,19 +125,28 @@ create trigger on_auth_user_created
 create or replace function public.prevent_role_self_escalation()
 returns trigger
 language plpgsql
+security definer
+set search_path = public
 as $$
 declare
   caller_role public.user_role;
+  is_privileged boolean;
 begin
+  is_privileged := current_user in ('postgres', 'supabase_admin')
+    or coalesce(auth.role(), '') = 'service_role';
+  if is_privileged then
+    return new;
+  end if;
+
+  select role into caller_role from public.profiles where id = auth.uid();
+
   if new.role is distinct from old.role then
-    select role into caller_role from public.profiles where id = auth.uid();
-    if caller_role is distinct from 'super_admin' and auth.role() <> 'service_role' then
+    if coalesce(caller_role::text, '') <> 'super_admin' then
       raise exception 'Only super_admin can change user roles.';
     end if;
   end if;
   if new.nec_verified is distinct from old.nec_verified then
-    select role into caller_role from public.profiles where id = auth.uid();
-    if caller_role not in ('super_admin', 'lead_reviewer') and auth.role() <> 'service_role' then
+    if coalesce(caller_role::text, '') not in ('super_admin', 'lead_reviewer') then
       raise exception 'Only admins can modify nec_verified status.';
     end if;
   end if;
@@ -258,8 +267,9 @@ end;
 $$;
 
 drop trigger if exists trg_chapters_weight_sum on public.chapters;
-create trigger trg_chapters_weight_sum
+create constraint trigger trg_chapters_weight_sum
   after insert or update or delete on public.chapters
+  deferrable initially deferred
   for each row execute function public.sync_blueprint_weight_sum();
 
 create or replace function public.enforce_blueprint_publish_100()
@@ -471,7 +481,7 @@ create trigger trg_bookmarks_updated_at
 create table if not exists public.reported_mcqs (
   id uuid primary key default gen_random_uuid(),
   mcq_id uuid not null references public.mcqs(id) on delete cascade,
-  reporter_id uuid references public.profiles(id) on delete set null,
+  reporter_id uuid default auth.uid() references public.profiles(id) on delete set null,
   reason text not null,
   details text not null default '',
   source_screen text not null default 'exam-runner',
@@ -689,11 +699,12 @@ create or replace function public.audit_logs_compute_hash()
 returns trigger
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   last_hash text;
   payload text;
+  real_role public.user_role;
 begin
   -- Serialize chain appends to avoid forks under concurrent writes
   perform pg_advisory_xact_lock(hashtext('rankup_audit_logs_chain'));
@@ -705,8 +716,12 @@ begin
 
   new.prev_hash := coalesce(last_hash, repeat('0', 64));
   new.created_at := coalesce(new.created_at, now());
-  if new.actor_id is null then
+  if auth.uid() is not null then
     new.actor_id := auth.uid();
+    select role into real_role from public.profiles where id = auth.uid();
+    new.actor_role := coalesce(real_role::text, 'learner');
+  else
+    new.actor_role := coalesce(new.actor_role, 'system');
   end if;
 
   payload := concat_ws('|',

@@ -275,9 +275,38 @@
     }
   }
 
+  function captureOAuthHash() {
+    try {
+      var h = w.location.hash || '';
+      if (h.indexOf('access_token=') === -1) return false;
+      var q = h.replace(/^#\/?/, '');
+      var params = new w.URLSearchParams(q);
+      var accessToken = params.get('access_token');
+      if (!accessToken) return false;
+      var sess = {
+        access_token: accessToken,
+        refresh_token: params.get('refresh_token') || '',
+        expires_in: Number(params.get('expires_in') || 3600),
+        expires_at: Math.floor(Date.now() / 1000) + Number(params.get('expires_in') || 3600),
+        token_type: params.get('token_type') || 'bearer',
+      };
+      save('rankup-supabase-session', JSON.stringify(sess));
+      if (w.history && w.history.replaceState) {
+        w.history.replaceState(null, '', w.location.pathname + w.location.search + '#/home');
+      } else {
+        w.location.hash = '#/home';
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function parseHash() {
     var h = w.location.hash || '';
-    if (!h || h === '#' || h === '#/') return { route: MANIFEST.defaultRoute || 'home', query: '' };
+    if (!h || h === '#' || h === '#/' || h.indexOf('access_token=') !== -1) {
+      return { route: MANIFEST.defaultRoute || 'home', query: '' };
+    }
     var body = h.replace(/^#\/?/, '');
     var qIdx = body.indexOf('?');
     if (qIdx >= 0) {
@@ -321,6 +350,10 @@
   });
 
   w.addEventListener('hashchange', function () {
+    if (captureOAuthHash()) {
+      loadRoute(MANIFEST.defaultRoute || 'home', '', false);
+      return;
+    }
     var parsed = parseHash();
     var r = resolveRouteId(parsed.route);
     if (r !== CURRENT_ROUTE || parsed.query !== CURRENT_QUERY) {
@@ -365,7 +398,8 @@
 
   w.__rankupOpenDirectory = openDrawer;
 
-  // Boot
+  // Boot (capture OAuth tokens before router normalizes hash)
+  captureOAuthHash();
   applyTheme(getSaved(THEME_KEY, 'dark'), false);
   updateLayoutButtons();
   updateConnectivity();

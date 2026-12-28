@@ -139,6 +139,7 @@
     }
     return h;
   }
+  var refreshInFlight = null;
   function ensureFreshSession() {
     var sess = getSession();
     if (!sess) return Promise.resolve(null);
@@ -147,20 +148,24 @@
       return Promise.resolve(sess);
     }
     if (!sess.refresh_token) return Promise.resolve(sess);
-    return xhrRequest('POST', getBaseUrl() + '/auth/v1/token?grant_type=refresh_token', {
+    if (refreshInFlight) return refreshInFlight;
+    refreshInFlight = xhrRequest('POST', getBaseUrl() + '/auth/v1/token?grant_type=refresh_token', {
       apikey: getAnonKey(),
       'Content-Type': 'application/json'
     }, {
       refresh_token: sess.refresh_token
     }).then(function (data) {
+      refreshInFlight = null;
       if (data && data.access_token) {
         setSession(data);
         return data;
       }
       return sess;
     }).catch(function () {
+      refreshInFlight = null;
       return sess;
     });
+    return refreshInFlight;
   }
   function parseOAuthHash() {
     try {
@@ -240,6 +245,7 @@
   }
   function resetPasswordForEmail(email) {
     var redirectTo = w.RANKUP_CONFIG && w.RANKUP_CONFIG.appBaseUrl || w.location.origin;
+    redirectTo = String(redirectTo).replace(/\/+$/, '');
     return xhrRequest('POST', getBaseUrl() + '/auth/v1/recover', {
       apikey: getAnonKey(),
       'Content-Type': 'application/json'
@@ -259,7 +265,9 @@
     if (!isConfigured()) {
       return Promise.reject(new Error('Supabase is not configured. Add SUPABASE_URL and SUPABASE_ANON_KEY to .env first.'));
     }
-    var redirect = encodeURIComponent(w.location.origin + w.location.pathname.replace(/\/screens\/.*$/, '/') + 'index.html#/home');
+    var cfgBase = w.RANKUP_CONFIG && w.RANKUP_CONFIG.appBaseUrl;
+    var baseOrigin = cfgBase && /^https?:\/\//i.test(cfgBase) ? String(cfgBase).replace(/\/+$/, '') : w.location.origin + w.location.pathname.replace(/\/screens\/.*$/, '');
+    var redirect = encodeURIComponent(baseOrigin + '/index.html');
     var url = getBaseUrl() + '/auth/v1/authorize?provider=google&redirect_to=' + redirect;
     (w.top || w).location.href = url;
     return Promise.resolve(true);
@@ -353,16 +361,29 @@
         is_pro: false
       };
       ent.configured = true;
+      if (ent.authenticated && ent.user_id && (!sess.user || !sess.user.id)) {
+        sess.user = {
+          id: ent.user_id,
+          email: ent.email || ''
+        };
+        writeJson(SESSION_KEY, sess);
+      }
       writeJson(ENTITLEMENT_KEY, ent);
       notifyParentAuth();
       return ent;
     });
   }
+  function encodeStoragePath(objectPath) {
+    return String(objectPath || '').split('/').map(encodeURIComponent).join('/');
+  }
+  function sanitizeFilename(name) {
+    return String(name || 'file').replace(/[^a-zA-Z0-9._-]+/g, '_').slice(0, 80);
+  }
   function uploadFile(bucket, objectPath, file) {
     return ensureFreshSession().then(function () {
       var sess = getSession();
       var token = sess && sess.access_token ? sess.access_token : getAnonKey();
-      var url = getBaseUrl() + '/storage/v1/object/' + encodeURIComponent(bucket) + '/' + objectPath.split('/').map(encodeURIComponent).join('/');
+      var url = getBaseUrl() + '/storage/v1/object/' + encodeURIComponent(bucket) + '/' + encodeStoragePath(objectPath);
       return xhrRequest('POST', url, {
         apikey: getAnonKey(),
         Authorization: 'Bearer ' + token,
@@ -377,11 +398,11 @@
     });
   }
   function getPublicUrl(bucket, objectPath) {
-    return getBaseUrl() + '/storage/v1/object/public/' + encodeURIComponent(bucket) + '/' + objectPath;
+    return getBaseUrl() + '/storage/v1/object/public/' + encodeURIComponent(bucket) + '/' + encodeStoragePath(objectPath);
   }
   function createSignedUrl(bucket, objectPath, expiresInSec) {
     return ensureFreshSession().then(function () {
-      return xhrRequest('POST', getBaseUrl() + '/storage/v1/object/sign/' + encodeURIComponent(bucket) + '/' + objectPath, authHeaders(), {
+      return xhrRequest('POST', getBaseUrl() + '/storage/v1/object/sign/' + encodeURIComponent(bucket) + '/' + encodeStoragePath(objectPath), authHeaders(), {
         expiresIn: expiresInSec || 3600
       }).then(function (res) {
         if (res && res.signedURL) {
@@ -391,9 +412,10 @@
       });
     });
   }
-  function subscribeRealtime(topic, onEvent) {
+  function subscribeRealtime(topic, onEvent, pgChange) {
     if (!isConfigured() || typeof w.WebSocket === 'undefined') {
       return {
+        sendBroadcast: function sendBroadcast() {},
         close: function close() {}
       };
     }
@@ -403,18 +425,28 @@
     var heartbeat = null;
     var closed = false;
     ws.onopen = function () {
+      var joinCfg = {
+        broadcast: {
+          self: false
+        },
+        presence: {
+          key: ''
+        }
+      };
+      if (pgChange && pgChange.table) {
+        joinCfg.postgres_changes = [{
+          event: pgChange.event || '*',
+          schema: pgChange.schema || 'public',
+          table: pgChange.table
+        }];
+      }
+      var sess = getSession();
       var joinPayload = {
         topic: topic,
         event: 'phx_join',
         payload: {
-          config: {
-            broadcast: {
-              self: false
-            },
-            presence: {
-              key: ''
-            }
-          }
+          config: joinCfg,
+          access_token: sess && sess.access_token || getAnonKey()
         },
         ref: String(ref++)
       };
@@ -468,7 +500,7 @@
     var ent = readJson(ENTITLEMENT_KEY) || {};
     var sess = getSession();
     return insert('audit_logs', {
-      actor_id: sess && sess.user ? sess.user.id : null,
+      actor_id: sess && sess.user && sess.user.id || ent.user_id || null,
       actor_role: ent.role || 'learner',
       action: action,
       entity_type: entityType,
@@ -486,6 +518,7 @@
     setSession: setSession,
     getEntitlement: getEntitlement,
     isAdminRole: isAdminRole,
+    sanitizeFilename: sanitizeFilename,
     signInWithPassword: signInWithPassword,
     signUp: signUp,
     sendOtp: sendOtp,

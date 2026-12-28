@@ -153,6 +153,36 @@
     };
   }
 
+  // String.prototype.padStart (Chrome 57+) — required by exam_runner timer on Android 6.0/7.0
+  if (!String.prototype.padStart) {
+    String.prototype.padStart = function (targetLength, padString) {
+      var str = String(this);
+      targetLength = targetLength >> 0;
+      padString = String(padString !== undefined ? padString : ' ');
+      if (str.length >= targetLength || padString.length === 0) return str;
+      targetLength = targetLength - str.length;
+      while (padString.length < targetLength) {
+        padString += padString;
+      }
+      return padString.slice(0, targetLength) + str;
+    };
+  }
+
+  // String.prototype.padEnd (Chrome 57+)
+  if (!String.prototype.padEnd) {
+    String.prototype.padEnd = function (targetLength, padString) {
+      var str = String(this);
+      targetLength = targetLength >> 0;
+      padString = String(padString !== undefined ? padString : ' ');
+      if (str.length >= targetLength || padString.length === 0) return str;
+      targetLength = targetLength - str.length;
+      while (padString.length < targetLength) {
+        padString += padString;
+      }
+      return str + padString.slice(0, targetLength);
+    };
+  }
+
   // Minimal URLSearchParams polyfill (Chrome 49+)
   if (typeof w.URLSearchParams === 'undefined') {
     var SimpleParams = function (init) {

@@ -139,7 +139,7 @@ begin
     for ch in
       select * from public.chapters where blueprint_id = bp.id order by display_order asc
     loop
-      need := greatest(1, round((p_total_questions * ch.weight_pct) / 100.0)::integer);
+      need := case when ch.weight_pct > 0 then greatest(1, round((p_total_questions * ch.weight_pct) / 100.0)::integer) else 0 end;
       if array_length(picked, 1) is not null and array_length(picked, 1) + need > p_total_questions then
         need := p_total_questions - array_length(picked, 1);
       end if;
@@ -296,7 +296,7 @@ begin
     coalesce(p_negative_ratio, 0), raw_s, total_q, pct, greatest(0, coalesce(p_duration_seconds, 0)), graded, now()
   ) returning id into att_id;
 
-  -- Update streak & XP when completing a daily challenge
+  -- Update streak & XP when completing a daily challenge (award daily +10 XP once per day)
   if p_mode = 'daily' then
     update public.profiles
       set streak_days = case
@@ -312,8 +312,11 @@ begin
               else 1
             end
           ),
-          last_daily_completed_on = today_d,
-          xp_points = xp_points + 10
+          xp_points = case
+            when last_daily_completed_on = today_d then xp_points
+            else xp_points + 10
+          end,
+          last_daily_completed_on = today_d
       where id = uid;
   else
     update public.profiles set xp_points = xp_points + greatest(1, correct_q) where id = uid;
@@ -338,7 +341,7 @@ returns jsonb
 language plpgsql
 stable
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   row_rec record;
@@ -376,6 +379,51 @@ begin
   end loop;
 
   return jsonb_build_object('valid', true, 'checked', checked, 'head_hash', expected_prev);
+end;
+$$;
+
+-- 6. Atomic blueprint update & publish RPC (validates exact 100.00% sum)
+create or replace function public.publish_syllabus_blueprint(
+  p_blueprint_id uuid,
+  p_weights jsonb
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  elem jsonb;
+  wsum numeric(6,2);
+begin
+  if not public.has_any_role(array['super_admin','lead_reviewer']::public.user_role[]) then
+    raise exception 'Admin privileges required to publish blueprints.';
+  end if;
+
+  for elem in select * from jsonb_array_elements(coalesce(p_weights, '[]'::jsonb))
+  loop
+    update public.chapters
+      set weight_pct = coalesce((elem ->> 'weight_pct')::numeric, weight_pct)
+      where blueprint_id = p_blueprint_id
+        and code = elem ->> 'code';
+  end loop;
+
+  select coalesce(sum(weight_pct), 0) into wsum
+  from public.chapters
+  where blueprint_id = p_blueprint_id;
+
+  if round(wsum, 2) <> 100.00 then
+    raise exception 'Cannot publish blueprint: weights sum to %% (must equal 100%%).', wsum;
+  end if;
+
+  update public.syllabus_blueprints
+    set is_published = true,
+        weight_sum_pct = wsum,
+        published_at = now(),
+        published_by = auth.uid()
+    where id = p_blueprint_id;
+
+  return jsonb_build_object('ok', true, 'weight_sum_pct', wsum);
 end;
 $$;
 
@@ -445,9 +493,13 @@ values
 on conflict (slug) do nothing;
 
 insert into public.announcements (kind, title, body, severity, is_active)
-values
-  ('legal_disclaimer', 'Independent Study Platform', 'RankUp is an independent exam preparation tool and is not affiliated with Lok Sewa Aayog, Nepal Engineering Council, or any government body.', 'info', true)
-on conflict do nothing;
+select 'legal_disclaimer', 'Independent Study Platform', 'RankUp is an independent exam preparation tool and is not affiliated with Lok Sewa Aayog, Nepal Engineering Council, or any government body.', 'info', true
+where not exists (
+  select 1 from public.announcements where kind = 'legal_disclaimer' and title = 'Independent Study Platform'
+);
 
 insert into public.audit_logs (actor_role, action, entity_type, entity_id, metadata)
-values ('system', 'SCHEMA_INIT', 'database', 'v5.0.0', '{"note":"Initial online-first Supabase schema seeded"}'::jsonb);
+select 'system', 'SCHEMA_INIT', 'database', 'v5.0.0', '{"note":"Initial online-first Supabase schema seeded"}'::jsonb
+where not exists (
+  select 1 from public.audit_logs where action = 'SCHEMA_INIT' and entity_id = 'v5.0.0'
+);

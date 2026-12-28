@@ -295,7 +295,7 @@
           w.RankUpAPI.logAudit('DAILY_CHALLENGE_UPSERT', 'daily_challenges', payload.code, payload);
           showToast('Daily Challenge saved live!');
           loadTablePreview('daily_challenges', 'adm-dc-list', function (r) {
-            return escapeHtml(r.challenge_date) + ' · <strong>' + escapeHtml(r.title) + '</strong>';
+            return escapeHtml(r.challenge_date) + ' · <strong>' + escapeHtml(r.title) + '</strong> (' + escapeHtml(r.code) + ') — ' + (r.is_published ? 'Published' : 'Draft');
           });
         }).catch(function (err) { showToast(err.message, true); });
       });
@@ -329,7 +329,7 @@
           w.RankUpAPI.logAudit('PROMO_UPSERT', 'promo_codes', payload.code, payload);
           showToast('Promo code ' + payload.code + ' saved.');
           loadTablePreview('promo_codes', 'adm-promos-list', function (r) {
-            return '<code>' + escapeHtml(r.code) + '</code> — ' + escapeHtml(r.discount_value);
+            return '<code>' + escapeHtml(r.code) + '</code> — ' + escapeHtml(r.discount_value) + (r.discount_type === 'percent' ? '%' : ' NPR') + ' (' + escapeHtml(r.redemptions_count) + ' used)';
           });
         }).catch(function (err) { showToast(err.message, true); });
       });
@@ -404,7 +404,7 @@
           w.RankUpAPI.logAudit('ANNOUNCEMENT_PUBLISH', 'announcements', payload.kind, { title: payload.title });
           showToast('Announcement published live!');
           loadTablePreview('announcements', 'adm-ann-list', function (r) {
-            return '[' + escapeHtml(r.kind) + '] <strong>' + escapeHtml(r.title) + '</strong>';
+            return '[' + escapeHtml(r.kind) + '] <strong>' + escapeHtml(r.title) + '</strong> — ' + escapeHtml(r.body);
           });
         }).catch(function (err) { showToast(err.message, true); });
       });
@@ -484,11 +484,11 @@
   }
 
   function enhanceSyllabusBlueprints() {
-    // Wire publish button to validate 100% weight sum & push live via Supabase
+    // Wire publish blueprint buttons to validate 100% sum & atomically commit via publish_syllabus_blueprint RPC
     var btns = d.querySelectorAll('button');
     for (var i = 0; i < btns.length; i++) {
       var txt = (btns[i].textContent || '').trim().toLowerCase();
-      if (txt.indexOf('publish') !== -1) {
+      if (txt.indexOf('publish blueprint') !== -1) {
         btns[i].addEventListener('click', function () {
           var totalEl = d.getElementById('total-weight-value');
           var rawTotal = totalEl ? parseFloat((totalEl.textContent || '0').replace(/[^0-9.]/g, '')) : 0;
@@ -500,8 +500,24 @@
             showToast('Valid 100% blueprint (Demo Preview — connect Supabase to publish live).');
             return;
           }
-          w.RankUpAPI.logAudit('BLUEPRINT_PUBLISH_CHECK', 'syllabus_blueprints', 'BP-CIVIL-V1', { weight_sum_pct: rawTotal });
-          showToast('Blueprint validated at 100% and synced live!');
+          var rows = d.querySelectorAll('#chapters-list > div');
+          var weights = [];
+          for (var j = 0; j < rows.length; j++) {
+            var codeEl = rows[j].querySelector('span.font-mono');
+            var numEl = rows[j].querySelector('.ch-num');
+            if (codeEl && numEl) {
+              weights.push({ code: codeEl.textContent.trim(), weight_pct: Number(numEl.value || 0) });
+            }
+          }
+          w.RankUpAPI.select('syllabus_blueprints', { select: 'id,code', code: 'eq.BP-CIVIL-V1', limit: 1 }).then(function (bps) {
+            if (!bps || !bps[0]) throw new Error('Blueprint BP-CIVIL-V1 not found in Supabase.');
+            return w.RankUpAPI.rpc('publish_syllabus_blueprint', { p_blueprint_id: bps[0].id, p_weights: weights });
+          }).then(function () {
+            w.RankUpAPI.logAudit('BLUEPRINT_PUBLISH', 'syllabus_blueprints', 'BP-CIVIL-V1', { weight_sum_pct: rawTotal, chapters: weights.length });
+            showToast('Blueprint published atomically at 100%!');
+          }).catch(function (err) {
+            showToast(err.message, true);
+          });
         });
       }
     }

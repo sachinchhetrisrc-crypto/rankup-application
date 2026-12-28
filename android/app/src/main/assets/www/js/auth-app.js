@@ -8,6 +8,13 @@
     if (p.indexOf('forgot_password_otp_reset') !== -1) return 'reset';
     return null;
   }
+  function byId(ids) {
+    for (var i = 0; i < ids.length; i++) {
+      var el = d.getElementById(ids[i]);
+      if (el) return el;
+    }
+    return null;
+  }
   function showStatus(form, text, isError) {
     if (!form) return;
     var box = d.getElementById('rankup-auth-status');
@@ -79,8 +86,8 @@
     }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var emailInput = form.querySelector('input[type="email"], input[name*="email" i], #input-field-icon');
-      var pwdInput = d.getElementById('web-password-input') || d.getElementById('password-input') || form.querySelector('input[type="password"]');
+      var emailInput = form.querySelector('input[type="email"], input[name*="email" i]');
+      var pwdInput = byId(['web-password-input', 'password-input']) || form.querySelector('input[type="password"]');
       var email = emailInput ? emailInput.value.trim() : '';
       var password = pwdInput ? pwdInput.value : '';
       if (!email || !password) {
@@ -117,27 +124,37 @@
       var nameVal = textInputs[0] ? textInputs[0].value.trim() : '';
       var emailInput = form.querySelector('input[type="email"]') || textInputs[1];
       var email = emailInput ? emailInput.value.trim() : '';
-      var pwdInput = d.getElementById('signup-password-input') || form.querySelector('input[type="password"]');
+      var pwdInput = byId(['signup-password-input', 'm-signup-password-input']) || form.querySelector('input[type="password"]');
+      var confirmInput = byId(['signup-confirm-password-input', 'm-signup-confirm-password-input']);
       var password = pwdInput ? pwdInput.value : '';
-      var phoneInput = d.getElementById('signup-phone-input');
-      var deptSelect = d.getElementById('signup-department-select');
-      var necInput = d.getElementById('signup-nec-number-input');
+      var confirmPassword = confirmInput ? confirmInput.value : password;
+      var phoneInput = byId(['signup-phone-input', 'm-signup-phone-input']);
+      var deptSelect = byId(['signup-department-select', 'm-signup-department-select']);
+      var necInput = byId(['signup-nec-number-input', 'm-signup-nec-number-input']);
+      var necRadio = form.querySelector('input[name="nec_registered"]:checked, input[name="m_nec_registered"]:checked');
+      var wantsNec = necRadio ? necRadio.value === 'yes' : true;
       if (!email || !password || password.length < 6) {
         showStatus(form, 'Please enter a valid email and a password of at least 6 characters.', true);
         return;
       }
+      if (confirmInput && password !== confirmPassword) {
+        showStatus(form, 'Passwords do not match. Please re-enter carefully.', true);
+        return;
+      }
+      var necNo = wantsNec && necInput ? necInput.value.trim() : '';
       showStatus(form, 'Creating your RankUp account...', false);
       w.RankUpAPI.signUp(email, password, {
         full_name: nameVal || email.split('@')[0],
         phone: phoneInput ? phoneInput.value.trim() : '',
         department: deptSelect ? deptSelect.value : 'Civil Engineering',
-        nec_license_no: necInput ? necInput.value.trim() : ''
+        nec_license_no: necNo
       }).then(function (data) {
         if (data && data.access_token) {
-          if (necInput && necInput.value.trim()) {
+          var uid = data.user && data.user.id;
+          if (necNo && uid) {
             w.RankUpAPI.insert('nec_verifications', {
-              user_id: data.user ? data.user.id : null,
-              license_number: necInput.value.trim(),
+              user_id: uid,
+              license_number: necNo,
               discipline: deptSelect ? deptSelect.value : 'Civil Engineering',
               status: 'pending'
             }, false).catch(function () {});
@@ -153,27 +170,29 @@
     });
   }
   function wireReset() {
-    var form = d.getElementById('otp-reset-form') || d.querySelector('form');
+    var form = byId(['otp-reset-form', 'm-otp-reset-form']) || d.querySelector('form');
     if (!form) return;
     showConfigHint(form);
-    var sendBtn = d.getElementById('send-otp-btn');
-    var contactInput = d.getElementById('recovery-contact-input');
-    var newPwdInput = d.getElementById('new-password-input');
-    if (sendBtn) {
-      sendBtn.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        var contact = contactInput ? contactInput.value.trim() : '';
-        if (!contact || contact.indexOf('@') === -1) {
-          showStatus(form, 'Please enter your registered email address to receive a recovery OTP.', true);
-          return;
-        }
-        w.RankUpAPI.resetPasswordForEmail(contact).then(function () {
-          showStatus(form, 'Recovery link / OTP sent to ' + contact + '. Enter the code and new password below.', false);
-        }).catch(function (err) {
-          showStatus(form, err.message || 'Could not send OTP.', true);
-        });
+    var sendBtn = byId(['send-otp-btn', 'm-send-otp-btn']);
+    var resendBtn = byId(['resend-otp-btn', 'm-resend-otp-btn']);
+    var contactInput = byId(['recovery-contact-input', 'm-recovery-contact']);
+    var newPwdInput = byId(['new-password-input', 'm-new-password']);
+    function handleSendOtp(ev) {
+      ev.preventDefault();
+      var contact = contactInput ? contactInput.value.trim() : '';
+      if (!contact || contact.indexOf('@') === -1) {
+        showStatus(form, 'Please enter your registered email address to receive a recovery OTP.', true);
+        return;
+      }
+      showStatus(form, 'Sending recovery OTP to ' + contact + '...', false);
+      w.RankUpAPI.resetPasswordForEmail(contact).then(function () {
+        showStatus(form, 'Recovery link / OTP sent to ' + contact + '. Enter the code and new password below.', false);
+      }).catch(function (err) {
+        showStatus(form, err.message || 'Could not send OTP.', true);
       });
     }
+    if (sendBtn) sendBtn.addEventListener('click', handleSendOtp);
+    if (resendBtn) resendBtn.addEventListener('click', handleSendOtp);
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var contact = contactInput ? contactInput.value.trim() : '';
@@ -183,8 +202,12 @@
         code += (otpInputs[i].value || '').trim();
       }
       var newPwd = newPwdInput ? newPwdInput.value : '';
-      if (!contact || !code || newPwd.length < 6) {
-        showStatus(form, 'Enter your email, OTP code, and a new password (min 6 characters).', true);
+      if (!contact || contact.indexOf('@') === -1) {
+        showStatus(form, 'Enter a valid registered email address.', true);
+        return;
+      }
+      if (!code || code.length < 4 || newPwd.length < 6) {
+        showStatus(form, 'Enter your OTP code and a new password (min 6 characters).', true);
         return;
       }
       showStatus(form, 'Verifying OTP & updating password...', false);

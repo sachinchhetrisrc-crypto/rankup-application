@@ -1,8 +1,8 @@
 /*
  * RankUp Web Payment Checkout Controller (WEB-ONLY — NEVER bundled into Android APK!)
  * Loads live merchant QR codes from payment_qr_configs / merchant-qrs bucket,
- * validates promo codes via validate_promo_code RPC, and uploads receipt proofs
- * into private payment-proofs/<uid>/ storage for admin verification.
+ * pre-selects ?plan_id=, validates promo codes via validate_promo_code RPC,
+ * records discounted final_npr, and uploads receipt proofs to private payment-proofs/<uid>/ storage.
  */
 (function (w, d) {
   'use strict';
@@ -13,6 +13,20 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function getQueryParam(key) {
+    var qs = w.location.search || '';
+    if (qs.charAt(0) === '?') qs = qs.slice(1);
+    if (!qs) return '';
+    var parts = qs.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      var idx = parts[i].indexOf('=');
+      if (idx > 0 && decodeURIComponent(parts[i].slice(0, idx)) === key) {
+        return decodeURIComponent(parts[i].slice(idx + 1));
+      }
+    }
+    return '';
   }
 
   function showMsg(el, text, isError) {
@@ -52,13 +66,21 @@
     var qrsEl = d.getElementById('rk-co-qrs');
     var planSel = d.getElementById('rk-co-plan');
     var appliedPromoId = null;
+    var appliedFinalNpr = null;
     var activePlans = [];
+    var requestedPlanId = getQueryParam('plan_id');
 
     if (!w.RankUpAPI || !w.RankUpAPI.isConfigured()) {
       showMsg(statusEl, 'Demo Preview — Add SUPABASE_URL and SUPABASE_ANON_KEY to .env to load live merchant QRs and accept payment proofs.', false);
       planSel.innerHTML = '<option value="">Configure Supabase to load plans</option>';
       return;
     }
+
+    planSel.addEventListener('change', function () {
+      appliedPromoId = null;
+      appliedFinalNpr = null;
+      showMsg(statusEl, 'Plan changed — re-apply any promo code to recalculate discount.', false);
+    });
 
     Promise.all([
       w.RankUpAPI.select('payment_qr_configs', { select: '*', is_active: 'eq.true' }),
@@ -75,7 +97,8 @@
           '</div>';
       }).join('');
       planSel.innerHTML = activePlans.map(function (p) {
-        return '<option value="' + escapeHtml(p.id) + '">' + escapeHtml(p.name) + ' — NPR ' + escapeHtml(p.price_npr) + '</option>';
+        var selected = requestedPlanId && p.id === requestedPlanId ? ' selected' : '';
+        return '<option value="' + escapeHtml(p.id) + '"' + selected + '>' + escapeHtml(p.name) + ' — NPR ' + escapeHtml(p.price_npr) + '</option>';
       }).join('');
       showMsg(statusEl, 'Live QR configs loaded from Supabase.', false);
     }).catch(function (err) {
@@ -92,9 +115,11 @@
       w.RankUpAPI.rpc('validate_promo_code', { p_code: code, p_plan_id: planId }).then(function (r) {
         if (r && r.valid) {
           appliedPromoId = r.promo_code_id;
+          appliedFinalNpr = Number(r.final_npr);
           showMsg(statusEl, 'Promo applied! Final amount: NPR ' + r.final_npr + ' (saved NPR ' + r.discount_npr + ').', false);
         } else {
           appliedPromoId = null;
+          appliedFinalNpr = null;
           showMsg(statusEl, (r && r.reason) || 'Invalid promo code.', true);
         }
       }).catch(function (err) { showMsg(statusEl, err.message, true); });
@@ -103,7 +128,7 @@
     d.getElementById('rk-co-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var sess = w.RankUpAPI.getSession();
-      if (!sess || !sess.user) {
+      if (!sess || !sess.user || !sess.user.id) {
         showMsg(statusEl, 'Please sign in before uploading a payment receipt.', true);
         return;
       }
@@ -116,7 +141,9 @@
         showMsg(statusEl, 'Select a plan, enter transaction reference ID, and attach receipt screenshot.', true);
         return;
       }
-      var objPath = sess.user.id + '/' + Date.now() + '-' + file.name;
+      var safeName = w.RankUpAPI.sanitizeFilename(file.name);
+      var objPath = sess.user.id + '/' + Date.now() + '-' + safeName;
+      var payableNpr = appliedFinalNpr !== null ? appliedFinalNpr : (planObj ? Number(planObj.price_npr) : 0);
       showMsg(statusEl, 'Uploading receipt securely...', false);
       w.RankUpAPI.uploadFile('payment-proofs', objPath, file).then(function () {
         return w.RankUpAPI.insert('payment_proofs', {
@@ -125,12 +152,14 @@
           promo_code_id: appliedPromoId,
           provider: provider,
           transaction_ref: ref,
-          amount_npr: planObj ? Number(planObj.price_npr) : 0,
+          amount_npr: payableNpr,
           receipt_path: objPath,
           status: 'pending',
         });
       }).then(function () {
-        showMsg(statusEl, 'Receipt uploaded! Our team will verify your payment and activate Pro shortly.', false);
+        appliedPromoId = null;
+        appliedFinalNpr = null;
+        showMsg(statusEl, 'Receipt uploaded (NPR ' + payableNpr + ')! Our team will verify your payment and activate Pro shortly.', false);
         d.getElementById('rk-co-form').reset();
       }).catch(function (err) { showMsg(statusEl, err.message, true); });
     });

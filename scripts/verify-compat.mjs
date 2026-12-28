@@ -44,7 +44,7 @@ check(!/rgb\(\s*\d+\s+\d+\s+\d+\s*\//.test(css), 'CSS contains space-separated r
 check(!/[;{]inset:\s*0[;}]/.test(css), 'CSS contains inset:0 shorthand (breaks Android 6–10)');
 check(!css.includes('--tw-bg-opacity'), 'CSS contains --tw-bg-opacity variable (breaks Android 6)');
 
-// 4. Verify Web JS bundles are ES5-safe
+// 4. Verify Web JS bundles are ES5-safe & contain critical Android 6/OAuth guards
 for (const jf of ['compat-polyfills.js', 'config.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'user-app.js', 'checkout-web.js', 'admin-app.js', 'shell.js']) {
   const full = path.join(DIST, 'js', jf);
   check(fs.existsSync(full), `Missing dist/js/${jf}`);
@@ -53,6 +53,10 @@ for (const jf of ['compat-polyfills.js', 'config.js', 'api.js', 'app-bridge.js',
     check(!/\b(?:let|const)\s+[a-zA-Z_$]|=>|\?\.|\?\?/.test(js), `dist/js/${jf} contains ES6+ syntax`);
   }
 }
+const polyJs = fs.readFileSync(path.join(DIST, 'js', 'compat-polyfills.js'), 'utf8');
+check(polyJs.includes('padStart') && polyJs.includes('padEnd'), 'compat-polyfills.js missing padStart/padEnd polyfill for Android 6.0');
+const shellJs = fs.readFileSync(path.join(DIST, 'js', 'shell.js'), 'utf8');
+check(shellJs.includes('captureOAuthHash'), 'shell.js missing captureOAuthHash()');
 
 // 5. Verify Service Worker is network-first for HTML/API
 const sw = fs.readFileSync(path.join(DIST, 'sw.js'), 'utf8');
@@ -74,6 +78,7 @@ for (const fn of screens) {
   const html = fs.readFileSync(path.join(screensDir, fn), 'utf8');
   check(!/(?:src|href)="https?:\/\//i.test(html), `${fn} references external HTTP(S) URL`);
   check(!/lh3\.googleusercontent\.com|cdn\.tailwindcss\.com|fonts\.googleapis\.com/i.test(html), `${fn} contains stale CDN/Google image URL`);
+  check(!/<img\b[^>]*\bsrc(?:\s+alt=|\s*=""|\s*>)/i.test(html), `${fn} contains empty/bare <img src> attribute`);
   if (adminPrefixes.some((p) => fn.startsWith(p))) {
     check(!/\b(?:SQLite|Delta sync|OFFLINE SYNC|Offline Pack|Offline Bundle|Pending Delta Patches|Publish Delta Bundle)\b/i.test(html), `Admin ${fn} still contains offline SQLite/pack/bundle/delta-sync widget copy`);
     check(html.includes('admin-app.js'), `Admin ${fn} missing unified admin-app.js controller`);
