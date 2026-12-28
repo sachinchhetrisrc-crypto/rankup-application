@@ -174,8 +174,8 @@ execFileSync(
 const css = fs.readFileSync(rawCssOut, 'utf8');
 fs.writeFileSync(rawCssOut, patchCssForAndroid6(css), 'utf8');
 
-console.log('4/7 Building ES5 JS runtime (compat-polyfills, config, api, app-bridge, auth-app, admin-app, shell) ...');
-for (const jsFile of ['compat-polyfills.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'admin-app.js', 'shell.js']) {
+console.log('4/7 Building ES5 JS runtime (compat-polyfills, config, api, app-bridge, auth-app, user-app, checkout-web, admin-app, shell) ...');
+for (const jsFile of ['compat-polyfills.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'user-app.js', 'checkout-web.js', 'admin-app.js', 'shell.js']) {
   const rawJs = fs.readFileSync(path.join(SRC, 'js', jsFile), 'utf8');
   const es5 = transpileToEs5(rawJs, jsFile);
   fs.writeFileSync(path.join(DIST, 'js', jsFile), es5, 'utf8');
@@ -192,6 +192,7 @@ const ADMIN_PREFIXES = [
   'syllabus_blueprints', 'users_subscriptions', 'writers_packs',
 ];
 const AUTH_PREFIXES = ['login_sign_in', 'create_account', 'forgot_password_otp_reset'];
+const CHECKOUT_PREFIXES = ['payment_checkout'];
 
 function isAdminScreenFile(fn) {
   return ADMIN_PREFIXES.some((p) => fn.startsWith(p));
@@ -199,6 +200,10 @@ function isAdminScreenFile(fn) {
 
 function isAuthScreenFile(fn) {
   return AUTH_PREFIXES.some((p) => fn.startsWith(p));
+}
+
+function isCheckoutScreenFile(fn) {
+  return CHECKOUT_PREFIXES.some((p) => fn.startsWith(p));
 }
 
 function stripAdminOfflineWidgets(html) {
@@ -303,9 +308,12 @@ for (const fn of screenFiles) {
   ];
   if (isAuthScreenFile(fn)) {
     scripts.push('  <script src="../js/auth-app.js"></script>');
-  }
-  if (isAdminScreenFile(fn)) {
+  } else if (isAdminScreenFile(fn)) {
     scripts.push('  <script src="../js/admin-app.js"></script>');
+  } else if (isCheckoutScreenFile(fn)) {
+    scripts.push('  <script src="../js/checkout-web.js"></script>');
+  } else {
+    scripts.push('  <script src="../js/user-app.js"></script>');
   }
   html = html.replace(/<\/head>/i, `${scripts.join('\n')}\n</head>`);
 
@@ -343,8 +351,8 @@ if (SYNC_ANDROID) {
 
   copyDir(path.join(DIST, 'assets'), path.join(ANDROID_WWW, 'assets'));
   copyDir(path.join(DIST, 'css'), path.join(ANDROID_WWW, 'css'));
-  // Copy ONLY non-admin JS runtime files to Android APK assets
-  for (const jf of ['compat-polyfills.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'shell.js']) {
+  // Copy ONLY non-admin, non-external-checkout JS runtime files to Android APK assets
+  for (const jf of ['compat-polyfills.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'user-app.js', 'shell.js']) {
     fs.copyFileSync(path.join(DIST, 'js', jf), path.join(ANDROID_WWW, 'js', jf));
   }
   fs.writeFileSync(path.join(ANDROID_WWW, 'js', 'config.js'), buildConfigJs('android'), 'utf8');

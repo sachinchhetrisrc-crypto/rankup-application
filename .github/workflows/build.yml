@@ -20,12 +20,17 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Install dependencies & build Web + Android assets
+      - name: Install dependencies & build Web + sanitized Android assets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          APP_BASE_URL: ${{ secrets.APP_BASE_URL }}
         run: |
           npm ci
+          npm run build
           npm run sync:android
 
-      - name: Verify Web & Android 6 compatibility
+      - name: Verify ES5, Android 6–16, Play-safe & zero-leak checks
         run: npm run verify
 
       - name: Upload Web PWA bundle
@@ -55,3 +60,77 @@ jobs:
         with:
           name: rankup-android-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Check signing secrets for Release AAB
+        id: signing_check
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASS" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping signed bundleRelease (.aab) — add ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD secrets to enable."
+          fi
+
+      - name: Build Signed Android Release AAB (conditional)
+        if: steps.signing_check.outputs.ready == 'true'
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/rankup-release.jks"
+          ./gradlew bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/rankup-release.jks" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASS" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASS"
+          rm -f "$RUNNER_TEMP/rankup-release.jks"
+
+      - name: Upload Signed Android Release AAB
+        if: steps.signing_check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rankup-android-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab
+
+  deploy-cloudflare-pages:
+    needs: build-web-and-android
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Check Cloudflare Pages secrets
+        id: cf_check
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: ${{ secrets.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ] && [ -n "$CF_PROJECT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Cloudflare Pages deploy — add CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_PAGES_PROJECT secrets to enable auto-deploy."
+          fi
+
+      - name: Download built Web PWA bundle
+        if: steps.cf_check.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: rankup-web-dist
+          path: dist
+
+      - name: Deploy dist/ to Cloudflare Pages
+        if: steps.cf_check.outputs.ready == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ secrets.CLOUDFLARE_PAGES_PROJECT }} --branch=main

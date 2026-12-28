@@ -2,70 +2,72 @@
 
 **Prepare. Practice. Rank Up.**
 
-Offline-first **Civil Engineering & GK/IQ Exam Preparation** platform for NEC License, Master's Entrance, and PSC aspirants — converted from **Export app V5** (`stitch_rankup_app_v4`) into a unified **Web PWA** and **Android 6.0 (API 23) → Android 16 (API 36)** application.
+Online-first **Civil Engineering & GK/IQ Exam Preparation** platform for NEC License, Master's Entrance, and PSC aspirants — running on **Web (PWA via Cloudflare Pages / Vercel)** and **Android 6.0 (API 23) → Android 16 (API 36)** backed by **Supabase (Free Tier)**.
 
-## Highlights
+## Architecture Highlights
 
-- **All 94 screens / 47 modules preserved** (paired mobile + web layouts) with exact Material 3 Slate Navy / Crisp Off-White design tokens.
-- **100% Offline-First:** Precompiled Tailwind v3 CSS (`55 KB`), locally bundled static fonts (`Plus Jakarta Sans`, `Inter`, `JetBrains Mono`, and subsetted `Material Symbols Outlined` with all 143 icons), and deduplicated brand assets — **zero external CDN dependencies**.
-- **95%+ Smaller Asset Footprint:** Raw `133 MB` Stitch export deduplicated down to **`5.6 MB`** (`dist/`).
-- **Android 6.0 → Android 16 Compatible:**
-  - `minSdk = 23` (Android 6.0 Marshmallow) through `targetSdk = 36` / `compileSdk = 36` (Android 16)
-  - All **199** inline scripts + runtime JS transpiled to **ES5** via Babel (`chrome: 44`, `android: 6`) + `compat-polyfills.js`
-  - Android 6–10 safe CSS (no `:is()`/`:where()`, no space-separated `rgb()`, no `inset: 0`, flex-gap fallback)
-  - Native `WebViewAssetLoader` serving offline assets over HTTPS, edge-to-edge WindowInsets (Android 15/16), predictive back gesture (Android 13–16), `.docx`/`.pdf`/image file chooser, and light/dark status-bar sync
-- **Installable Web PWA:** Includes `manifest.json` and offline-first `sw.js` Service Worker.
-- **Full Navigation Working:** Rewrote all **628** Stitch relative links into unified `#/<route>` SPA routing, plus a searchable **Screens** drawer covering all 47 modules and an **Auto / Mobile / Web** layout toggle.
-
-## Project Structure
-
-```text
-rankup-application/
-├── src/
-│   ├── assets/          # Deduplicated RankUp logos, avatar, PWA icons & offline fonts
-│   ├── js/              # compat-polyfills.js, app-bridge.js, shell.js
-│   ├── screens/         # All 94 cleaned Stitch HTML screens (47 mobile + 47 web)
-│   ├── shell/           # Unified responsive Web/Android app shell
-│   ├── styles/          # Tailwind entry, local fonts.css, Android 6 fallbacks
-│   ├── manifest.json    # PWA manifest
-│   ├── routes.json      # Canonical 47-route manifest & legacy link aliases
-│   └── sw.js            # Offline-first Service Worker
-├── android/             # Native Android Gradle project (minSdk 23, targetSdk 36)
-├── scripts/
-│   ├── import-stitch.py # Asset deduplication & Stitch screen importer
-│   ├── generate-icons.py# PWA & Android legacy/adaptive icon generator
-│   ├── build.mjs        # Build pipeline (Tailwind v3, CSS patch, Babel ES5, link rewrite)
-│   └── verify-compat.mjs# Automated Android 6.0 & offline compatibility audit
-├── docs/
-│   ├── product_intelligence.md
-│   ├── rankup_design_system.md
-│   └── COMPATIBILITY.md
-└── .github/workflows/build.yml
-```
+- **Dual-Target Build Split:**
+  - `npm run build` → Full **Web + Admin PWA** in `dist/` (all **94 screens / 47 modules**, unified Admin Console, Web-only eSewa/Khalti/Fonepay QR checkout).
+  - `npm run sync:android` → Sanitized **Android-only bundle** in `android/app/src/main/assets/www/` (**70 screens / 35 routes**, **0** admin routes, **0** `admin-app.js`, **0** `checkout-web.js`, Play Store–safe neutral entitlement sync copy).
+- **Online-First:** Network-first Service Worker ([`src/sw.js`](src/sw.js)) caches only static CSS, fonts, logos, and icons; displays a clean `"Internet connection required"` banner when offline.
+- **Zero-Dependency ES5 Supabase Client:** [`src/js/api.js`](src/js/api.js) (Auth, PostgREST, RPCs, Storage, Realtime WebSocket, SHA-256 Audit Logs) transpiled to ES5 for stock Android 6.0 (Chromium 44) compatibility.
+- **Supabase Backend (`supabase/migrations/`):**
+  - `0001_schema.sql`: RBAC `profiles`, `tracks`, `syllabus_blueprints` (enforcing **100%** weight sum), `chapters`, `writers`, `packs`, `mcqs`, `past_papers`, `daily_challenges`, `attempts`, `wrong_bank`, `bookmarks`, `reported_mcqs`, Realtime `study_rooms`, `badges`, `reward_payouts`, `nec_verifications`, `plans`, `promo_codes`, `payment_qr_configs`, `payment_proofs`, `subscriptions`, `announcements`, and append-only SHA-256 hash-chained `audit_logs`.
+  - `0002_rls_and_storage.sql`: Row-Level Security per role + `mcq-diagrams`, `merchant-qrs`, and private `payment-proofs` Storage buckets.
+  - `0003_seed_and_rpcs.sql`: `get_my_entitlement`, `validate_promo_code`, `sample_weighted_mock`, `submit_exam_attempt`, `verify_audit_chain`, and starter seed data.
 
 ## Quick Start
 
-### Web / PWA
+### 1. Local Setup
 
 ```bash
+git clone https://github.com/sachinchhetrisrc-crypto/rankup-application.git
+cd rankup-application
+cp .env.example .env
+# Edit .env with your SUPABASE_URL and SUPABASE_ANON_KEY
 npm install
-npm run build      # builds dist/
-npm run verify     # audits ES5, CSS selectors, offline assets, and links
-npm run dev        # serves dist/ at http://localhost:4173
+npm run build
+npm run sync:android
+npm run verify
+npm run dev
 ```
 
-### Android (API 23 – API 36)
+*(If `.env` keys are omitted, the app runs safely in read-only Demo Preview mode with a clear setup notice.)*
+
+### 2. Supabase Database Setup
+
+1. Create a free Supabase project at [supabase.com](https://supabase.com).
+2. Run the 3 SQL migrations in order inside the **Supabase SQL Editor**:
+   - `supabase/migrations/0001_schema.sql`
+   - `supabase/migrations/0002_rls_and_storage.sql`
+   - `supabase/migrations/0003_seed_and_rpcs.sql`
+3. Enable **Email/Password** and **Google OAuth** under **Authentication → Providers**, and add your Cloudflare Pages/Vercel URL to **Redirect URLs**.
+4. Promote your first admin account in SQL Editor:
+   ```sql
+   update public.profiles set role = 'super_admin' where email = 'you@example.com';
+   ```
+
+### 3. Zero-Cost Web Hosting
+
+- **Cloudflare Pages (primary):** Connect the GitHub repo, set Build command = `npm run build`, Output directory = `dist`, and add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `APP_BASE_URL` environment variables. ([`src/_redirects`](src/_redirects) & [`src/_headers`](src/_headers) are copied automatically into `dist/`.)
+- **Vercel (fallback):** [`vercel.json`](vercel.json) is preconfigured for `dist/` SPA fallback and headers.
+
+### 4. Android Build (API 23 – API 36)
 
 ```bash
-npm run sync:android   # builds dist/ and copies into android/app/src/main/assets/www/
+npm run sync:android
 cd android
-./gradlew assembleDebug
+./gradlew assembleDebug    # Debug APK
 ```
 
-Debug APK output: `android/app/build/outputs/apk/debug/app-debug.apk`.
+To enable **signed Release `.aab` (`bundleRelease`)** and **Cloudflare Pages auto-deploy** in [`.github/workflows/build.yml`](.github/workflows/build.yml), add these GitHub Repository Secrets (pushes stay green when absent):
 
-For full compatibility details, see [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
+- **Supabase:** `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `APP_BASE_URL`
+- **Cloudflare Pages:** `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_PAGES_PROJECT`
+- **Android Signing:** `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
+
+For Android 6–16 compatibility details, see [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
 
 ## Disclaimer
 
-Independent study tool · Not affiliated with Lok Sewa Aayog or any government body.
+Independent study tool · Not affiliated with Lok Sewa Aayog, Nepal Engineering Council, or any government body.

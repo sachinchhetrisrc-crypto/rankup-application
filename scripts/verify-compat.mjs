@@ -45,7 +45,7 @@ check(!/[;{]inset:\s*0[;}]/.test(css), 'CSS contains inset:0 shorthand (breaks A
 check(!css.includes('--tw-bg-opacity'), 'CSS contains --tw-bg-opacity variable (breaks Android 6)');
 
 // 4. Verify Web JS bundles are ES5-safe
-for (const jf of ['compat-polyfills.js', 'config.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'admin-app.js', 'shell.js']) {
+for (const jf of ['compat-polyfills.js', 'config.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'user-app.js', 'checkout-web.js', 'admin-app.js', 'shell.js']) {
   const full = path.join(DIST, 'js', jf);
   check(fs.existsSync(full), `Missing dist/js/${jf}`);
   if (fs.existsSync(full)) {
@@ -88,7 +88,7 @@ for (const fn of screens) {
 }
 
 let androidSummary = '';
-// 7. Verify Android sanitized bundle (NO admin screens, NO admin routes, NO admin-app.js, NO external QR checkout!)
+// 7. Verify Android sanitized bundle (NO admin screens, NO admin routes, NO admin-app.js, NO checkout-web.js, NO external QR checkout!)
 if (fs.existsSync(ANDROID_WWW)) {
   const aScreensDir = path.join(ANDROID_WWW, 'screens');
   const aScreens = fs.readdirSync(aScreensDir).filter((f) => f.endsWith('.html'));
@@ -97,6 +97,7 @@ if (fs.existsSync(ANDROID_WWW)) {
 
   check(aConfig.includes('"android"'), 'Android config.js must set targetPlatform to "android"');
   check(!fs.existsSync(path.join(ANDROID_WWW, 'js', 'admin-app.js')), 'Android assets leaked js/admin-app.js');
+  check(!fs.existsSync(path.join(ANDROID_WWW, 'js', 'checkout-web.js')), 'Android assets leaked js/checkout-web.js');
 
   const manifestMatch = aIndex.match(/window\.RANKUP_MANIFEST\s*=\s*(\{[\s\S]*?\});<\/script>/);
   check(!!manifestMatch, 'Android index.html missing RANKUP_MANIFEST');
@@ -128,6 +129,7 @@ if (fs.existsSync(ANDROID_WWW)) {
     check(!/data-rankup-route="admin-/i.test(html), `Android ${fn} links to an admin route`);
     check(!/data-rankup-route="payment-checkout"/i.test(html), `Android ${fn} links to payment-checkout`);
     check(!html.includes('admin-app.js'), `Android ${fn} references admin-app.js`);
+    check(!html.includes('checkout-web.js'), `Android ${fn} references checkout-web.js`);
     check(!/\b(?:esewa|khalti|fonepay)\b/i.test(html), `Android ${fn} mentions external wallet payment (Play policy risk)`);
     for (const m of html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)) {
       check(!/\b(?:let|const)\s+[a-zA-Z_$]|=>|\?\.|\?\?/.test(m[1]), `Android ${fn} inline script contains ES6+ syntax`);
