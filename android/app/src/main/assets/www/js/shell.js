@@ -34,6 +34,8 @@
   var drawerList = d.getElementById('drawer-list');
   var drawerCount = d.getElementById('drawer-count');
   var layoutToggle = d.getElementById('layout-toggle');
+  var offlineBanner = d.getElementById('offline-banner');
+  var TARGET_PLATFORM = w.RANKUP_CONFIG && w.RANKUP_CONFIG.targetPlatform || 'web';
   function getSaved(key, fallback) {
     try {
       var v = w.localStorage.getItem(key);
@@ -190,10 +192,12 @@
       groups[r.category].push(r);
       totalShown++;
     }
-    drawerCount.textContent = totalShown + ' of ' + ROUTES.length + ' modules · Web & Android 6–16';
+    var modeLabel = TARGET_PLATFORM === 'android' ? 'Android' : 'Web';
+    drawerCount.textContent = totalShown + ' of ' + ROUTES.length + ' modules · ' + modeLabel + ' Online-First';
     drawerList.innerHTML = '';
     for (var g = 0; g < groupOrder.length; g++) {
       var cat = groupOrder[g];
+      if (TARGET_PLATFORM === 'android' && cat === 'Admin') continue;
       var items = groups[cat];
       if (!items || !items.length) continue;
       var heading = d.createElement('div');
@@ -294,15 +298,35 @@
       applyTheme(ev.data.theme, false);
     }
   });
+  function updateConnectivity() {
+    var online = typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean' ? navigator.onLine : true;
+    if (offlineBanner) {
+      offlineBanner.style.display = online ? 'none' : 'block';
+    }
+    if (frameWrap) {
+      frameWrap.style.top = online ? '44px' : '74px';
+    }
+    if (frame && frame.contentWindow) {
+      try {
+        frame.contentWindow.postMessage({
+          type: 'rankup:connectivity',
+          online: online
+        }, '*');
+      } catch (e) {}
+    }
+  }
+  w.addEventListener('online', updateConnectivity);
+  w.addEventListener('offline', updateConnectivity);
   w.__rankupHandleBack = function () {
     return goBack();
   };
   w.__rankupOpenDirectory = openDrawer;
   applyTheme(getSaved(THEME_KEY, 'dark'), false);
   updateLayoutButtons();
+  updateConnectivity();
   var initial = parseHash();
   loadRoute(initial.route, initial.query, false);
-  if ('serviceWorker' in navigator && !isAndroidNative() && (w.location.protocol === 'https:' || w.location.hostname === 'localhost' || w.location.hostname === '127.0.0.1')) {
+  if ('serviceWorker' in navigator && !isAndroidNative() && TARGET_PLATFORM !== 'android' && (w.location.protocol === 'https:' || w.location.hostname === 'localhost' || w.location.hostname === '127.0.0.1')) {
     w.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });

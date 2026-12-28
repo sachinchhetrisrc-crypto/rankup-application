@@ -105,19 +105,37 @@
     });
   });
 
-  // Listen for theme commands from parent shell
+  // Listen for theme & connectivity commands from parent shell
   w.addEventListener('message', function (ev) {
-    if (ev && ev.data && ev.data.type === 'rankup:set-theme') {
+    if (!ev || !ev.data) return;
+    if (ev.data.type === 'rankup:set-theme') {
       applyTheme(ev.data.theme);
+    } else if (ev.data.type === 'rankup:connectivity') {
+      d.documentElement.setAttribute('data-rankup-online', ev.data.online ? 'true' : 'false');
     }
   });
+
+  function isAndroidApp() {
+    var cfg = w.RANKUP_CONFIG || {};
+    if (cfg.targetPlatform === 'android') return true;
+    return !!(w.RankUpNative && w.RankUpNative.isAndroid && w.RankUpNative.isAndroid());
+  }
+
+  function isOnline() {
+    if (typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean') {
+      return navigator.onLine;
+    }
+    return true;
+  }
 
   w.RankUpBridge = {
     applyTheme: applyTheme,
     getTheme: getSavedTheme,
     navigate: navigateToRoute,
-    isAndroid: function () {
-      return !!(w.RankUpNative && w.RankUpNative.isAndroid && w.RankUpNative.isAndroid());
+    isAndroid: isAndroidApp,
+    isOnline: isOnline,
+    getConfig: function () {
+      return w.RANKUP_CONFIG || { targetPlatform: isAndroidApp() ? 'android' : 'web' };
     },
   };
 })(window, document);

@@ -11,6 +11,35 @@ const DIST = path.join(REPO, 'dist');
 const ANDROID_WWW = path.join(REPO, 'android', 'app', 'src', 'main', 'assets', 'www');
 const SYNC_ANDROID = process.argv.includes('--sync-android');
 
+// Load optional .env file (without requiring dotenv dependency)
+function loadEnvFile(envPath) {
+  const vars = {};
+  if (!fs.existsSync(envPath)) return vars;
+  for (const rawLine of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq <= 0) continue;
+    const k = line.slice(0, eq).trim();
+    const v = line.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '');
+    vars[k] = v;
+  }
+  return vars;
+}
+
+const fileEnv = loadEnvFile(path.join(REPO, '.env'));
+const SUPABASE_URL = process.env.SUPABASE_URL || fileEnv.SUPABASE_URL || '';
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || fileEnv.SUPABASE_ANON_KEY || '';
+const APP_BASE_URL = process.env.APP_BASE_URL || fileEnv.APP_BASE_URL || '';
+
+// Routes strictly excluded from the Android APK bundle (RBAC web-only + Play Store Billing policy)
+const ANDROID_EXCLUDED_CATEGORIES = new Set(['Admin']);
+const ANDROID_EXCLUDED_ROUTE_IDS = new Set(['payment-checkout']);
+const ANDROID_EXCLUDED_FILES = new Set([
+  'payment_checkout_mobile_dark.html',
+  'payment_checkout_web_dark.html',
+]);
+
 function cleanDir(dir) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
@@ -43,7 +72,6 @@ function patchCssForAndroid6(css) {
   css = css.replace(/\[hidden\]:where\(:not\(\[hidden=until-found\]\)\)/g, '[hidden]');
   // 5. Fallback safety: convert any remaining `.sel:is(.dark *)` to `.dark .sel`
   css = css.replace(/(\.[a-zA-Z0-9_\\:/.-]+):is\(\.dark \*\)/g, '.dark $1');
-  // 6. Fallback safety: replace `backdrop-filter` with webkit prefix (already done by autoprefixer)
   return css;
 }
 
@@ -68,18 +96,75 @@ function transpileToEs5(code, filename) {
   return result && result.code ? result.code : code;
 }
 
-console.log('1/6 Cleaning dist/ ...');
+function buildConfigJs(targetPlatform) {
+  const cfg = {
+    targetPlatform,
+    supabaseUrl: SUPABASE_URL,
+    supabaseAnonKey: SUPABASE_ANON_KEY,
+    appBaseUrl: APP_BASE_URL,
+    onlineFirst: true,
+    version: '5.1.0',
+  };
+  return transpileToEs5(`window.RANKUP_CONFIG = ${JSON.stringify(cfg, null, 2)};\n`, `config.${targetPlatform}.js`);
+}
+
+function buildAndroidManifest(fullManifest) {
+  const adminRouteIds = new Set(
+    fullManifest.routes
+      .filter((r) => ANDROID_EXCLUDED_CATEGORIES.has(r.category) || ANDROID_EXCLUDED_ROUTE_IDS.has(r.id))
+      .map((r) => r.id)
+  );
+  const filteredRoutes = fullManifest.routes.filter((r) => !adminRouteIds.has(r.id));
+  const filteredAliases = {};
+  for (const [alias, target] of Object.entries(fullManifest.aliases || {})) {
+    if (!adminRouteIds.has(target) && !ANDROID_EXCLUDED_ROUTE_IDS.has(alias)) {
+      filteredAliases[alias] = target;
+    }
+  }
+  return {
+    ...fullManifest,
+    targetPlatform: 'android',
+    routes: filteredRoutes,
+    aliases: filteredAliases,
+  };
+}
+
+function stripAndroidForbiddenLinks(html, excludedIds) {
+  // Remove <a>...</a> blocks whose rewritten route targets any excluded admin/payment route
+  for (const id of excludedIds) {
+    const anchorRe = new RegExp(`<a\\b[^>]*data-rankup-route="${id}"[^>]*>[\\s\\S]*?<\\/a>`, 'gi');
+    html = html.replace(anchorRe, '');
+  }
+  // Remove any leftover references to excluded route slugs
+  html = html.replace(/data-rankup-route="(?:admin-[^"]+|payment-checkout)"/gi, 'data-rankup-route="home"');
+  html = html.replace(/#\/(?:admin-[a-z0-9-]+|payment-checkout)/gi, '#/home');
+  // Replace any external wallet copy (Play Store anti-steering safety) with neutral entitlement wording
+  html = html.replace(
+    /eSewa renewal (?:verification )?failed\.?[^<]*/gi,
+    'Plan status sync pending. Active RankUp entitlements sync automatically when signed in.'
+  );
+  html = html.replace(/\b(?:eSewa|Khalti|Fonepay)\b/gi, 'account');
+  return html;
+}
+
+console.log('1/7 Cleaning dist/ ...');
 cleanDir(DIST);
 fs.mkdirSync(path.join(DIST, 'css'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'js'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'screens'), { recursive: true });
 
-console.log('2/6 Copying deduplicated assets & offline fonts ...');
+console.log('2/7 Copying deduplicated assets, fonts, PWA & Cloudflare Pages config ...');
 copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
 fs.copyFileSync(path.join(SRC, 'manifest.json'), path.join(DIST, 'manifest.json'));
 fs.copyFileSync(path.join(SRC, 'sw.js'), path.join(DIST, 'sw.js'));
+if (fs.existsSync(path.join(SRC, '_redirects'))) {
+  fs.copyFileSync(path.join(SRC, '_redirects'), path.join(DIST, '_redirects'));
+}
+if (fs.existsSync(path.join(SRC, '_headers'))) {
+  fs.copyFileSync(path.join(SRC, '_headers'), path.join(DIST, '_headers'));
+}
 
-console.log('3/6 Compiling Tailwind v3 CSS with Android 6.0 safeguards ...');
+console.log('3/7 Compiling Tailwind v3 CSS with Android 6.0 safeguards ...');
 const rawCssOut = path.join(DIST, 'css', 'rankup.css');
 execFileSync(
   path.join(REPO, 'node_modules', '.bin', 'tailwindcss'),
@@ -89,20 +174,20 @@ execFileSync(
 const css = fs.readFileSync(rawCssOut, 'utf8');
 fs.writeFileSync(rawCssOut, patchCssForAndroid6(css), 'utf8');
 
-console.log('4/6 Building ES5 JS runtime (compat-polyfills, app-bridge, shell) ...');
+console.log('4/7 Building ES5 JS runtime (compat-polyfills, app-bridge, shell, config) ...');
 for (const jsFile of ['compat-polyfills.js', 'app-bridge.js', 'shell.js']) {
   const rawJs = fs.readFileSync(path.join(SRC, 'js', jsFile), 'utf8');
   const es5 = transpileToEs5(rawJs, jsFile);
   fs.writeFileSync(path.join(DIST, 'js', jsFile), es5, 'utf8');
 }
+fs.writeFileSync(path.join(DIST, 'js', 'config.js'), buildConfigJs('web'), 'utf8');
 
-console.log('5/6 Processing all 94 screens (offline CSS, link rewriting, Babel ES5) ...');
+console.log('5/7 Processing all 94 Web screens (online CSS, link rewriting, Babel ES5) ...');
 const manifest = JSON.parse(fs.readFileSync(path.join(SRC, 'routes.json'), 'utf8'));
 const validRouteIds = new Set(manifest.routes.map((r) => r.id));
 const aliasMap = manifest.aliases || {};
 
 function resolveLinkSlug(hrefPath) {
-  // e.g. ../mock-hub-nec-only-web/MockHubNecOnlyWeb.html -> mock-hub-nec-only
   const parts = hrefPath.split('/').filter(Boolean);
   let folder = parts.length >= 2 ? parts[parts.length - 2] : parts[0];
   folder = folder.replace(/-(?:web|mobile)$/i, '').toLowerCase();
@@ -122,15 +207,11 @@ const screenFiles = fs.readdirSync(path.join(SRC, 'screens')).filter((f) => f.en
 for (const fn of screenFiles) {
   let html = fs.readFileSync(path.join(SRC, 'screens', fn), 'utf8');
 
-  // Remove external Tailwind CDN script & inline tailwind-config block (now precompiled!)
   html = html.replace(/<script[^>]*cdn\.tailwindcss\.com[^>]*><\/script>\s*/gi, '');
   html = html.replace(/<script\s+id="tailwind-config"[^>]*>[\s\S]*?<\/script>\s*/gi, '');
-
-  // Remove external Google Fonts links (now bundled locally offline!)
   html = html.replace(/<link[^>]*fonts\.googleapis\.com[^>]*>\s*/gi, '');
   html = html.replace(/<link[^>]*fonts\.gstatic\.com[^>]*>\s*/gi, '');
 
-  // Replace hidden Stitch lh3.googleusercontent.com dark/light logo URLs inside inline JS
   html = html.replace(
     /isDark\s*\?\s*(['"])https:\/\/lh3\.googleusercontent\.com\/[^'"]+\1\s*:\s*(['"])https:\/\/lh3\.googleusercontent\.com\/[^'"]+\2/g,
     "isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png'"
@@ -140,7 +221,6 @@ for (const fn of screenFiles) {
     '../assets/rankup-logo-dark.png'
   );
 
-  // Ensure viewport-fit=cover for Android 15/16 notches & edge-to-edge
   html = html.replace(
     /<meta\s+name="viewport"\s+content="([^"]*)"\s*\/?>/i,
     (m, content) =>
@@ -149,7 +229,6 @@ for (const fn of screenFiles) {
         : `<meta name="viewport" content="${content}, viewport-fit=cover">`
   );
 
-  // Rewrite all broken relative Stitch links (../folder/Page.html[?query]) to unified shell routes
   html = html.replace(/href="(\.\.[^"]+)"/gi, (full, rawHref) => {
     const [p, q] = rawHref.split('?');
     const slug = resolveLinkSlug(p);
@@ -159,7 +238,6 @@ for (const fn of screenFiles) {
     return `href="../index.html#/${slug}${q ? '?' + q : ''}" data-rankup-route="${slug}"${qAttr}`;
   });
 
-  // Transpile all remaining inline <script> blocks to ES5 for Android 6.0 WebView
   html = html.replace(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi, (full, attrs = '', body) => {
     if (/\bsrc\s*=/i.test(attrs)) return full;
     if (!body || !body.trim()) return full;
@@ -174,15 +252,14 @@ for (const fn of screenFiles) {
     }
   });
 
-  // Inject local precompiled RankUp CSS + ES5 polyfills + unified bridge right before </head>
   const injection = [
     '  <link rel="stylesheet" href="../css/rankup.css">',
     '  <script src="../js/compat-polyfills.js"></script>',
+    '  <script src="../js/config.js"></script>',
     '  <script src="../js/app-bridge.js"></script>',
   ].join('\n');
   html = html.replace(/<\/head>/i, `${injection}\n</head>`);
 
-  // Add safe-bottom clearance to fixed bottom navs on mobile screens
   if (fn.includes('_mobile_')) {
     html = html.replace(
       /(<nav[^>]*class="[^"]*fixed\s+bottom-0[^"]*")/gi,
@@ -194,22 +271,74 @@ for (const fn of screenFiles) {
   screenCount++;
 }
 
-// Build unified shell index.html with injected routes manifest
+console.log('6/7 Writing unified Web shell (dist/index.html) ...');
 const shellTpl = fs.readFileSync(path.join(SRC, 'shell', 'index.html'), 'utf8');
-const shellOut = shellTpl.replace(
-  '<!-- ROUTES_DATA_INJECT -->',
-  `<script>window.RANKUP_MANIFEST = ${JSON.stringify(manifest)};</script>`
+const webManifest = { ...manifest, targetPlatform: 'web' };
+fs.writeFileSync(
+  path.join(DIST, 'index.html'),
+  shellTpl.replace('<!-- ROUTES_DATA_INJECT -->', `<script>window.RANKUP_MANIFEST = ${JSON.stringify(webManifest)};</script>`),
+  'utf8'
 );
-fs.writeFileSync(path.join(DIST, 'index.html'), shellOut, 'utf8');
 
 console.log(
-  `6/6 Built ${screenCount} screens | ${rewrittenLinks} links rewritten | ` +
-    `${transpiledScripts} inline scripts transpiled to ES5 (${transpileErrors} errors)`
+  `7/7 Built Web dist/ (${screenCount} screens | ${rewrittenLinks} links rewritten | ` +
+    `${transpiledScripts} inline scripts transpiled to ES5 | ${transpileErrors} errors)`
 );
 
 if (SYNC_ANDROID) {
-  console.log(`Syncing dist/ -> ${ANDROID_WWW} ...`);
+  console.log(`\nBuilding sanitized Android-only bundle -> ${ANDROID_WWW} ...`);
   cleanDir(ANDROID_WWW);
-  copyDir(DIST, ANDROID_WWW);
-  console.log('Android assets synced.');
+  fs.mkdirSync(path.join(ANDROID_WWW, 'css'), { recursive: true });
+  fs.mkdirSync(path.join(ANDROID_WWW, 'js'), { recursive: true });
+  fs.mkdirSync(path.join(ANDROID_WWW, 'screens'), { recursive: true });
+
+  copyDir(path.join(DIST, 'assets'), path.join(ANDROID_WWW, 'assets'));
+  copyDir(path.join(DIST, 'css'), path.join(ANDROID_WWW, 'css'));
+  for (const jf of ['compat-polyfills.js', 'app-bridge.js', 'shell.js']) {
+    fs.copyFileSync(path.join(DIST, 'js', jf), path.join(ANDROID_WWW, 'js', jf));
+  }
+  fs.writeFileSync(path.join(ANDROID_WWW, 'js', 'config.js'), buildConfigJs('android'), 'utf8');
+
+  const androidManifest = buildAndroidManifest(manifest);
+  const excludedRouteIds = new Set(
+    manifest.routes
+      .filter((r) => ANDROID_EXCLUDED_CATEGORIES.has(r.category) || ANDROID_EXCLUDED_ROUTE_IDS.has(r.id))
+      .map((r) => r.id)
+  );
+  const excludedFileNames = new Set(ANDROID_EXCLUDED_FILES);
+  for (const r of manifest.routes) {
+    if (excludedRouteIds.has(r.id)) {
+      if (r.mobile) excludedFileNames.add(path.basename(r.mobile));
+      if (r.web) excludedFileNames.add(path.basename(r.web));
+    }
+  }
+
+  const playSafeSubHtml = fs.readFileSync(path.join(SRC, 'android-overrides', 'subscription.html'), 'utf8');
+  let androidCount = 0;
+  for (const fn of fs.readdirSync(path.join(DIST, 'screens')).sort()) {
+    if (excludedFileNames.has(fn)) continue;
+    let outHtml;
+    if (fn === 'subscription_mobile_dark.html' || fn === 'subscription_web_dark.html') {
+      outHtml = playSafeSubHtml;
+    } else {
+      outHtml = fs.readFileSync(path.join(DIST, 'screens', fn), 'utf8');
+      outHtml = stripAndroidForbiddenLinks(outHtml, excludedRouteIds);
+    }
+    fs.writeFileSync(path.join(ANDROID_WWW, 'screens', fn), outHtml, 'utf8');
+    androidCount++;
+  }
+
+  fs.writeFileSync(
+    path.join(ANDROID_WWW, 'index.html'),
+    shellTpl.replace(
+      '<!-- ROUTES_DATA_INJECT -->',
+      `<script>window.RANKUP_MANIFEST = ${JSON.stringify(androidManifest)};</script>`
+    ),
+    'utf8'
+  );
+
+  console.log(
+    `Android assets synced: ${androidCount} screens (${excludedFileNames.size} admin/checkout screens excluded, ` +
+      `${androidManifest.routes.length} routes allowed, Play-safe subscription active).`
+  );
 }

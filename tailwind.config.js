@@ -4,6 +4,7 @@ module.exports = {
   content: [
     './src/shell/**/*.html',
     './src/screens/**/*.html',
+    './src/android-overrides/**/*.html',
     './src/js/**/*.js',
   ],
   // Disable CSS-variable opacity helpers so colors compile to #hex / rgba()

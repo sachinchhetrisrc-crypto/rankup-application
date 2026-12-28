@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Plan Status — RankUp</title>
+  <link rel="stylesheet" href="../css/rankup.css">
+  <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/app-bridge.js"></script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-screen w-full flex flex-col">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <img src="../assets/rankup-logo-dark.png" alt="RankUp" class="w-7 h-7 rounded-md">
+          <span class="font-display font-bold text-title-md">Plan Status</span>
+        </div>
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle theme"
+          class="w-9 h-9 rounded-md flex items-center justify-center bg-light-surface-container dark:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined" style="font-size:20px;">light_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-3xl w-full mx-auto px-4 py-6 pb-24 flex flex-col gap-4">
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary">verified_user</span>
+            </div>
+            <div>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Account Entitlement</p>
+              <h1 class="font-display font-bold text-headline-md-mobile" id="plan-status-heading">Plan Status: Free</h1>
+            </div>
+          </div>
+          <span id="plan-status-badge"
+            class="px-3 py-1 rounded-full text-label-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            Free
+          </span>
+        </div>
+
+        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Plan Status: Free / Pro — active RankUp entitlements sync automatically when signed in.
+        </p>
+
+        <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Account</span>
+            <span id="entitlement-email" class="font-mono text-mono-md">Not signed in</span>
+          </div>
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</span>
+            <span id="entitlement-state" class="font-mono text-mono-md">Syncs on sign-in</span>
+          </div>
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Valid Until</span>
+            <span id="entitlement-expiry" class="font-mono text-mono-md">—</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="../index.html#/login-sign-in" data-rankup-route="login-sign-in"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            Sign In to Sync
+          </a>
+          <a href="../index.html#/home" data-rankup-route="home"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            Back to Home
+          </a>
+        </div>
+      </section>
+
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-2">
+        <h2 class="font-title font-semibold text-title-md">Included with Active Entitlements</h2>
+        <ul class="flex flex-col gap-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success" style="font-size:18px;">check_circle</span><span>Daily 10-question micro-sets and streak tracking</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success" style="font-size:18px;">check_circle</span><span>Full syllabus-weighted 50-mark timed mock tests</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success" style="font-size:18px;">check_circle</span><span>Automatic Wrong Bank sync and performance analytics</span></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

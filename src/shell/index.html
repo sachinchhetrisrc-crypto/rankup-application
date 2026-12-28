@@ -54,6 +54,13 @@
     </div>
   </header>
 
+  <!-- Non-intrusive Online/Offline Status Banner -->
+  <div id="offline-banner" role="status" aria-live="polite"
+    style="display:none;position:fixed;top:44px;left:0;right:0;z-index:9998;background:#B45309;color:#FFFFFF;padding:6px 12px;font-size:12px;font-weight:600;text-align:center;border-bottom:1px solid rgba(255,255,255,0.2);">
+    <span class="material-symbols-outlined" style="font-size:15px;margin-right:6px;vertical-align:middle;">cloud_off</span>
+    <span>Internet connection required — reconnect to load live RankUp data.</span>
+  </div>
+
   <!-- Active Screen Viewport -->
   <div class="rankup-frame-wrap mode-auto" id="frame-wrap">
     <div class="rankup-frame-inner" id="frame-inner">
@@ -68,7 +75,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(148,163,184,0.22);">
         <div>
           <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;">All RankUp Screens</div>
-          <div id="drawer-count" style="font-size:11px;opacity:0.68;">47 Modules · Web &amp; Android 6–16</div>
+          <div id="drawer-count" style="font-size:11px;opacity:0.68;">RankUp · Online-First</div>
         </div>
         <button type="button" id="btn-drawer-close" aria-label="Close"
           style="display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:0;background:rgba(148,163,184,0.16);color:inherit;cursor:pointer;">
@@ -76,7 +83,7 @@
         </button>
       </div>
       <div style="padding:10px 14px;border-bottom:1px solid rgba(148,163,184,0.16);">
-        <input type="search" id="drawer-search" placeholder="Search screens (e.g. mock, exam, admin)..."
+        <input type="search" id="drawer-search" placeholder="Search screens (e.g. mock, exam, profile)..."
           style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,0.35);background:rgba(15,23,42,0.28);color:inherit;font-size:13px;outline:none;">
       </div>
       <div id="drawer-list" class="scroll-touch" style="flex:1;overflow-y:auto;padding:8px 10px 24px 10px;"></div>
@@ -84,6 +91,7 @@
   </div>
 
   <!-- ROUTES_DATA_INJECT -->
+  <script src="./js/config.js"></script>
   <script src="./js/shell.js"></script>
 </body>
 </html>

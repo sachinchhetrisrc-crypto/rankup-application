@@ -36,9 +36,9 @@ import androidx.webkit.WebViewAssetLoader;
  * Main RankUp Android host Activity.
  * Compatible with Android 6.0 Marshmallow (API 23) through Android 16 (API 36).
  *
- * Serves the precompiled, ES5-transpiled, offline-first web bundle from assets/www/
- * over https://appassets.androidplatform.net/ using WebViewAssetLoader so localStorage,
- * routing, fonts, and icons work identically offline without file:// security limits.
+ * Hosts the sanitized, ES5-transpiled Android-only UI shell from assets/www/
+ * over https://appassets.androidplatform.net/ using WebViewAssetLoader while
+ * connecting live over HTTPS/WSS to Supabase Auth, PostgREST, Storage, and Realtime.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -168,7 +168,7 @@ public class MainActivity extends AppCompatActivity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         settings.setTextZoom(100);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -181,7 +181,12 @@ public class MainActivity extends AppCompatActivity {
             @Nullable
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+                Uri url = request.getUrl();
+                if (url != null && ASSET_HOST.equalsIgnoreCase(url.getHost())) {
+                    return assetLoader.shouldInterceptRequest(url);
+                }
+                // Let live HTTPS requests (Supabase Auth, REST, Storage) pass directly through
+                return super.shouldInterceptRequest(view, request);
             }
 
             @Override
@@ -194,6 +199,7 @@ public class MainActivity extends AppCompatActivity {
                 if (ASSET_HOST.equalsIgnoreCase(host)) {
                     return false;
                 }
+                // Keep Supabase OAuth callback redirects inside external browser only for non-auth links
                 openExternally(url);
                 return true;
             }
@@ -208,9 +214,9 @@ public class MainActivity extends AppCompatActivity {
                     view.loadDataWithBaseURL(
                             null,
                             "<html><body style='background:#0F172A;color:#F1F5F9;font-family:sans-serif;padding:24px;text-align:center;'>"
-                                    + "<h2>Unable to load screen</h2>"
-                                    + "<p style='color:#94A3B8;'>RankUp works offline. Tap below to return home.</p>"
-                                    + "<a href='" + START_URL + "' style='display:inline-block;margin-top:12px;padding:10px 18px;background:#0D9488;color:#fff;border-radius:10px;text-decoration:none;'>Return Home</a>"
+                                    + "<h2>Internet connection required</h2>"
+                                    + "<p style='color:#94A3B8;'>Please check your connection and try again to load live RankUp data.</p>"
+                                    + "<a href='" + START_URL + "' style='display:inline-block;margin-top:12px;padding:10px 18px;background:#0D9488;color:#fff;border-radius:10px;text-decoration:none;'>Retry</a>"
                                     + "</body></html>",
                             "text/html",
                             "UTF-8",
@@ -234,7 +240,7 @@ public class MainActivity extends AppCompatActivity {
 
                 Intent intent = params.createIntent();
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
-                // Allow .docx, .pdf, and image uploads for custom question banks & payment proofs
+                // Allow .docx, .pdf, and image uploads for custom question banks & NEC ID verification
                 String[] mimeTypes = new String[]{
                         "application/pdf",
                         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

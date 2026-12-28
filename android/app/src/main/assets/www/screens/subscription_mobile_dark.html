@@ -1,629 +1,87 @@
-<!DOCTYPE html><html lang="en" class="dark"><head>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Subscription — RankUp</title>
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <title>Plan Status — RankUp</title>
   <link rel="stylesheet" href="../css/rankup.css">
   <script src="../js/compat-polyfills.js"></script>
+  <script src="../js/config.js"></script>
   <script src="../js/app-bridge.js"></script>
 </head>
-<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
-
-    <!-- Shared Top App Bar -->
-    <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 px-page-margin h-14 flex items-center justify-between gap-gutter-sm">
-      <div class="flex items-center gap-gutter-sm">
-        <img src="../assets/rankup-logo-dark.png" alt="RankUp logo" class="w-8 h-8 object-contain shrink-0">
-        <div class="flex flex-col">
-          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight">RankUp</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight whitespace-nowrap">Prepare. Practice. Rank Up.</span>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background antialiased">
+  <div class="min-h-screen w-full flex flex-col">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <img src="../assets/rankup-logo-dark.png" alt="RankUp" class="w-7 h-7 rounded-md">
+          <span class="font-display font-bold text-title-md">Plan Status</span>
         </div>
-      </div>
-
-      <div class="flex items-center gap-gutter-xs shrink-0">
-        <button id="theme-toggle-btn" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Toggle dark / light mode" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors shrink-0">
-          <span class="theme-toggle-icon material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle theme"
+          class="w-9 h-9 rounded-md flex items-center justify-center bg-light-surface-container dark:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined" style="font-size:20px;">light_mode</span>
         </button>
-        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shrink-0">
-          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">database</span>
-          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">1,240 Qs</span>
-        </span>
-        
       </div>
     </header>
 
-    <!-- Main Scrollable Content -->
-    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
-
-      <!-- Back to My Hub & Title -->
-      <div class="flex flex-col gap-gutter-xs">
-        <a href="../index.html#/my-hub" data-rankup-route="my-hub" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary font-label text-label-md w-fit">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
-          <span>Back to My Hub</span>
-        </a>
-        <h1 data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile text-light-on-surface dark:text-dark-on-surface">
-          Subscription &amp; Plans
-        </h1>
-      </div>
-
-      <!-- Grace-Period Expiry Banner -->
-      <section aria-label="Grace period expiry notice" class="p-gutter-md rounded-lg bg-warning/15 border border-warning/50 flex flex-col gap-gutter-sm">
-        <div class="flex items-start gap-gutter-sm">
-          <div class="w-9 h-9 rounded-md bg-warning/25 text-on-warning dark:text-dark-tertiary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs min-w-0">
-            <div class="flex flex-wrap items-center gap-gutter-xs">
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Grace Period · 3 Days Left</span>
-              <span class="px-gutter-sm py-0.5 rounded-full bg-warning/25 text-on-warning dark:text-dark-on-surface font-label text-label-sm">Ends Dec 29</span>
+    <main class="max-w-3xl w-full mx-auto px-4 py-6 pb-24 flex flex-col gap-4">
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary">verified_user</span>
             </div>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              eSewa renewal failed verification. Update payment before Dec 29, 2026 (23:59 NPT) to keep offline packs active.
-            </p>
-          </div>
-        </div>
-        <a href="#m-payment-method-section" class="w-full py-gutter-xs px-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md text-center hover:opacity-90">
-          Resolve Payment
-        </a>
-      </section>
-
-      <!-- 2-Day Free Trial Card -->
-      <section aria-label="2-day free trial" class="p-gutter-md rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-primary/50 dark:border-dark-primary/50 flex flex-col gap-gutter-sm">
-        <div class="flex items-start gap-gutter-sm">
-          <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex flex-wrap items-center gap-gutter-xs">
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">2-Day Free Trial</span>
-              <span id="m-trial-2day-badge" class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">48 Hours · NPR 0</span>
+            <div>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Account Entitlement</p>
+              <h1 class="font-display font-bold text-headline-md-mobile" id="plan-status-heading">Plan Status: Free</h1>
             </div>
-            <p id="m-trial-2day-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">
-              Full Pro Engineer mocks &amp; analytics free for 2 days. No card required.
-            </p>
           </div>
-        </div>
-        <button type="button" id="m-start-2day-trial-btn" class="w-full py-gutter-xs px-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md text-center hover:opacity-90">
-          Start 2-Day Trial
-        </button>
-      </section>
-
-      <!-- Active 1-Month Free Premium Banner -->
-      <section aria-label="Active subscription status" class="p-gutter-md rounded-lg bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 border border-light-primary/40 dark:border-dark-primary/40 flex items-start gap-gutter-sm">
-        <div class="w-9 h-9 rounded-md bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
-        </div>
-        <div class="flex flex-col gap-gutter-xs">
-          <div class="flex flex-wrap items-center gap-gutter-xs">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1-Month Free Premium Active</span>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm">30 Days Remaining</span>
-          </div>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">
-            Unlocked by completing Profile Setup &amp; NEC ID verification. Runs until Jan 25, 2027.
-          </p>
-        </div>
-      </section>
-
-      <!-- Earn Free Premium Entry Banner -->
-      <section aria-label="Earn free premium" class="p-gutter-md rounded-lg bg-light-surface dark:bg-dark-surface border border-light-secondary/50 dark:border-dark-secondary/50 flex flex-col gap-gutter-sm">
-        <div class="flex items-start gap-gutter-sm">
-          <div class="w-9 h-9 rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redeem</span>
-          </div>
-          <div class="flex flex-col gap-gutter-xs min-w-0">
-            <div class="flex flex-wrap items-center gap-gutter-xs">
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Earn Free Premium Days</span>
-              <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">+23d Earned</span>
-            </div>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance">
-              Upload verified MCQs, fix Q&amp;A errata, or unlock contributor badges to extend Pro free.
-            </p>
-          </div>
-        </div>
-        <a href="../index.html#/earn-free-premium" data-rankup-route="earn-free-premium" class="w-full py-gutter-xs px-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md text-center hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-          Explore Ways to Earn
-        </a>
-      </section>
-
-      <!-- Billing Cycle Toggle -->
-      <div role="group" aria-label="Billing cycle" class="grid grid-cols-2 p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 gap-gutter-xs">
-        <button type="button" id="m-bill-monthly-btn" class="py-gutter-xs px-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm text-center">
-          Monthly
-        </button>
-        <button type="button" id="m-bill-annual-btn" class="py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm text-center">
-          Annual (Save 33%)
-        </button>
-      </div>
-
-      <!-- Single Examination Packages -->
-      <section aria-label="Single examination packages" class="flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Single Examination Packages</h2>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">3 Tracks</span>
-        </div>
-
-        <!-- NEC License -->
-        <article class="m-pkg-card p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm" data-pkg="nec">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">NEC License</h3>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Single Exam</span>
-          </div>
-          <div class="flex items-baseline gap-gutter-xs">
-            <span id="m-pkg-nec-price" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile tabular-nums text-light-on-surface dark:text-dark-on-surface">NPR 499</span>
-            <span class="m-pkg-period font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ month</span>
-          </div>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">100-Q NEC License Format Mocks (120m), Department Core &amp; Wrong Bank Analytics.</p>
-          <button type="button" data-select-pkg="nec" class="m-select-pkg-btn w-full py-gutter-sm px-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md">
-            Select NEC License Only
-          </button>
-        </article>
-
-        <!-- Master's Entrance -->
-        <article class="m-pkg-card p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm" data-pkg="master">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Master&#39;s Entrance</h3>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Single Exam</span>
-          </div>
-          <div class="flex items-baseline gap-gutter-xs">
-            <span id="m-pkg-master-price" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile tabular-nums text-light-on-surface dark:text-dark-on-surface">NPR 599</span>
-            <span class="m-pkg-period font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ month</span>
-          </div>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">100-Q Master Exam Mocks (IOE / KU / TU), Advanced Numericals &amp; Step-by-Step Solutions.</p>
-          <button type="button" data-select-pkg="master" class="m-select-pkg-btn w-full py-gutter-sm px-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md">
-            Select Master&#39;s Only
-          </button>
-        </article>
-
-        <!-- PSC (Lok Sewa) -->
-        <article class="m-pkg-card p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm" data-pkg="psc">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">PSC (Lok Sewa)</h3>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Single Exam</span>
-          </div>
-          <div class="flex items-baseline gap-gutter-xs">
-            <span id="m-pkg-psc-price" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile tabular-nums text-light-on-surface dark:text-dark-on-surface">NPR 599</span>
-            <span class="m-pkg-period font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ month</span>
-          </div>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">50-Q Tech + 50-Q GK &amp; Combined 100-Q, 20% Negative Marking &amp; Syllabus Weight Match.</p>
-          <button type="button" data-select-pkg="psc" class="m-select-pkg-btn w-full py-gutter-sm px-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md">
-            Select PSC Only
-          </button>
-        </article>
-      </section>
-
-      <!-- Custom Exam Bundle -->
-      <section aria-label="Custom examination bundle" class="p-gutter-md rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-primary dark:border-dark-primary flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Custom Exam Bundle</h2>
-            <span class="px-gutter-sm py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Save 20%–30%</span>
-          </div>
-          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Select any 2 examinations (20% off) or all 3 together (30% off).</p>
-        </div>
-
-        <div class="flex flex-wrap gap-gutter-xs" role="group" aria-label="Bundle presets">
-          <button type="button" id="m-preset-two-btn" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm">NEC + Master&#39;s (2)</button>
-          <button type="button" id="m-preset-all-btn" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm">All 3 Exams</button>
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs">
-          <label class="m-bundle-opt cursor-pointer p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary flex items-center justify-between gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <input type="checkbox" class="m-bundle-chk rounded text-light-primary dark:text-dark-primary" value="nec" data-price="499" checked>
-              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">NEC License</span>
-            </div>
-            <span class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">NPR 499</span>
-          </label>
-          <label class="m-bundle-opt cursor-pointer p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary flex items-center justify-between gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <input type="checkbox" class="m-bundle-chk rounded text-light-primary dark:text-dark-primary" value="master" data-price="599" checked>
-              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Master&#39;s Entrance</span>
-            </div>
-            <span class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">NPR 599</span>
-          </label>
-          <label class="m-bundle-opt cursor-pointer p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between gap-gutter-sm">
-            <div class="flex items-center gap-gutter-sm">
-              <input type="checkbox" class="m-bundle-chk rounded text-light-primary dark:text-dark-primary" value="psc" data-price="599">
-              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">PSC (Lok Sewa)</span>
-            </div>
-            <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">NPR 599</span>
-          </label>
-        </div>
-
-        <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-gutter-xs">
-          <span id="m-bundle-selected-label" class="font-label text-label-sm text-light-primary dark:text-dark-primary">2 Exams Selected · 20% Bundle Off</span>
-          <div class="flex items-baseline gap-gutter-xs">
-            <span id="m-bundle-price" data-design-text-token="headline-md-mobile" class="font-headline text-headline-md-mobile tabular-nums text-light-on-surface dark:text-dark-on-surface">NPR 878</span>
-            <span id="m-bundle-period" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ month</span>
-          </div>
-          <span id="m-bundle-subnote" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NEC License + Master&#39;s Entrance (Reg. NPR 1,098)</span>
-          <button type="button" id="m-bundle-cta-btn" class="mt-gutter-xs w-full py-gutter-sm px-gutter-md rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
-            Subscribe to 2-Exam Bundle
-          </button>
-        </div>
-      </section>
-
-      <!-- Payment Methods -->
-      <section id="m-payment-method-section" aria-label="Payment methods" class="flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Payment Method</h2>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Regional &amp; Play</span>
-        </div>
-        <div class="grid grid-cols-2 gap-gutter-sm">
-          <button type="button" class="m-pay-opt p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-primary dark:border-dark-primary flex flex-col items-start gap-gutter-xs text-left">
-            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">account_balance_wallet</span>
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">eSewa</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Selected · Regional</span>
-          </button>
-          <button type="button" class="m-pay-opt p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col items-start gap-gutter-xs text-left">
-            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">payments</span>
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Khalti</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Regional Wallet</span>
-          </button>
-          <button type="button" class="m-pay-opt p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col items-start gap-gutter-xs text-left">
-            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">account_balance</span>
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">ConnectIPS</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Regional Bank</span>
-          </button>
-          <button type="button" class="m-pay-opt p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col items-start gap-gutter-xs text-left">
-            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">qr_code_2</span>
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fonepay / IME</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">QR &amp; Wallet</span>
-          </button>
-          <button type="button" class="m-pay-opt p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col items-start gap-gutter-xs text-left">
-            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">credit_card</span>
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Card</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visa / MC</span>
-          </button>
-          <button type="button" class="m-pay-opt p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col items-start gap-gutter-xs text-left">
-            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">shop</span>
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Google Play</span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Play Billing</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Promo, Gift & Referral Code -->
-      <section aria-label="Promo, gift, or referral code" class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
-        <label for="m-promo-code-input" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">
-          Promo, Gift, or Referral Code
-        </label>
-        <div class="flex items-center gap-gutter-xs">
-          <input id="m-promo-code-input" type="text" value="NEC2081" placeholder="Enter code" class="flex-1 min-w-0 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-gutter-sm py-gutter-xs font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
-          <button type="button" id="m-apply-promo-btn" class="px-gutter-md py-gutter-xs rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md shrink-0">
-            Apply
-          </button>
-        </div>
-        <div id="m-applied-discount-wrap" class="flex flex-wrap items-center gap-gutter-xs">
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success/15 text-light-on-secondary-container dark:text-dark-secondary border border-success/40 font-label text-label-sm">
-            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">sell</span>
-            <span id="m-applied-discount-text" class="font-mono">NEC2081 · 20% OFF (-NPR 100)</span>
-            <button type="button" id="m-remove-promo-btn" aria-label="Remove discount code" class="ml-1 inline-flex items-center justify-center">
-              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
-            </button>
+          <span id="plan-status-badge"
+            class="px-3 py-1 rounded-full text-label-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            Free
           </span>
         </div>
+
+        <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Plan Status: Free / Pro — active RankUp entitlements sync automatically when signed in.
+        </p>
+
+        <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Account</span>
+            <span id="entitlement-email" class="font-mono text-mono-md">Not signed in</span>
+          </div>
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Status</span>
+            <span id="entitlement-state" class="font-mono text-mono-md">Syncs on sign-in</span>
+          </div>
+          <div class="flex items-center justify-between text-body-md">
+            <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Valid Until</span>
+            <span id="entitlement-expiry" class="font-mono text-mono-md">—</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="../index.html#/login-sign-in" data-rankup-route="login-sign-in"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            Sign In to Sync
+          </a>
+          <a href="../index.html#/home" data-rankup-route="home"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            Back to Home
+          </a>
+        </div>
       </section>
 
-      <!-- Restore Purchases -->
-      <button type="button" id="m-restore-purchases-btn" class="w-full py-gutter-sm px-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
-        <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">restore</span>
-        <span>Restore Purchases</span>
-      </button>
-
-      <!-- Invoice History -->
-      <section aria-label="Invoice history" class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Invoice History</h2>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">3 Receipts</span>
-        </div>
-
-        <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
-          <div class="flex flex-col min-w-0">
-            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Profile Setup 1-Mo Reward</span>
-            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">INV-2026-1226 · Dec 26</span>
-          </div>
-          <div class="flex items-center gap-gutter-xs shrink-0">
-            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-primary dark:text-dark-primary">NPR 0</span>
-            <button type="button" data-invoice="INV-2026-1226" class="m-download-receipt-btn inline-flex items-center gap-1 px-gutter-xs py-1 rounded-sm border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span>
-              <span>PDF</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
-          <div class="flex flex-col min-w-0">
-            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Pro Engineer · eSewa</span>
-            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">INV-2026-1126 · Nov 26</span>
-          </div>
-          <div class="flex items-center gap-gutter-xs shrink-0">
-            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">NPR 399</span>
-            <button type="button" data-invoice="INV-2026-1126" class="m-download-receipt-btn inline-flex items-center gap-1 px-gutter-xs py-1 rounded-sm border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span>
-              <span>PDF</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-sm">
-          <div class="flex flex-col min-w-0">
-            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">NEC Exam Pass · Google Play</span>
-            <span data-design-text-token="label-sm" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">INV-2026-0826 · Aug 26</span>
-          </div>
-          <div class="flex items-center gap-gutter-xs shrink-0">
-            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface">NPR 1,199</span>
-            <button type="button" data-invoice="INV-2026-0826" class="m-download-receipt-btn inline-flex items-center gap-1 px-gutter-xs py-1 rounded-sm border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
-              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span>
-              <span>PDF</span>
-            </button>
-          </div>
-        </div>
-
-        <p id="m-billing-feedback" class="font-body text-body-sm text-light-primary dark:text-dark-primary" hidden></p>
+      <section class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-5 flex flex-col gap-2">
+        <h2 class="font-title font-semibold text-title-md">Included with Active Entitlements</h2>
+        <ul class="flex flex-col gap-2 text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success" style="font-size:18px;">check_circle</span><span>Daily 10-question micro-sets and streak tracking</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success" style="font-size:18px;">check_circle</span><span>Full syllabus-weighted 50-mark timed mock tests</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-success" style="font-size:18px;">check_circle</span><span>Automatic Wrong Bank sync and performance analytics</span></li>
+        </ul>
       </section>
-
     </main>
-
-    <!-- Shared Mobile Bottom Navigation -->
-    <nav aria-label="Primary navigation" class="safe-bottom fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 px-gutter-xs py-gutter-sm grid grid-cols-5 gap-gutter-xs">
-      <a href="../index.html#/home" data-rankup-route="home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
-      </a>
-      <a href="../index.html#/practice" data-rankup-route="practice" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tune</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Practice</span>
-      </a>
-      <a href="../index.html#/upload-questions" data-rankup-route="upload-questions" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Upload</span>
-      </a>
-      <a href="../index.html#/mock-hub-nec-license-only" data-rankup-route="mock-hub-nec-license-only" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
-        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">timer</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mock</span>
-      </a>
-      <a href="../index.html#/my-hub" data-rankup-route="my-hub" aria-label="Open My Hub" title="My Hub" class="w-full flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors cursor-pointer">
-        <img src="../assets/user-avatar.jpg" alt="Aarav Adhikari" class="w-6 h-6 rounded-full object-cover">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
-      </a>
-    </nav>
-
   </div>
-  <script data-stitch-original-script="ebc40f158f4ae721===../../images/rankup-mark-dark.png|||d53c0c0ffbec098d===../../images/rankup-mark-light.png">
-(function () {
-  var mBtn = document.getElementById("m-bill-monthly-btn");
-  var aBtn = document.getElementById("m-bill-annual-btn");
-  var isAnnual = false;
-  var pkgPrices = {
-    nec: {
-      monthly: 499,
-      annual: 3999,
-      el: document.getElementById("m-pkg-nec-price"),
-      name: "NEC License"
-    },
-    master: {
-      monthly: 599,
-      annual: 4799,
-      el: document.getElementById("m-pkg-master-price"),
-      name: "Master's Entrance"
-    },
-    psc: {
-      monthly: 599,
-      annual: 4799,
-      el: document.getElementById("m-pkg-psc-price"),
-      name: "PSC (Lok Sewa)"
-    }
-  };
-  var pkgPeriodEls = document.querySelectorAll(".m-pkg-period");
-  var bundleChks = document.querySelectorAll(".m-bundle-chk");
-  var bundleSelectedLabel = document.getElementById("m-bundle-selected-label");
-  var bundlePriceEl = document.getElementById("m-bundle-price");
-  var bundlePeriodEl = document.getElementById("m-bundle-period");
-  var bundleSubnoteEl = document.getElementById("m-bundle-subnote");
-  var bundleCtaBtn = document.getElementById("m-bundle-cta-btn");
-  var presetTwoBtn = document.getElementById("m-preset-two-btn");
-  var presetAllBtn = document.getElementById("m-preset-all-btn");
-  function formatNpr(n) {
-    return "NPR " + Number(n).toLocaleString("en-US");
-  }
-  function updateBundle() {
-    var selected = [];
-    var regTotal = 0;
-    bundleChks.forEach(function (chk) {
-      var info = pkgPrices[chk.value];
-      var unitPrice = isAnnual ? info.annual : info.monthly;
-      var optLabel = chk.closest(".m-bundle-opt");
-      if (optLabel) {
-        optLabel.className = chk.checked ? "m-bundle-opt cursor-pointer p-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary flex items-center justify-between gap-gutter-sm" : "m-bundle-opt cursor-pointer p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between gap-gutter-sm";
-      }
-      if (chk.checked) {
-        selected.push(info.name);
-        regTotal += unitPrice;
-      }
-    });
-    var count = selected.length;
-    var discountRate = count === 3 ? 0.30 : count === 2 ? 0.20 : 0;
-    var finalTotal = Math.round(regTotal * (1 - discountRate));
-    if (bundleSelectedLabel) {
-      bundleSelectedLabel.textContent = count === 0 ? "Select at least 2 exams" : count === 1 ? "1 Exam Selected · Add 1 more for 20% Off" : count === 2 ? "2 Exams Selected · 20% Bundle Off" : "All 3 Exams Selected · 30% Bundle Off";
-    }
-    if (bundlePriceEl) bundlePriceEl.textContent = formatNpr(finalTotal);
-    if (bundlePeriodEl) bundlePeriodEl.textContent = isAnnual ? "/ year" : "/ month";
-    if (bundleSubnoteEl) bundleSubnoteEl.textContent = count > 0 ? selected.join(" + ") + (discountRate > 0 ? " (Reg. " + formatNpr(regTotal) + ")" : "") : "Pick exams above.";
-    if (bundleCtaBtn) {
-      bundleCtaBtn.textContent = count >= 2 ? "Subscribe to " + count + "-Exam Bundle" : count === 1 ? "Subscribe to 1-Exam Plan" : "Select Exams to Bundle";
-      bundleCtaBtn.disabled = count === 0;
-    }
-  }
-  function setBilling(mode) {
-    isAnnual = mode === "annual";
-    if (mBtn && aBtn) {
-      mBtn.className = !isAnnual ? "py-gutter-xs px-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm text-center" : "py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm text-center";
-      aBtn.className = isAnnual ? "py-gutter-xs px-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm text-center" : "py-gutter-xs px-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm text-center";
-    }
-    Object.values(pkgPrices).forEach(function (p) {
-      if (p.el) p.el.textContent = formatNpr(isAnnual ? p.annual : p.monthly);
-    });
-    pkgPeriodEls.forEach(function (el) {
-      el.textContent = isAnnual ? "/ year" : "/ month";
-    });
-    updateBundle();
-  }
-  if (mBtn) mBtn.addEventListener("click", function () {
-    return setBilling("monthly");
-  });
-  if (aBtn) aBtn.addEventListener("click", function () {
-    return setBilling("annual");
-  });
-  bundleChks.forEach(function (chk) {
-    return chk.addEventListener("change", updateBundle);
-  });
-  if (presetTwoBtn) presetTwoBtn.addEventListener("click", function () {
-    bundleChks.forEach(function (c) {
-      c.checked = c.value === "nec" || c.value === "master";
-    });
-    updateBundle();
-  });
-  if (presetAllBtn) presetAllBtn.addEventListener("click", function () {
-    bundleChks.forEach(function (c) {
-      c.checked = true;
-    });
-    updateBundle();
-  });
-  document.querySelectorAll(".m-select-pkg-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var chosen = btn.getAttribute("data-select-pkg");
-      document.querySelectorAll(".m-pkg-card").forEach(function (c) {
-        c.className = c.getAttribute("data-pkg") === chosen ? "m-pkg-card p-gutter-md rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-primary dark:border-dark-primary flex flex-col gap-gutter-sm" : "m-pkg-card p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm";
-      });
-    });
-  });
-  setBilling("monthly");
-  var payOpts = document.querySelectorAll(".m-pay-opt");
-  payOpts.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      payOpts.forEach(function (b) {
-        b.className = "m-pay-opt p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col items-start gap-gutter-xs text-left";
-        var status = b.querySelector("span:last-child");
-        if (status && status.textContent.startsWith("Selected")) status.textContent = "Available";
-        if (status) status.className = "font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant";
-      });
-      btn.className = "m-pay-opt p-gutter-md rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-primary dark:border-dark-primary flex flex-col items-start gap-gutter-xs text-left";
-      var status = btn.querySelector("span:last-child");
-      if (status) {
-        status.textContent = "Selected · Regional";
-        status.className = "font-label text-label-sm text-light-primary dark:text-dark-primary";
-      }
-    });
-  });
-  var mPromoInput = document.getElementById("m-promo-code-input");
-  var mApplyPromoBtn = document.getElementById("m-apply-promo-btn");
-  var mDiscountWrap = document.getElementById("m-applied-discount-wrap");
-  var mDiscountText = document.getElementById("m-applied-discount-text");
-  var mRemovePromoBtn = document.getElementById("m-remove-promo-btn");
-  if (mApplyPromoBtn && mPromoInput && mDiscountWrap) {
-    mApplyPromoBtn.addEventListener("click", function () {
-      var code = mPromoInput.value.trim().toUpperCase();
-      if (!code) return;
-      if (mDiscountText) mDiscountText.textContent = code + " \xB7 20% OFF (-NPR 100)";
-      mDiscountWrap.hidden = false;
-    });
-  }
-  if (mRemovePromoBtn && mDiscountWrap) {
-    mRemovePromoBtn.addEventListener("click", function () {
-      mDiscountWrap.hidden = true;
-      if (mPromoInput) mPromoInput.value = "";
-    });
-  }
-  var mBillingFeedback = document.getElementById("m-billing-feedback");
-  var mRestoreBtn = document.getElementById("m-restore-purchases-btn");
-  if (mRestoreBtn) {
-    mRestoreBtn.addEventListener("click", function () {
-      mRestoreBtn.querySelector("span:last-child").textContent = "Purchases Restored";
-      if (mBillingFeedback) {
-        mBillingFeedback.textContent = "Verified Play Billing & regional receipts — Pro Engineer trial active.";
-        mBillingFeedback.hidden = false;
-      }
-    });
-  }
-  document.querySelectorAll(".m-download-receipt-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var inv = btn.getAttribute("data-invoice") || "receipt";
-      if (mBillingFeedback) {
-        mBillingFeedback.textContent = "Downloaded " + inv + ".pdf receipt.";
-        mBillingFeedback.hidden = false;
-      }
-    });
-  });
-  var trialBtn = document.getElementById("m-start-2day-trial-btn");
-  var trialBadge = document.getElementById("m-trial-2day-badge");
-  var trialDesc = document.getElementById("m-trial-2day-desc");
-  if (trialBtn) {
-    trialBtn.addEventListener("click", function () {
-      if (trialBadge) trialBadge.textContent = "48 Hours Active";
-      if (trialDesc) trialDesc.textContent = "Your 2-day free Pro Engineer trial is active until Dec 28, 2026.";
-      trialBtn.textContent = "2-Day Trial Active";
-    });
-  }
-  var themeToggleBtn = document.getElementById("theme-toggle-btn");
-  if (themeToggleBtn) {
-    var syncThemeUi = function syncThemeUi() {
-      var isDark = document.documentElement.classList.contains("dark");
-      themeToggleBtn.setAttribute("aria-pressed", String(!isDark));
-      themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-      themeToggleBtn.querySelectorAll(".theme-toggle-icon").forEach(function (el) {
-        el.textContent = isDark ? "light_mode" : "dark_mode";
-      });
-      document.querySelectorAll('img[src*="rankup-mark-"]').forEach(function (img) {
-        img.setAttribute("src", isDark ? '../assets/rankup-logo-dark.png' : '../assets/rankup-logo-light.png');
-      });
-    };
-    themeToggleBtn.addEventListener("click", function () {
-      var isDark = document.documentElement.classList.contains("dark");
-      document.documentElement.classList.toggle("dark", !isDark);
-      document.documentElement.classList.toggle("light", isDark);
-      syncThemeUi();
-    });
-    syncThemeUi();
-  }
-})();
-</script>
-  <script>
-(function () {
-  var btn = document.getElementById('profile-menu-btn');
-  var menu = document.getElementById('profile-dropdown-menu');
-  if (!btn || !menu) return;
-  function closeMenu() {
-    menu.hidden = true;
-    btn.setAttribute('aria-expanded', 'false');
-  }
-  function openMenu() {
-    menu.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-  }
-  btn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    if (menu.hidden) openMenu();else closeMenu();
-  });
-  document.addEventListener('click', function (e) {
-    if (!menu.hidden && !e.target.closest('[data-profile-menu-root]')) {
-      closeMenu();
-    }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !menu.hidden) {
-      closeMenu();
-      btn.focus();
-    }
-  });
-  menu.querySelectorAll('[role="menuitem"]').forEach(function (item) {
-    item.addEventListener('click', function () {
-      closeMenu();
-    });
-  });
-})();
-</script>
-
-
-</body></html>
+</body>
+</html>
