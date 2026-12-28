@@ -37,6 +37,20 @@
   var layoutToggle = d.getElementById('layout-toggle');
   var offlineBanner = d.getElementById('offline-banner');
   var TARGET_PLATFORM = (w.RANKUP_CONFIG && w.RANKUP_CONFIG.targetPlatform) || 'web';
+  var AUTH_ROLE = 'anon';
+  var SUPABASE_LIVE = !!(
+    w.RANKUP_CONFIG &&
+    w.RANKUP_CONFIG.supabaseUrl &&
+    w.RANKUP_CONFIG.supabaseUrl.indexOf('YOUR_PROJECT_REF') === -1 &&
+    w.RANKUP_CONFIG.supabaseAnonKey &&
+    w.RANKUP_CONFIG.supabaseAnonKey.indexOf('YOUR_SUPABASE_ANON_KEY') === -1
+  );
+
+  function canSeeAdmin() {
+    if (TARGET_PLATFORM === 'android') return false;
+    if (!SUPABASE_LIVE) return true; // allow demo preview before .env keys are set
+    return AUTH_ROLE === 'super_admin' || AUTH_ROLE === 'lead_reviewer' || AUTH_ROLE === 'payment_verifier';
+  }
 
   function getSaved(key, fallback) {
     try {
@@ -216,7 +230,7 @@
 
     for (var g = 0; g < groupOrder.length; g++) {
       var cat = groupOrder[g];
-      if (TARGET_PLATFORM === 'android' && cat === 'Admin') continue;
+      if (cat === 'Admin' && !canSeeAdmin()) continue;
       var items = groups[cat];
       if (!items || !items.length) continue;
 
@@ -320,6 +334,9 @@
       loadRoute(ev.data.route, ev.data.query || '', true);
     } else if (ev.data.type === 'rankup:theme') {
       applyTheme(ev.data.theme, false);
+    } else if (ev.data.type === 'rankup:auth-changed') {
+      AUTH_ROLE = (ev.data.entitlement && ev.data.entitlement.role) || 'anon';
+      renderDrawer(drawerSearch.value || '');
     }
   });
 

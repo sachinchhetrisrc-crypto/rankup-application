@@ -502,12 +502,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : 'bg-warning';
           return `
             <div class="p-gutter-md lg:px-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
-              <div class="md:col-span-5 flex flex-col gap-0.5 min-w-0">
+              <div class="md:col-span-4 flex flex-col gap-0.5 min-w-0">
                 <span class="font-mono text-label-sm tabular-nums text-light-primary dark:text-dark-primary">${ch.code}</span>
-                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">${ch.name}</span>
+                <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">${ch.name}</span>
               </div>
 
-              <div class="md:col-span-4 flex items-center gap-gutter-sm">
+              <div class="md:col-span-5 flex items-center gap-gutter-sm min-w-0">
                 <input
                   type="range"
                   min="0"
@@ -516,7 +516,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   value="${ch.weight}"
                   data-ch-idx="${idx}"
                   aria-label="${ch.name} weight slider"
-                  class="ch-slider flex-1 accent-light-primary dark:accent-dark-primary cursor-pointer"
+                  class="ch-slider flex-1 min-w-0 accent-light-primary dark:accent-dark-primary cursor-pointer"
                 >
                 <div class="flex items-center gap-1 shrink-0">
                   <input
@@ -531,7 +531,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   >
                   <span class="font-mono text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">%</span>
                 </div>
-                <span class="ch-marks font-mono text-label-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary w-12 text-right shrink-0" data-ch-marks="${idx}">${marks} Qs</span>
+                <span class="ch-marks font-mono text-label-sm tabular-nums text-light-on-secondary-container dark:text-dark-secondary w-16 whitespace-nowrap text-right shrink-0" data-ch-marks="${idx}">${marks} Qs</span>
               </div>
 
               <div class="md:col-span-3 flex flex-col gap-1">

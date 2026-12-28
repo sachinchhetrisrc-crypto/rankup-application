@@ -174,18 +174,56 @@ execFileSync(
 const css = fs.readFileSync(rawCssOut, 'utf8');
 fs.writeFileSync(rawCssOut, patchCssForAndroid6(css), 'utf8');
 
-console.log('4/7 Building ES5 JS runtime (compat-polyfills, app-bridge, shell, config) ...');
-for (const jsFile of ['compat-polyfills.js', 'app-bridge.js', 'shell.js']) {
+console.log('4/7 Building ES5 JS runtime (compat-polyfills, config, api, app-bridge, auth-app, admin-app, shell) ...');
+for (const jsFile of ['compat-polyfills.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'admin-app.js', 'shell.js']) {
   const rawJs = fs.readFileSync(path.join(SRC, 'js', jsFile), 'utf8');
   const es5 = transpileToEs5(rawJs, jsFile);
   fs.writeFileSync(path.join(DIST, 'js', jsFile), es5, 'utf8');
 }
 fs.writeFileSync(path.join(DIST, 'js', 'config.js'), buildConfigJs('web'), 'utf8');
 
-console.log('5/7 Processing all 94 Web screens (online CSS, link rewriting, Babel ES5) ...');
+console.log('5/7 Processing all 94 Web screens (online CSS, link rewriting, Babel ES5, live wiring) ...');
 const manifest = JSON.parse(fs.readFileSync(path.join(SRC, 'routes.json'), 'utf8'));
 const validRouteIds = new Set(manifest.routes.map((r) => r.id));
 const aliasMap = manifest.aliases || {};
+const ADMIN_PREFIXES = [
+  'admin_', 'audit_logs', 'bulk_upload_import', 'import_staging_queue',
+  'payment_qr_proofs', 'reported_mcqs_errata', 'study_rooms_badges_rewards',
+  'syllabus_blueprints', 'users_subscriptions', 'writers_packs',
+];
+const AUTH_PREFIXES = ['login_sign_in', 'create_account', 'forgot_password_otp_reset'];
+
+function isAdminScreenFile(fn) {
+  return ADMIN_PREFIXES.some((p) => fn.startsWith(p));
+}
+
+function isAuthScreenFile(fn) {
+  return AUTH_PREFIXES.some((p) => fn.startsWith(p));
+}
+
+function stripAdminOfflineWidgets(html) {
+  return html
+    .replace(/PROD\s*·\s*OFFLINE\s*SYNC/gi, 'SUPABASE · LIVE')
+    .replace(/Offline Sync Health/gi, 'Supabase API Health')
+    .replace(/Signed SQLite Size/gi, 'Postgres DB Size')
+    .replace(/Signed Offline Pack/gi, 'Live Question Bank')
+    .replace(/signed offline SQLite bundles/gi, 'live Supabase question packs')
+    .replace(/Writers\s*&amp;\s*Offline Packs/gi, 'Writers &amp; Packs')
+    .replace(/Published Offline Packs/gi, 'Published Live Packs')
+    .replace(/Offline Pack Sync Rate/gi, 'Live Sync Success Rate')
+    .replace(/Filter by offline-sync state/gi, 'Filter by account status')
+    .replace(/Pro \+ Offline Packs/gi, 'Pro Plan Active')
+    .replace(/Pro Plan and Offline Pack entitlements/gi, 'Pro Plan entitlements')
+    .replace(/Delta sync queued for /gi, 'Live update published for ')
+    .replace(/Offline Bundle Build/gi, 'Live Supabase Status')
+    .replace(/Pending Delta Patches/gi, 'Pending Review Items')
+    .replace(/Publish Delta Bundle/gi, 'Publish Live Updates')
+    .replace(/Syncs to offline bundle\s*v?[\d.]*/gi, 'Publishes live to Supabase')
+    .replace(/offline bundle/gi, 'live database')
+    .replace(/Devices on Pack v[\d.]+/gi, 'Connected via Supabase REST')
+    .replace(/Offline Pack/gi, 'Live Pack')
+    .replace(/Offline Sync/gi, 'Live Sync');
+}
 
 function resolveLinkSlug(hrefPath) {
   const parts = hrefPath.split('/').filter(Boolean);
@@ -229,6 +267,10 @@ for (const fn of screenFiles) {
         : `<meta name="viewport" content="${content}, viewport-fit=cover">`
   );
 
+  if (isAdminScreenFile(fn)) {
+    html = stripAdminOfflineWidgets(html);
+  }
+
   html = html.replace(/href="(\.\.[^"]+)"/gi, (full, rawHref) => {
     const [p, q] = rawHref.split('?');
     const slug = resolveLinkSlug(p);
@@ -252,13 +294,20 @@ for (const fn of screenFiles) {
     }
   });
 
-  const injection = [
+  const scripts = [
     '  <link rel="stylesheet" href="../css/rankup.css">',
     '  <script src="../js/compat-polyfills.js"></script>',
     '  <script src="../js/config.js"></script>',
+    '  <script src="../js/api.js"></script>',
     '  <script src="../js/app-bridge.js"></script>',
-  ].join('\n');
-  html = html.replace(/<\/head>/i, `${injection}\n</head>`);
+  ];
+  if (isAuthScreenFile(fn)) {
+    scripts.push('  <script src="../js/auth-app.js"></script>');
+  }
+  if (isAdminScreenFile(fn)) {
+    scripts.push('  <script src="../js/admin-app.js"></script>');
+  }
+  html = html.replace(/<\/head>/i, `${scripts.join('\n')}\n</head>`);
 
   if (fn.includes('_mobile_')) {
     html = html.replace(
@@ -294,7 +343,8 @@ if (SYNC_ANDROID) {
 
   copyDir(path.join(DIST, 'assets'), path.join(ANDROID_WWW, 'assets'));
   copyDir(path.join(DIST, 'css'), path.join(ANDROID_WWW, 'css'));
-  for (const jf of ['compat-polyfills.js', 'app-bridge.js', 'shell.js']) {
+  // Copy ONLY non-admin JS runtime files to Android APK assets
+  for (const jf of ['compat-polyfills.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'shell.js']) {
     fs.copyFileSync(path.join(DIST, 'js', jf), path.join(ANDROID_WWW, 'js', jf));
   }
   fs.writeFileSync(path.join(ANDROID_WWW, 'js', 'config.js'), buildConfigJs('android'), 'utf8');

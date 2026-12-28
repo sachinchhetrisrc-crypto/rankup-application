@@ -13,7 +13,7 @@
 ## Hard Constraints
 1. **Online-First (Not Offline):** Convert `src/sw.js` to network-first for app data (cache only static fonts/CSS/icons). Show a clean "No internet connection" banner when offline instead of building offline SQLite sync. Remove offline bundle / delta-sync widgets from Admin UI and make all edits publish live to Supabase.
 2. **Strict Android Build Exclusion:** Modify `scripts/build.mjs --sync-android` so that **none of the 11 admin routes** (`admin-panel`, `admin-overview`, `audit-logs`, `bulk-upload-import`, `import-staging-queue`, `payment-qr-proofs`, `reported-mcqs-errata`, `study-rooms-badges-rewards`, `syllabus-blueprints`, `users-subscriptions`, `writers-packs`) are copied into `android/app/src/main/assets/www/` or listed in the Android `routes.json`.
-3. **Play Store Payment Compliance:** In the Android build (`--sync-android`), hide external eSewa/Khalti/Fonepay QR payment flows inside the APK; show active Pro entitlement synced from Supabase and direct upgrades to the web app.
+3. **Play Store Payment Compliance:** In the Android build (`--sync-android`), exclude/hide external eSewa/Khalti/Fonepay QR payment flows inside the APK and do NOT link to or steer users to buy/upgrade on an external website. Show neutral account-status copy: `"Plan Status: Free / Pro — active RankUp entitlements sync automatically when signed in."`
 4. **Unified Admin Sidebar & Business Rules:** Use one shared sidebar across all Admin screens; enforce 100%-sum syllabus weights; keep audit logs append-only with SHA-256 hash chaining; fix the `syllabus-blueprints` Q-count overlap bug.
 5. **Preserve Android 6+ Compatibility:** Keep `npm run verify` (`scripts/verify-compat.mjs`) passing after every change.
 

@@ -45,9 +45,13 @@ check(!/[;{]inset:\s*0[;}]/.test(css), 'CSS contains inset:0 shorthand (breaks A
 check(!css.includes('--tw-bg-opacity'), 'CSS contains --tw-bg-opacity variable (breaks Android 6)');
 
 // 4. Verify Web JS bundles are ES5-safe
-for (const jf of ['compat-polyfills.js', 'config.js', 'app-bridge.js', 'shell.js']) {
-  const js = fs.readFileSync(path.join(DIST, 'js', jf), 'utf8');
-  check(!/\b(?:let|const)\s+[a-zA-Z_$]|=>|\?\.|\?\?/.test(js), `dist/js/${jf} contains ES6+ syntax`);
+for (const jf of ['compat-polyfills.js', 'config.js', 'api.js', 'app-bridge.js', 'auth-app.js', 'admin-app.js', 'shell.js']) {
+  const full = path.join(DIST, 'js', jf);
+  check(fs.existsSync(full), `Missing dist/js/${jf}`);
+  if (fs.existsSync(full)) {
+    const js = fs.readFileSync(full, 'utf8');
+    check(!/\b(?:let|const)\s+[a-zA-Z_$]|=>|\?\.|\?\?/.test(js), `dist/js/${jf} contains ES6+ syntax`);
+  }
 }
 
 // 5. Verify Service Worker is network-first for HTML/API
@@ -60,10 +64,20 @@ const screensDir = path.join(DIST, 'screens');
 const screens = fs.readdirSync(screensDir).filter((f) => f.endsWith('.html'));
 check(screens.length === 94, `Expected 94 web screens, found ${screens.length}`);
 
+const adminPrefixes = [
+  'admin_', 'audit_logs', 'bulk_upload_import', 'import_staging_queue',
+  'payment_qr_proofs', 'reported_mcqs_errata', 'study_rooms_badges_rewards',
+  'syllabus_blueprints', 'users_subscriptions', 'writers_packs',
+];
+
 for (const fn of screens) {
   const html = fs.readFileSync(path.join(screensDir, fn), 'utf8');
   check(!/(?:src|href)="https?:\/\//i.test(html), `${fn} references external HTTP(S) URL`);
   check(!/lh3\.googleusercontent\.com|cdn\.tailwindcss\.com|fonts\.googleapis\.com/i.test(html), `${fn} contains stale CDN/Google image URL`);
+  if (adminPrefixes.some((p) => fn.startsWith(p))) {
+    check(!/\b(?:SQLite|Delta sync|OFFLINE SYNC|Offline Pack|Offline Bundle|Pending Delta Patches|Publish Delta Bundle)\b/i.test(html), `Admin ${fn} still contains offline SQLite/pack/bundle/delta-sync widget copy`);
+    check(html.includes('admin-app.js'), `Admin ${fn} missing unified admin-app.js controller`);
+  }
   const badRel = (html.match(/href="\.\.\/[^"]+"/gi) || []).filter(
     (m) => !m.includes('../css/') && !m.includes('../index.html') && !m.includes('../assets/')
   );
@@ -74,7 +88,7 @@ for (const fn of screens) {
 }
 
 let androidSummary = '';
-// 7. Verify Android sanitized bundle (NO admin screens, NO admin routes, NO external QR checkout!)
+// 7. Verify Android sanitized bundle (NO admin screens, NO admin routes, NO admin-app.js, NO external QR checkout!)
 if (fs.existsSync(ANDROID_WWW)) {
   const aScreensDir = path.join(ANDROID_WWW, 'screens');
   const aScreens = fs.readdirSync(aScreensDir).filter((f) => f.endsWith('.html'));
@@ -82,6 +96,7 @@ if (fs.existsSync(ANDROID_WWW)) {
   const aConfig = fs.readFileSync(path.join(ANDROID_WWW, 'js', 'config.js'), 'utf8');
 
   check(aConfig.includes('"android"'), 'Android config.js must set targetPlatform to "android"');
+  check(!fs.existsSync(path.join(ANDROID_WWW, 'js', 'admin-app.js')), 'Android assets leaked js/admin-app.js');
 
   const manifestMatch = aIndex.match(/window\.RANKUP_MANIFEST\s*=\s*(\{[\s\S]*?\});<\/script>/);
   check(!!manifestMatch, 'Android index.html missing RANKUP_MANIFEST');
@@ -103,11 +118,7 @@ if (fs.existsSync(ANDROID_WWW)) {
     );
   }
 
-  const forbiddenPrefixes = [
-    'admin_', 'audit_logs', 'bulk_upload_import', 'import_staging_queue',
-    'payment_qr_proofs', 'payment_checkout', 'reported_mcqs_errata',
-    'study_rooms_badges_rewards', 'syllabus_blueprints', 'users_subscriptions', 'writers_packs',
-  ];
+  const forbiddenPrefixes = [...adminPrefixes, 'payment_checkout'];
   for (const fn of aScreens) {
     check(
       !forbiddenPrefixes.some((p) => fn.startsWith(p)),
@@ -116,6 +127,7 @@ if (fs.existsSync(ANDROID_WWW)) {
     const html = fs.readFileSync(path.join(aScreensDir, fn), 'utf8');
     check(!/data-rankup-route="admin-/i.test(html), `Android ${fn} links to an admin route`);
     check(!/data-rankup-route="payment-checkout"/i.test(html), `Android ${fn} links to payment-checkout`);
+    check(!html.includes('admin-app.js'), `Android ${fn} references admin-app.js`);
     check(!/\b(?:esewa|khalti|fonepay)\b/i.test(html), `Android ${fn} mentions external wallet payment (Play policy risk)`);
     for (const m of html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)) {
       check(!/\b(?:let|const)\s+[a-zA-Z_$]|=>|\?\.|\?\?/.test(m[1]), `Android ${fn} inline script contains ES6+ syntax`);
