@@ -1,8 +1,8 @@
 {
   "name": "rankup-application",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
-  "description": "RankUp — Offline-first Civil Engineering & GK/IQ Exam Prep platform (Web PWA + Android 6.0–16)",
+  "description": "RankUp — Online-first Civil Engineering & GK/IQ Exam Prep platform (Web PWA + Android 6.0–16 · Supabase)",
   "scripts": {
     "build:css": "npx tailwindcss -i ./src/styles/input.css -o ./dist/css/rankup.css --minify",
     "build": "node scripts/build.mjs",

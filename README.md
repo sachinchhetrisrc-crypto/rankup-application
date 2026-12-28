@@ -1,5 +1,9 @@
 # RankUp Application
 
+[![Build Web & Android](https://github.com/sachinchhetrisrc-crypto/rankup-application/actions/workflows/build.yml/badge.svg)](https://github.com/sachinchhetrisrc-crypto/rankup-application/actions/workflows/build.yml)
+![Android API 23–36](https://img.shields.io/badge/Android-6.0%20to%2016%20(API%2023%E2%80%9336)-0D9488)
+![Online-First](https://img.shields.io/badge/Stack-Supabase%20%2B%20Cloudflare%20Pages-1E3A8A)
+
 **Prepare. Practice. Rank Up.**
 
 Online-first **Civil Engineering & GK/IQ Exam Preparation** platform for NEC License, Master's Entrance, and PSC aspirants — running on **Web (PWA via Cloudflare Pages / Vercel)** and **Android 6.0 (API 23) → Android 16 (API 36)** backed by **Supabase (Free Tier)**.
@@ -66,7 +70,7 @@ To enable **signed Release `.aab` (`bundleRelease`)** and **Cloudflare Pages aut
 - **Cloudflare Pages:** `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_PAGES_PROJECT`
 - **Android Signing:** `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
 
-For Android 6–16 compatibility details, see [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md).
+For Android 6–16 compatibility details, see [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md). For database setup, see [`supabase/README.md`](supabase/README.md). For security & secrets policy, see [`SECURITY.md`](SECURITY.md).
 
 ## Disclaimer
 

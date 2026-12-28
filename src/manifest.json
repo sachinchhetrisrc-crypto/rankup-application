@@ -1,7 +1,7 @@
 {
   "name": "RankUp — Civil Engineering Exam Prep",
   "short_name": "RankUp",
-  "description": "Offline-first Civil Engineering & GK/IQ exam preparation for NEC License, Master's Entrance & PSC aspirants.",
+  "description": "Online-first Civil Engineering & GK/IQ exam preparation for NEC License, Master's Entrance & PSC aspirants.",
   "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",
